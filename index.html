@@ -1485,7 +1485,7 @@
         '<span>중앙대 규정상 복수전공의 전공기초 과목은 이수구분상 자유선택으로 계산돼요. 단, '+esc(c.dbl.name)+'에서 지정한 전공기초 과목을 이수했는지는 학과 사무실에서 꼭 확인하세요.</span>' +
         '<label class="check"><input type="checkbox" id="dblBaseChecked" '+(state.doubleBaseChecked?'checked':'')+'> 지정 전공기초 이수 확인함</label></div>';
     } else if(c.dbl){
-      html += '<div class="note"><span>'+esc(c.dbl.name)+'은(는) 복수전공 기준표상 별도 전공기초 학점이 없어요(0학점).</span></div>';
+      html += '<div class="note"><span>'+esc(c.dbl.name)+' — 복수전공 기준표상 별도 전공기초 학점이 없어요(0학점).</span></div>';
     }
     if(c.dbl && c.dbl.note) html += '<div class="note"><span>'+esc(c.dbl.note)+'</span></div>';
     if(c.main && c.main.note) html += '<div class="note"><span>'+esc(c.main.note)+'</span></div>';
@@ -1882,7 +1882,7 @@
       var link = COLLEGE_NOTICE[m.college];
       html += '<div class="cut-hero none"><div class="ch-top"><span class="ch-term">공식 컷 비공개</span></div>' +
         '<div class="cut-num"><b>—</b><small>확인된 공개 자료 없음</small></div>' +
-        '<div class="ch-sub">중앙대는 모든 학과의 50%·70%컷을 공개하지 않아요. <b>'+esc(m.name)+'</b>은(는) 공개 자료에서 확인된 마지막 합격자 평균평점이 없어 숫자를 추측하지 않습니다.</div></div>' +
+        '<div class="ch-sub">중앙대는 모든 학과의 50%·70%컷을 공개하지 않아요. <b>'+esc(m.name)+'</b> — 공개 자료에서 확인된 마지막 합격자 평균평점이 없어 숫자를 추측하지 않습니다.</div></div>' +
         '<div class="note blue"><b>확인된 사실만 안내</b><span>· 신청 자격: 신입학 2학기 이상(편입 1학기 이상) 이수 · 차세대반도체학과는 평균평점 3.00 이상<br>· 2026년 5월 신청부터 복수전공 신청자격의 평균평점 2.00 제한은 폐지 (사회과학대학 공지 2026-01-29)<br>· 졸업 요건: 전 학년 평균평점 2.00 이상 (컴퓨터공학부·소프트웨어학부 2.20 이상)</span></div>' +
         (link ? '<p class="tiny">단과대학 공지 바로가기: <a class="linkbtn" href="'+link+'" target="_blank" rel="noopener">'+esc(m.college)+' 다전공 공지</a></p>' : '');
       document.getElementById('cutCard').innerHTML = html;
@@ -1975,7 +1975,7 @@
     // 커트라인 진단
     if(m){
       if(!latest){
-        s1 += '<p class="muted">📌 '+esc(m.name)+'은(는) 공개된 공식 커트라인이 없어요. “공식 컷 비공개”로 두고, 아래 커트라인 카드의 단과대학 공지 링크에서 직전 학기 선발 결과를 확인해 보세요.</p>';
+        s1 += '<p class="muted">📌 '+esc(m.name)+' — 공개된 공식 커트라인이 없어요. “공식 컷 비공개”로 두고, 아래 커트라인 카드의 단과대학 공지 링크에서 직전 학기 선발 결과를 확인해 보세요.</p>';
       } else if(latest.gpa == null){
         s1 += '<p class="muted">📌 '+esc(m.name)+' '+esc(latest.term)+'학기 공개 결과: '+esc(latest.sel)+'</p>';
       } else if(g.gpa == null){
@@ -1986,12 +1986,12 @@
         if(diff >= 0){
           var keepNeed = (latest.gpa*(g.den+18) - g.s2/2)/18;
           var keepTxt = keepNeed <= 0 ? '평균 0.00(전부 F만 아니면)도 유지돼요' : ('다음 학기 18학점에서 평균 '+(Math.ceil(keepNeed*100-1e-9)/100).toFixed(2)+' 이상 유지하면 기준을 지켜요');
-          s1 += '<p>현재 전체 평점 <b class="hl">'+fmtGpa(g.gpa)+'</b> vs '+esc(m.name)+' '+esc(latest.term)+' '+word+' <b class="hl">'+latest.gpa.toFixed(2)+'</b> → <b class="gr">+'+diff.toFixed(2)+' 여유 (합격권 참고)</b>. '+keepTxt+'.</p>';
+          s1 += '<p>현재 전체 평점 <b class="hl">'+fmtGpa(g.gpa)+'</b> vs '+esc(m.name)+' '+word+' <b class="hl">'+latest.gpa.toFixed(2)+'</b> → <b class="gr">+'+diff.toFixed(2)+' 여유 (합격권 참고)</b>. '+keepTxt+'.</p>';
         } else {
           var need18 = (latest.gpa*(g.den+18) - g.s2/2)/18;
           if(need18 <= 4.5 + 1e-9){
             var needC = Math.ceil(need18*100-1e-9)/100;
-            s1 += '<p>현재 전체 평점 <b class="hl">'+fmtGpa(g.gpa)+'</b> vs '+esc(m.name)+' '+esc(latest.term)+' '+word+' <b class="hl">'+latest.gpa.toFixed(2)+'</b> → <b class="rd">'+Math.abs(diff).toFixed(2)+' 부족</b>. <b class="hl">다음 학기 18학점에서 평균 '+needC.toFixed(2)+' 이상</b> 받으면 도달해요.</p>';
+            s1 += '<p>현재 전체 평점 <b class="hl">'+fmtGpa(g.gpa)+'</b> vs '+esc(m.name)+' '+word+' <b class="hl">'+latest.gpa.toFixed(2)+'</b> → <b class="rd">'+Math.abs(diff).toFixed(2)+' 부족</b>. <b class="hl">다음 학기 18학점에서 평균 '+needC.toFixed(2)+' 이상</b> 받으면 도달해요.</p>';
           } else {
             var need36 = (latest.gpa*(g.den+36) - g.s2/2)/36;
             var max18s2 = g.s2 + 9*18;
@@ -2049,9 +2049,9 @@
     if(dblBaseRem>0) buckets.push({name:'복전 전공기초(자선)', rem:dblBaseRem});
     if(dblElecRem>0) buckets.push({name:'복전 전공선택', rem:dblElecRem});
     var bucketSum = 0; buckets.forEach(function(b){ bucketSum += b.rem; });
-    var extraRem = Math.max(0, Math.max(totalRemain, bucketSum) - bucketSum);
+    var extraRem = Math.max(0, totalRemain - bucketSum);
     if(extraRem>0) buckets.push({name:'자유선택·남는 학점', rem:extraRem});
-    var scheduleTotal = bucketSum + extraRem;
+    var scheduleTotal = (totalRemain > 0 ? totalRemain : bucketSum);
     var maxLoad = c.totalNeed >= 140 ? 20 : 19;
     var maxLoadBonus = c.totalNeed >= 140 ? 23 : 22;
 
@@ -2173,7 +2173,7 @@
     var bucketSum = 0; buckets.forEach(function(b){ bucketSum += b.rem; });
     var extraRem = Math.max(0, totalRemain - bucketSum);
     if(extraRem>0) buckets.push({name:'자유선택·남는 학점', rem:extraRem});
-    var scheduleTotal = bucketSum + extraRem;
+    var scheduleTotal = (totalRemain > 0 ? totalRemain : bucketSum);
     var maxLoad = c.totalNeed >= 140 ? 20 : 19;
     var maxLoadBonus = c.totalNeed >= 140 ? 23 : 22;
     var s3 = '<div class="strat-item"><h3>3️⃣ 남은 학기 학점 배분 로드맵 (전과 후 기준)</h3>';
