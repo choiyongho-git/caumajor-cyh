@@ -1773,9 +1773,9 @@
       items.push({t:'③ 전입 학과 전공심화 (전필+전선)', st: ok3?'ok':(d.mainMajorCredits>0?'warn':'bad'), label: ok3?'충족':'부족',
         sub:'전공필수+전공선택 <em>'+fmtCr(d.mainMajorCredits)+' / '+c.mainMin+'</em> (전과 후 단일전공 전공심화) · 전공필수 지정 과목은 전입 학과 일람 확인'});
     }
-    var ok4 = d.cats.main_base >= c.mainBase;
-    items.push({t:'④ 전입 학과 전공기초', st: ok4?'ok':(d.cats.main_base>0?'warn':'bad'), label: ok4?'충족':'부족',
-      sub:'전공기초 <em>'+fmtCr(d.cats.main_base)+' / '+c.mainBase+'</em> · 학과 지정 전기 과목은 학과 사무실 확인'});
+    var ok4 = c.mainBase <= 0 || d.cats.main_base >= c.mainBase;
+    items.push({t:'④ 전입 학과 전공기초', st: c.mainBase<=0 ? 'warn' : (ok4?'ok':(d.cats.main_base>0?'warn':'bad')), label: c.mainBase<=0 ? '학과 확인' : (ok4?'충족':'부족'),
+      sub: c.mainBase<=0 ? ('기준표상 별도 전공기초 학점 없음 · 현재 전기 과목 '+fmtCr(d.cats.main_base)+'학점 — 학과 지정 전기 과목은 학과 사무실 확인') : ('전공기초 <em>'+fmtCr(d.cats.main_base)+' / '+c.mainBase+'</em> · 학과 지정 전기 과목은 학과 사무실 확인')});
     var ok5 = d.cats.liberal >= c.libMin && d.libExcess === 0;
     var st5 = d.libExcess>0 ? 'bad' : (ok5?'ok':(d.cats.liberal>0?'warn':'bad'));
     items.push({t:'⑤ 교양 최소 · 45학점 상한', st: st5, label: d.libExcess>0?'상한 초과':(ok5?'충족':'부족'),
@@ -2433,6 +2433,9 @@
     if(lm) lm.textContent = isT ? '현재(전적) 학과' : '주전공 (1전공)';
     var ld = document.querySelector('label[for="doubleMajor"]');
     if(ld) ld.textContent = isT ? '전과 희망 학과 (전입 학과)' : '복수전공 (2전공 · 복전)';
+    var sm = document.getElementById('mainMajor'), sd = document.getElementById('doubleMajor');
+    if(sm) sm.setAttribute('aria-label', isT ? '현재(전적) 학과' : '주전공 학과');
+    if(sd) sd.setAttribute('aria-label', isT ? '전과 희망 학과' : '복수전공 학과');
     // 목표 시뮬레이터 기준 이름
     var so = document.getElementById('simScope');
     if(so && so.options.length >= 4){
