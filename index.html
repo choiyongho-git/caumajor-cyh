@@ -391,11 +391,11 @@
   .pv-line{display:flex; gap:6px; align-items:center}
   .pv-line + .pv-line{margin-top:6px}
   .pv-row select, .pv-row input{min-height:36px; padding:6px 9px; font-size:12.5px; border-radius:10px; background:var(--card)}
-  .pv-sem{width:118px; flex:none; padding-right:22px; background-position:right 6px center}
-  .pv-name{flex:1; min-width:0; font-weight:700}
-  .pv-cat{flex:1; min-width:0; padding-right:22px; background-position:right 6px center}
-  .pv-cr{width:62px; flex:none; text-align:center}
-  .pv-grade{width:74px; flex:none; padding-right:20px; background-position:right 6px center; font-weight:800}
+  .pv-row select.pv-sem{width:118px; flex:none; padding-right:22px; background-position:right 6px center}
+  .pv-row input.pv-name{flex:1; min-width:0; width:auto; font-weight:700}
+  .pv-row select.pv-cat{flex:1; min-width:0; width:auto; padding-right:22px; background-position:right 6px center}
+  .pv-row input.pv-cr{width:62px; flex:none; text-align:center}
+  .pv-row select.pv-grade{width:74px; flex:none; padding-right:20px; background-position:right 6px center; font-weight:800}
   .pv-del{width:32px; height:32px; border-radius:10px; background:var(--card); color:var(--muted); flex:none; display:grid; place-items:center}
   .pv-actions{display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap}
   .ocr-raw{white-space:pre-wrap; word-break:break-all; font-size:11px; line-height:1.5; color:var(--muted); background:var(--card2); border-radius:12px; padding:10px; margin:8px 0 0; max-height:220px; overflow:auto; font-family:var(--sans)}
@@ -485,7 +485,10 @@
     .subtabs{top:51px; gap:4px}
     .subtab{font-size:11.5px; padding:9px 2px; border-radius:12px}
     .itab{font-size:11px}
-    .pv-sem{width:104px}
+    .pv-row select.pv-sem{width:100px}
+    .pv-row select.pv-cat{font-size:11.5px; padding-left:7px; padding-right:18px}
+    .pv-row select.pv-grade{width:66px}
+    .pv-row input.pv-cr{width:48px}
   }
 </style>
 </head>
