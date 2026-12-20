@@ -3382,7 +3382,7 @@
     var box = document.getElementById('prepCard');
     if(!box) return;
     var p = prepCommon();
-    var d = p.d, c = p.c, isT = p.isT, m = p.m, latest = p.latest, myG = p.myG;
+    var d = p.d, c = p.c, isT = p.isT, m = p.m, rec = p.rec, latest = p.latest, myG = p.myG;
     var after = afterLoadInfo();
     var html = '<div class="card-head"><h2>' + (isT ? '🔄 전과 합격 준비' : '🎯 복전 합격 준비') + '</h2><span class="badge">' + (m ? esc(shortMajor(m)).slice(0,22) : '학과 선택') + '</span></div>';
     /* ① 합격에 필요한 평점 */
