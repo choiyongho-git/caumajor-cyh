@@ -3784,7 +3784,7 @@
     }
     renderWishBox();
     var sb = document.getElementById('settingsBody');
-    var openSet = (ui.settingsOpen !== null && ui.settingsOpen !== undefined) ? !!ui.settingsOpen : (state.courses.length === 0 && (!state.quickSems || state.quickSems.length === 0));
+    var openSet = (ui.settingsOpen !== null && ui.settingsOpen !== undefined) ? !!ui.settingsOpen : false;
     if(sb) sb.hidden = !openSet;
     var sbtn = document.getElementById('setSumBtn');
     if(sbtn) sbtn.setAttribute('aria-expanded', String(openSet));
