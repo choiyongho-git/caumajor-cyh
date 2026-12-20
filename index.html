@@ -86,7 +86,7 @@
   .field label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin:0 0 5px 2px}
   .field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
   .field-row3{display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:8px}
-  input[type=text], input[type=number], select, textarea{
+  input[type=text], input[type=number], input[type=search], select, textarea{
     font:inherit; font-size:14px; color:var(--ink); background:var(--card2); border:1.5px solid transparent; border-radius:12px;
     padding:10px 12px; width:100%; outline:none; min-height:42px; transition:border-color .15s, background-color .15s;
   }
@@ -523,6 +523,7 @@
   .qp-row select{padding-right:24px; background-position:right 7px center; font-weight:700}
   .qp-list{margin-top:7px; max-height:260px; overflow:auto; -webkit-overflow-scrolling:touch; border-radius:10px; background:var(--card)}
   .qp-list:empty{display:none}
+  .qp-cov{padding:8px 10px; font-size:11px; color:var(--amber); font-weight:700; line-height:1.45; border-bottom:1px solid var(--line); word-break:keep-all}
   .qp-item{width:100%; display:flex; align-items:center; gap:7px; padding:9px 10px; border-top:1px solid var(--line); text-align:left}
   .qp-item:first-child{border-top:0}
   .qp-item:active{background:var(--blue-soft)}
@@ -3049,7 +3050,13 @@
     ui.pickSem = sem;
     var semOpts = SEMESTERS.map(function(s){ return '<option value="' + s.id + '"' + (s.id === sem ? ' selected' : '') + '>' + s.label + '</option>'; }).join('');
     box.innerHTML = '<div class="qp">' +
-      '<div class="qp-head"><b>📚 학과 실제 과목에서 빠르게 담기</b></div>' +
+      '<div class="qp-head"><b>📚 학과 실제 과목에서 빠르게 담기</b>' + (function(){
+        if(courseDB.status !== 'ready') return '';
+        var dd = pickerDept();
+        if(!dd) return '';
+        var lb = dd.coverage === 'full' ? '전체 교과과정' : (dd.coverage === 'partial' ? '전필만 수록' : '미수록');
+        return '<span class="badge">' + lb + '</span>';
+      })() + '</div>' +
       '<div class="quick-row qp-src">' +
         '<button type="button" data-act="pick-src" data-v="main" class="' + (srcMain ? 'on' : '') + '">' + esc(labelMain) + '</button>' +
         '<button type="button" data-act="pick-src" data-v="double" class="' + (srcMain ? '' : 'on') + '">' + esc(labelDbl) + '</button>' +
@@ -3085,7 +3092,13 @@
       return String(c.name || '').toLowerCase().indexOf(q) >= 0 || String(c.code || '').toLowerCase().indexOf(q) >= 0;
     });
     if(!rows.length){ el.innerHTML = '<div class="empty">조건에 맞는 과목이 없어요.</div>'; return; }
-    var html = '';
+    var covLine = '';
+    if(dep.coverage === 'partial'){
+      var pu = safeUrl(dep.curriculumUrl);
+      covLine = '<div class="qp-cov">2026 공식 전공필수 과목만 수록 · 전선/전기는 학과 교과과정 페이지 확인' +
+        (pu ? ' · <a class="linkbtn" href="' + esc(pu) + '" target="_blank" rel="noopener">교과과정 ↗</a>' : '') + '</div>';
+    }
+    var html = covLine;
     rows.forEach(function(c){
       var idx = dep.courses.indexOf(c);
       var cls = c.category === '전필' ? 'req' : (c.category === '전선' ? 'elec' : 'base');
