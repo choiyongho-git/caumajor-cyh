@@ -531,6 +531,60 @@
   .qp-name small{display:block; font-size:10.5px; color:var(--muted); font-weight:600; margin-top:1px}
   .qp-plus{flex:none; font-size:15px; font-weight:800; color:var(--blue-ink)}
 
+
+  /* ---------- 희망학과 칩 · 비교 ---------- */
+  .wish-box{padding:0 2px 10px}
+  .wish-chips{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .wchip{display:inline-flex; align-items:center; background:var(--card2); border-radius:999px; overflow:hidden}
+  .wchip.on{background:var(--blue-soft)}
+  .wchip-main{font-size:11.5px; font-weight:800; padding:7px 10px; color:var(--muted)}
+  .wchip.on .wchip-main{color:var(--blue-ink)}
+  .wchip-x{font-size:13px; font-weight:800; padding:0 9px 0 2px; color:var(--muted); line-height:1}
+  .wish-addbtn{font-size:11.5px; font-weight:800; padding:7px 10px; border-radius:999px; background:var(--blue-soft); color:var(--blue-ink)}
+  .wish-add{display:flex; gap:5px; align-items:center; width:100%}
+  .wish-add select{flex:1; min-width:0; min-height:36px; padding:6px 24px 6px 10px; font-size:12px; border-radius:10px}
+  .wish-add .btn-soft,.wish-add .btn-ghost{padding:7px 10px; font-size:11.5px; white-space:nowrap}
+  .wish-full{font-size:11px; color:var(--muted); font-weight:700}
+  .wish-hint{margin:6px 2px 0; font-size:10.5px; color:var(--muted); line-height:1.45; word-break:keep-all}
+  /* ---------- 최근 3년 커트라인 추이 ---------- */
+  .yr3{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:9px 0 0}
+  .yr3 .y{position:relative; background:var(--card2); border-radius:12px; padding:8px 8px 9px; text-align:center}
+  .yr3 .yr{display:block; font-size:10px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+  .ytag{display:inline-block; font-style:normal; font-size:9px; font-weight:800; padding:1px 5px; border-radius:6px; margin-bottom:2px}
+  .ytag.off{background:var(--blue-soft); color:var(--blue-ink)}
+  .ytag.est{background:var(--amber-soft); color:var(--amber)}
+  .ytag.none{background:var(--line); color:var(--muted)}
+  .yr3 .yo{margin-top:3px}
+  .yr3 .yo + .yo{margin-top:5px; padding-top:5px; border-top:1px solid var(--line)}
+  .yr3 .yo b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em}
+  .yr3 .yo span{display:block; font-size:9.5px; color:var(--muted); font-weight:700; margin-top:1px}
+  .est-box{margin-top:8px; background:var(--amber-soft); border-radius:12px; padding:9px 11px}
+  .est-disc{display:block; font-size:10.5px; font-weight:800; color:var(--amber); line-height:1.45; word-break:keep-all}
+  .est-note{margin:5px 0 0; font-size:10.5px; color:var(--ink); line-height:1.5; word-break:keep-all}
+  .est-note .linkbtn{font-size:10px; padding:3px 6px; margin-left:2px}
+  /* ---------- 희망학과 비교 카드 ---------- */
+  .wcmp{display:flex; flex-direction:column; gap:7px}
+  .wcmp-row{width:100%; display:grid; grid-template-columns:1.25fr .8fr .95fr 1.15fr auto; gap:7px; align-items:center; text-align:left; background:var(--card2); border-radius:13px; padding:10px 11px}
+  .wcmp-row.on{background:var(--blue-soft)}
+  .wcmp-name b{display:block; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.3}
+  .wcmp-rank{display:inline-block; font-size:9.5px; font-weight:800; color:var(--blue-ink); background:var(--card); border-radius:6px; padding:1px 5px; margin-bottom:2px}
+  .wcmp-name small, .wcmp-col small{display:block; font-size:10px; color:var(--muted); font-weight:700; margin-top:2px; line-height:1.35}
+  .wcmp-col span{display:block; font-size:9.5px; color:var(--muted); font-weight:800; letter-spacing:.02em}
+  .wcmp-col b{display:block; font-size:13px; font-weight:800; margin-top:1px}
+  .wcmp-col b.ok{color:var(--green)}
+  .wcmp-col b.bad{color:var(--red)}
+  .wcmp-col b.none{color:var(--muted)}
+  .wcmp-col small i.mini{font-style:normal; font-size:9px; font-weight:800; padding:1px 4px; border-radius:5px; margin-right:3px}
+  i.mini.off{background:var(--blue-soft); color:var(--blue-ink)}
+  i.mini.est{background:var(--amber-soft); color:var(--amber)}
+  i.mini.none{background:var(--line); color:var(--muted)}
+  .wcmp-go{font-size:10.5px; font-weight:800; color:var(--blue-ink); white-space:nowrap}
+  @media (max-width:600px){
+    .wcmp-row{grid-template-columns:1fr 1fr 1fr; gap:6px 8px}
+    .wcmp-name{grid-column:1 / -1}
+    .wcmp-go{grid-column:1 / -1; text-align:right}
+  }
+
   @media (max-width:600px){
     .subtabs{top:51px; gap:4px}
     .qp-row{grid-template-columns:1fr 1.15fr}
@@ -587,6 +641,7 @@
           </div>
           <span class="badge" id="entryBadge">2026학번</span>
         </div>
+        <div id="wishBox" class="wish-box"></div>
         <div id="settingsBody">
           <div class="field">
             <label for="entryYear">입학년도 (학번)</label>
@@ -706,6 +761,7 @@
 
     <!-- ========== TAB 2: 합격 준비·전략 (핵심 결과) ========== -->
     <div class="tabpanel" id="panel-prep" data-panel="prep" hidden>
+      <section class="card" id="wishCompareCard" hidden></section>
       <section class="card" id="prepCard"></section>
       <section class="card" id="strategyCard"></section>
     </div>
@@ -987,21 +1043,7 @@
      · 중앙대는 50%·70% 컷을 공식 공개하지 않음 → 확인된 숫자만 표시
      · kind: 'cut' = 마지막 합격자 평균평점, 'standard' = 공개된 합격자 평균평점 선발 기준
      ============================================================ */
-  var SRC = {
-    society: {name:'사회과학대학 공지 (2026-01)', url:'https://society.cau.ac.kr/community/notice/View.asp?IDX=10537'},
-    society25b: {name:'사회과학대학 공지 (2025-07)', url:'https://society.cau.ac.kr/community/notice/View.asp?IDX=10503'},
-    society25a: {name:'사회과학대학 공지 (2025-01)', url:'https://society.cau.ac.kr/community/notice/View.asp?IDX=10472'},
-    human: {name:'인문대학 공지 (2026-01-21)', url:'http://human.cau.ac.kr/community/notice/View.asp?IDX=6757'},
-    coe: {name:'공과대학 공지 (2026-01-20)', url:'https://coe.cau.ac.kr/sub/sub04_01.php?boardid=notice&mode=view&idx=1304'},
-    ict: {name:'창의ICT공과대학 공지 (2026-01-20)', url:'https://ie.cau.ac.kr/sch_5/notice.php?p_idx=2310'},
-    sw: {name:'소프트웨어대학 공지 (2026-01-20)', url:'https://cse.cau.ac.kr/sub05/sub0501.php?nmode=view&code=oktomato_bbs05&uid=3351'},
-    ai: {name:'AI학과 공지 (2026-04-21)', url:'https://ai.cau.ac.kr/admin/sub01/sub0105.php?category=1&view=detail&no=3319'},
-    bne: {name:'경영경제대학 공지 (2026-04-21)', url:'https://bne.cau.ac.kr/bneNews/notice/view.php?page=1&s_key=&s_word=&idx=1670'},
-    stat: {name:'응용통계학과 공지 (2026-01-28)', url:'https://stat.cau.ac.kr/notice/undergraduate?cate=%ED%95%99%EC%82%AC&page=1&seq=95'},
-    arts: {name:'예술대학 공지 (2026-01-20)', url:'https://arts.cau.ac.kr/user-datas/ko/notice_list.asp?pageNo=1&ax_no=1012&type=%ED%95%99%EC%82%AC'},
-    sport: {name:'체육대학 공지 (2026-04-20)', url:'http://sport.cau.ac.kr/u2_notice/14530'},
-    notice2: {name:'중앙대 2026-2학기 다전공 신청 안내 (2026-04-22)', url:'https://www.cau.ac.kr/cms/FR_CON/BoardView.do?BBS_SEQ=29798&BOARD_CATEGORY_NO=&BOARD_SEQ=4&CONTENTS_NO=3&MENU_ID=100&P_TAB_NO=&SITE_NO=&TAB_NO='}
-  };
+  var SRC = {"society26b": {"name": "사회과학대학 공지 (2026-10-21)", "url": "https://society.cau.ac.kr/community/notice/View.asp?IDX=10584"}, "society": {"name": "사회과학대학 공지 (2026-01)", "url": "https://society.cau.ac.kr/community/notice/View.asp?IDX=10537"}, "society25b": {"name": "사회과학대학 공지 (2025-07)", "url": "https://society.cau.ac.kr/community/notice/View.asp?IDX=10503"}, "society25a": {"name": "사회과학대학 공지 (2025-01)", "url": "https://society.cau.ac.kr/community/notice/View.asp?IDX=10472"}, "human26b": {"name": "인문대학 공지 (2026-08-05)", "url": "http://human.cau.ac.kr/community/notice/View.asp?IDX=6783"}, "human": {"name": "인문대학 공지 (2026-01-21)", "url": "http://human.cau.ac.kr/community/notice/View.asp?IDX=6757"}, "human25b": {"name": "인문대학 공지 (2025-07)", "url": "http://human.cau.ac.kr/community/notice/View.asp?IDX=6718"}, "human25a": {"name": "인문대학 공지 (2025-01)", "url": "http://human.cau.ac.kr/community/notice/View.asp?IDX=6694"}, "coe26b": {"name": "공과대학 공지 (2026-07-16)", "url": "https://coe.cau.ac.kr/sub/sub04_01.php?boardid=notice&mode=view&idx=1360"}, "coe": {"name": "공과대학 공지 (2026-01-20)", "url": "https://coe.cau.ac.kr/sub/sub04_01.php?boardid=notice&mode=view&idx=1304"}, "coe25b": {"name": "공과대학 공지 (2025-07)", "url": "https://coe.cau.ac.kr/sub/sub04_01.php?boardid=notice&mode=view&idx=1224"}, "coe25a": {"name": "공과대학 공지 (2025-01)", "url": "https://coe.cau.ac.kr/sub/sub04_01.php?boardid=notice&mode=view&idx=1108"}, "ict": {"name": "창의ICT공과대학 공지 (2026-01-20)", "url": "https://ie.cau.ac.kr/sch_5/notice.php?p_idx=2310"}, "ict25a": {"name": "창의ICT공과대학 공지 (2025-01)", "url": "https://ict.cau.ac.kr/em/notice.php?p_idx=918&p_mode=view"}, "sw": {"name": "소프트웨어대학 공지 (2026-01-20)", "url": "https://cse.cau.ac.kr/sub05/sub0501.php?nmode=view&code=oktomato_bbs05&uid=3351"}, "sw25b": {"name": "소프트웨어대학 공지 (2025-09-09)", "url": "https://cse.cau.ac.kr/sub05/sub0501.php?nmode=view&code=oktomato_bbs05&uid=3223"}, "sw25a": {"name": "소프트웨어대학 공지 (2025-01-21)", "url": "https://cse.cau.ac.kr/sub05/sub0501.php?nmode=view&code=oktomato_bbs05&uid=3089"}, "ai": {"name": "AI학과 공지 (2026-04-21)", "url": "https://ai.cau.ac.kr/admin/sub01/sub0105.php?category=1&view=detail&no=3319"}, "bne26b": {"name": "경영경제대학 공지 (2026-08-27)", "url": "https://bne.cau.ac.kr/bneNews/notice/view.php?page=1&s_key=&s_word=&idx=1705"}, "bne": {"name": "경영경제대학 공지 (2026-04-21)", "url": "https://bne.cau.ac.kr/bneNews/notice/view.php?page=1&s_key=&s_word=&idx=1670"}, "bne25b": {"name": "경영경제대학 공지 (2025-08)", "url": "https://bne.cau.ac.kr/bneNews/notice/view.php?page=1&s_key=&s_word=&idx=1593"}, "bne25a": {"name": "경영경제대학 공지 (2025-01)", "url": "https://bne.cau.ac.kr/bneNews/notice/view.php?page=1&s_key=&s_word=&idx=1568"}, "stat": {"name": "응용통계학과 공지 (2026-01-28)", "url": "https://stat.cau.ac.kr/notice/undergraduate?cate=%ED%95%99%EC%82%AC&page=1&seq=95"}, "arts26b": {"name": "예술대학 공지 (2026-07)", "url": "https://arts.cau.ac.kr/user-datas/ko/notice_list.asp?pageNo=1&ax_no=1070&type=%ED%95%99%EC%82%AC"}, "arts": {"name": "예술대학 공지 (2026-01-20)", "url": "https://arts.cau.ac.kr/user-datas/ko/notice_list.asp?pageNo=1&ax_no=1012&type=%ED%95%99%EC%82%AC"}, "arts25b": {"name": "예술대학 공지 (2025-07)", "url": "https://arts.cau.ac.kr/user-datas/ko/notice_list.asp?pageNo=1&ax_no=961&type=%ED%95%99%EC%82%AC"}, "arts25a": {"name": "예술대학 공지 (2025-01)", "url": "https://arts.cau.ac.kr/user-datas/ko/notice_list.asp?pageNo=1&ax_no=891&type=%ED%95%99%EC%82%AC"}, "sport26b": {"name": "체육대학 공지 (2026-07)", "url": "http://sport.cau.ac.kr/u2_notice/15457"}, "sport": {"name": "체육대학 공지 (2026-04-20)", "url": "http://sport.cau.ac.kr/u2_notice/14530"}, "cobio26b": {"name": "생명공학대학 공지 (2026-07)", "url": "https://cobiotech.cau.ac.kr/em/em-1.php?p_idx=767&p_mode=view"}, "cobio26a": {"name": "생명공학대학 공지 (2026-01)", "url": "https://cobiotech.cau.ac.kr/em/em-1.php?p_idx=710&p_mode=view"}, "cobio25b": {"name": "생명공학대학 공지 (2025-07)", "url": "https://cobiotech.cau.ac.kr/em/em-1.php?p_idx=544&p_mode=view"}, "cobio25a": {"name": "생명공학대학 공지 (2025-01)", "url": "https://cobiotech.cau.ac.kr/em/em-1.php?p_idx=445&p_mode=view"}, "notice2": {"name": "중앙대 2026-2학기 다전공 신청 안내 (2026-04-22)", "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?BBS_SEQ=29798&BOARD_CATEGORY_NO=&BOARD_SEQ=4&CONTENTS_NO=3&MENU_ID=100&P_TAB_NO=&SITE_NO=&TAB_NO="}};
   var COLLEGE_NOTICE = {
     '인문대학': 'http://human.cau.ac.kr/community/notice/View.asp?IDX=6757',
     '사회과학대학': 'https://society.cau.ac.kr/community/notice/View.asp?IDX=10537',
@@ -1023,81 +1065,8 @@
     if(extra){ for(var k in extra){ if(Object.prototype.hasOwnProperty.call(extra,k)) o[k]=extra[k]; } }
     return o;
   }
-  var CUTOFFS = {
-    // ----- 사회과학대학 (2026-1 최신 + 2025-2, 2025-1 이력) -----
-    soc_pol: {latest:c('2026-1',3.76,'30/57','열람용 평균평점 높은 순','society'), hist:[c('2025-2',3.60,'22/44','','society25b'), c('2025-1',3.51,'39/57','','society25a')]},
-    soc_adm: {latest:c('2026-1',4.00,'35/99','열람용 평균평점 높은 순','society'), hist:[c('2025-2',3.95,'19/51','','society25b'), c('2025-1',3.90,'30/77','','society25a')]},
-    soc_psy: {latest:c('2026-1',3.97,'25/80','열람용 평균평점 높은 순','society'), hist:[c('2025-2',3.97,'25/70','','society25b'), c('2025-1',4.09,'26/115','','society25a')]},
-    soc_lis: {latest:c('2026-1',2.29,'16/16','열람용 평균평점 높은 순','society'), hist:[c('2025-2',2.98,'13/13','','society25b'), c('2025-1',2.70,'10/11','','society25a')]},
-    soc_wel: {latest:c('2026-1',3.42,'12/16','열람용 평균평점 높은 순','society'), hist:[c('2025-2',3.18,'7/10','','society25b'), c('2025-1',3.12,'8/9','','society25a')]},
-    soc_dmc: {latest:c('2026-1',4.39,'12/105','열람용 평균평점 높은 순','society'), hist:[c('2025-2',4.22,'13/85','','society25b'), c('2025-1',4.27,'13/95','','society25a')]},
-    soc_jou: {latest:c('2026-1',4.21,'6/45','열람용 평균평점 높은 순','society'), hist:[c('2025-2',4.20,'5/37','','society25b'), c('2025-1',4.20,'9/45','','society25a')]},
-    soc_urb: {latest:c('2026-1',3.80,'24/56','열람용 평균평점 높은 순','society'), hist:[c('2025-2',3.78,'26/55','','society25b'), c('2025-1',3.95,'24/86','2025-1 기준: 복수전공 3.95 이상','society25a')]},
-    soc_soc: {latest:c('2026-1',3.20,'17/27','열람용 평균평점 높은 순','society'), hist:[c('2025-2',3.35,'17/23','','society25b'), c('2025-1',3.76,'15/32','','society25a')]},
-    // ----- 인문대학 (2026-1 · 공개된 '합격자 평균평점 선발기준') -----
-    hum_kor: {latest:c('2026-1',2.50,'23/23','합격자 평균평점 선발기준 (열람용 평점평균)','human',{kind:'standard'})},
-    hum_eng: {latest:c('2026-1',2.00,'13/14','합격자 평균평점 선발기준','human',{kind:'standard'})},
-    hum_deu: {latest:c('2026-1',2.00,'3/3','합격자 평균평점 선발기준','human',{kind:'standard'})},
-    hum_fra: {latest:c('2026-1',2.00,'4/4','합격자 평균평점 선발기준','human',{kind:'standard'})},
-    hum_rus: {latest:c('2026-1',3.00,'3/3','합격자 평균평점 선발기준 · 러시아어권 국적이 아닌 자','human',{kind:'standard'})},
-    hum_jpn: {latest:c('2026-1',2.00,'15/15','합격자 평균평점 선발기준','human',{kind:'standard'})},
-    hum_chn: {latest:c('2026-1',2.00,'9/9','합격자 평균평점 선발기준','human',{kind:'standard'})},
-    hum_phi: {latest:c('2026-1',3.00,'8/11','합격자 평균평점 선발기준','human',{kind:'standard'})},
-    hum_his: {latest:c('2026-1',2.80,'8/9','합격자 평균평점 선발기준','human',{kind:'standard'})},
-    // ----- 공과대학 (2026-1 · 마지막 합격자 평균평점) -----
-    eng_env: {latest:c('2026-1',2.92,'8/8','평점평균','coe')},
-    eng_urb: {latest:c('2026-1',3.52,'8/14','평점평균, 이수학차','coe')},
-    eng_arc: {latest:c('2026-1',3.06,'3/3','평점평균','coe')},
-    eng_chem: {latest:c('2026-1',3.60,'12/37','교과목 이수 내역, 평점, 다전공 이수 의지, 원소속 학과, 동일학과 합격자 수 등 종합 검토','coe')},
-    eng_me: {latest:c('2026-1',3.93,'9/35','평점, 학업수행 능력 및 전공 적부 일치성','coe')},
-    eng_nuc: {latest:c('2026-1',2.63,'24/24','에너지시스템공학부 단위 선발 · 전공 이수과목 충족','coe')},
-    eng_pgm: {latest:c('2026-1',2.63,'24/24','에너지시스템공학부 단위 선발 · 전공 이수과목 충족','coe')},
-    eng_pge: {latest:c('2026-1',2.63,'24/24','에너지시스템공학부 단위 선발 · 전공 이수과목 충족','coe')},
-    eng_mat: {latest:c('2026-1',null,'0/2','첨단소재공학과 2026-1 지원 2명·선발 0명 (공개된 합격자 없음)','coe')},
-    // ----- 창의ICT공과대학 (2026-1) -----
-    ict_ee: {latest:c('2026-1',3.51,'32/52','평점평균 3.5 이상 선발 (연관성·상대적 평점 고려, 단일전공 정원 약 15% 내외)','ict')},
-    ict_nano: {latest:c('2026-1',3.29,'13/14','평점평균 3.00 이상 선발 (공지 표기: 융합공학부 나노소재공학)','ict')},
-    ict_bme: {latest:c('2026-1',3.10,'18/18','평점평균 3.00 이상 선발','ict')},
-    etc_semi: {latest:c('2026-1',3.19,'27/27','평점평균 3.00 이상 신청 가능 · 재학생 제외','ict')},
-    // ----- 소프트웨어대학 (2026-1) -----
-    sw_sw: {latest:c('2026-1',4.00,'25/60','평균평점 4.0 이상 선발 · 연간 복수·부전공 선발인원 총 60명 내외 유지','sw')},
-    sw_ai: {latest:c('2026-1',4.00,'13/50','지원동기·전공기초지식·전공적합도·학습역량 (평점 외 요소 반영)','ai')},
-    // ----- 경영경제대학 (2026-1 · 대학 공지 PDF) -----
-    biz_man: {latest:c('2026-1',4.36,'37/216','평균평점','bne')},
-    biz_eco: {latest:c('2026-1',2.43,'162/162','평균평점','bne')},
-    biz_sta: {latest:c('2026-1',3.90,'53/107','평균평점 (경영경제대학 공지 PDF) · 응용통계학과 공지에는 3.80(51/85)로 기재','bne')},
-    biz_ad: {latest:c('2026-1',4.00,'5/65','1차: 학점 4.0 이상 / 2차: 서류전형 및 면접','bne')},
-    biz_log: {latest:c('2026-1',4.26,'5/30','평균평점 및 전공적합도 고려','bne')},
-    biz_sec: {latest:c('2026-1',4.20,'6/24','평균평점','bne')},
-    // ----- 예술대학 (2026-1 공지 PDF) -----
-    art_the: {latest:c('2026-1',4.47,'1/7','재학 학기·전공·학업성적, 자기소개서·학업계획서, 연극적 소양·기질','arts')},
-    art_fil: {latest:c('2026-1',3.80,'1/9','자기소개서·학업계획서·학업성적','arts')},
-    art_spa: {latest:c('2026-1',null,'0/8','2026-1 선발 0명 (공개된 합격자 없음)','arts')},
-    art_wri: {latest:c('2026-1',2.41,'4/7','평점, 자기소개서, 학업계획서','arts')},
-    art_pho: {latest:c('2026-1',3.52,'11/17','평점, 자기소개서 (가진급 학년 기준 4학년 미만)','arts')},
-    art_dan: {latest:c('2026-1',null,'0/1','본인 창작작품 2분 실현 영상(실기) · 2026-1 선발 0명','arts')},
-    art_kpa: {latest:c('2026-1',null,'','한국화전공 2026-1 모집 없음','arts')},
-    art_wpa: {latest:c('2026-1',null,'0/1','주전공 학부 2학기 이상 7학기 미만, 평균평점 3.0 이상, 전공 관련순, 포트폴리오 · 2026-1 선발 0명','arts')},
-    art_scu: {latest:c('2026-1',3.39,'2/3','제출서류(지원동기, 포트폴리오)','arts')},
-    art_cra: {latest:c('2026-1',3.13,'13/16','평균 3.0 이상, 자기소개서','arts')},
-    art_vd: {latest:c('2026-1',4.28,'3/18','자기소개서, 전공 정원의 10~15%, 성적, 전공 관련순, 저학년 우선','arts')},
-    art_id: {latest:c('2026-1',4.25,'2/8','평점 4.0 이상, 포트폴리오 심사','arts')},
-    art_int: {latest:c('2026-1',3.84,'5/9','평균 평점 3.5 이상, 전공희망서','arts')},
-    art_fas: {latest:c('2026-1',2.31,'12/12','2학기 이상 이수, 평균평점 2.5 이상','arts')},
-    art_cmp: {latest:c('2026-1',null,'0/4','면접 및 실기 평가(작곡·화성학 80%, 피아노 20%) · 2026-1 선발 0명','arts')},
-    art_orc: {latest:c('2026-1',null,'0/1','면접 및 실기 평가(Concerto/Sonata 한 악장) · 2026-1 선발 0명','arts')},
-    art_trp: {latest:c('2026-1',null,'0/1','자기소개서, 지원동기 및 목적 · 2026-1 선발 0명','arts')},
-    art_trm: {latest:c('2026-1',null,'0/1','파트별 심사(전공 능력·전통음악 이해력) · 2026-1 선발 0명','arts')},
-    art_tv: {latest:c('2026-1',3.25,'3/6','자기소개서(50%) / 포트폴리오(50%)','arts')},
-    art_pop: {latest:c('2026-1',2.93,'1/5','자기소개서(30%) / 포트폴리오(70%)','arts')},
-    art_gam: {latest:c('2026-1',2.28,'7/7','자기소개서(30%) / 포트폴리오(70%)','arts')},
-    // ----- 체육대학 (2026-1 신청자 없음 · 2026-2 기준) -----
-    pe_lei: {latest:c('2026-2',3.00,'','2026-2 합격 커트라인: 평균평점 3.0 이상 (2026-1은 신청자 없음)','sport',{kind:'standard'})},
-    pe_ind: {latest:c('2026-2',3.00,'','2026-2 합격 커트라인: 평균평점 3.0 이상 (2026-1은 신청자 없음)','sport',{kind:'standard'})},
-    pe_gol: {latest:c('2026-2',3.00,'','2026-2 합격 커트라인: 평균평점 3.0 이상 (2026-1은 신청자 없음)','sport',{kind:'standard'})}
-  };
-  // 응용통계학과는 학과 공지(2026-01-28)와 대학 공지 PDF(2026-04-21) 수치가 달라 둘 다 안내
-  CUTOFFS.biz_sta = {latest:c('2026-1',3.90,'53/107','평균평점 (경영경제대학 공지 PDF 2026-04-21)','bne'), alt:c('2026-1',3.80,'51/85','평점평균 (응용통계학과 공지 2026-01-28)','stat')};
+  var CUTOFFS = {"soc_pol": {"latest": {"term": "2026-2", "gpa": 3.5, "ratio": "18/34", "sel": "열람용 평균평점 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 3.76, "ratio": "30/57", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 3.6, "ratio": "22/44", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 3.51, "ratio": "39/57", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "soc_adm": {"latest": {"term": "2026-2", "gpa": 3.83, "ratio": "15/37", "sel": "열람용 평균평점 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 4.0, "ratio": "35/99", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 3.95, "ratio": "19/51", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 3.9, "ratio": "30/77", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "soc_psy": {"latest": {"term": "2026-2", "gpa": 4.06, "ratio": "18/47", "sel": "열람용 평균평점 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 3.97, "ratio": "25/80", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 3.97, "ratio": "25/70", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 4.09, "ratio": "26/115", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "soc_lis": {"latest": {"term": "2026-2", "gpa": 3.2, "ratio": "8/10", "sel": "열람용 평균평점 3.0 이상 신청자 중 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 2.29, "ratio": "16/16", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 2.98, "ratio": "13/13", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 2.7, "ratio": "10/11", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "soc_wel": {"latest": {"term": "2026-2", "gpa": 3.32, "ratio": "6/6", "sel": "열람용 평균평점 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 3.42, "ratio": "12/16", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 3.18, "ratio": "7/10", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 3.12, "ratio": "8/9", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "soc_dmc": {"latest": {"term": "2026-2", "gpa": 4.24, "ratio": "10/59", "sel": "열람용 평균평점 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 4.39, "ratio": "12/105", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 4.22, "ratio": "13/85", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 4.27, "ratio": "13/95", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "soc_jou": {"latest": {"term": "2026-2", "gpa": 4.16, "ratio": "5/23", "sel": "열람용 평균평점 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 4.21, "ratio": "6/45", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 4.2, "ratio": "5/37", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 4.2, "ratio": "9/45", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "soc_urb": {"latest": {"term": "2026-2", "gpa": 3.8, "ratio": "25/46", "sel": "열람용 평균평점 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 3.8, "ratio": "24/56", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 3.78, "ratio": "26/55", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 3.95, "ratio": "24/86", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "soc_soc": {"latest": {"term": "2026-2", "gpa": 3.2, "ratio": "17/20", "sel": "열람용 평균평점 높은 순", "src": "society26b"}, "hist": [{"term": "2026-1", "gpa": 3.2, "ratio": "17/27", "sel": "열람용 평균평점 높은 순", "src": "society"}, {"term": "2025-2", "gpa": 3.35, "ratio": "17/23", "sel": "열람용 평균평점 높은 순", "src": "society25b"}, {"term": "2025-1", "gpa": 3.76, "ratio": "15/32", "sel": "열람용 평균평점 높은 순", "src": "society25a"}]}, "hum_kor": {"latest": {"term": "2026-2", "gpa": 2.5, "ratio": "11/11", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 2.5, "ratio": "23/23", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "kind": "standard"}, {"term": "2025-2", "gpa": 2.5, "ratio": "13/13", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "kind": "standard"}, {"term": "2025-1", "gpa": 2.1, "ratio": "19/19", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25a", "kind": "standard"}]}, "hum_eng": {"latest": {"term": "2026-2", "gpa": 2.0, "ratio": "13/13", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 2.0, "ratio": "13/14", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "kind": "standard"}, {"term": "2025-2", "gpa": 2, "ratio": "16/16", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "kind": "standard"}, {"term": "2025-1", "gpa": 2, "ratio": "14/14", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25a", "kind": "standard"}]}, "hum_deu": {"latest": {"term": "2026-2", "gpa": 2.0, "ratio": "4/4", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 2.0, "ratio": "3/3", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "kind": "standard"}, {"term": "2025-2", "gpa": 2, "ratio": "2/2", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "kind": "standard"}, {"term": "2025-1", "gpa": null, "ratio": "", "sel": "", "src": "human25a", "note": "2025-1 선발 없음", "kind": "standard"}]}, "hum_fra": {"latest": {"term": "2026-2", "gpa": null, "ratio": "", "sel": "", "src": "human26b", "note": "2026-2 선발 없음", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 2.0, "ratio": "4/4", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "kind": "standard"}, {"term": "2025-2", "gpa": 2, "ratio": "2/2", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "kind": "standard"}, {"term": "2025-1", "gpa": 2, "ratio": "3/3", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25a", "kind": "standard"}]}, "hum_rus": {"latest": {"term": "2026-2", "gpa": 3.0, "ratio": "1/1", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 3.0, "ratio": "3/3", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "note": "러시아어권 국적이 아닌 자", "kind": "standard"}, {"term": "2025-2", "gpa": 3, "ratio": "0/1", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "note": "러시아어권 국적 학생 제외", "kind": "standard"}, {"term": "2025-1", "gpa": 2.8, "ratio": "3/3", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25a", "kind": "standard"}]}, "hum_jpn": {"latest": {"term": "2026-2", "gpa": 2.5, "ratio": "4/5", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 2.0, "ratio": "15/15", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "kind": "standard"}, {"term": "2025-2", "gpa": 2, "ratio": "15/15", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "kind": "standard"}, {"term": "2025-1", "gpa": 2, "ratio": "17/17", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25a", "kind": "standard"}]}, "hum_chn": {"latest": {"term": "2026-2", "gpa": 2.79, "ratio": "6/6", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 2.0, "ratio": "9/9", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "kind": "standard"}, {"term": "2025-2", "gpa": 2, "ratio": "5/5", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "kind": "standard"}, {"term": "2025-1", "gpa": 2, "ratio": "7/8", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25a", "kind": "standard"}]}, "hum_phi": {"latest": {"term": "2026-2", "gpa": 3.0, "ratio": "11/15", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 3.0, "ratio": "8/11", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "kind": "standard"}, {"term": "2025-2", "gpa": 2.5, "ratio": "8/8", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "kind": "standard"}, {"term": "2025-1", "gpa": 2.5, "ratio": "12/15", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25a", "kind": "standard"}]}, "hum_his": {"latest": {"term": "2026-2", "gpa": 2.8, "ratio": "4/5", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 2.8, "ratio": "8/9", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human", "kind": "standard"}, {"term": "2025-2", "gpa": 2.8, "ratio": "1/1", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25b", "kind": "standard"}, {"term": "2025-1", "gpa": 2.8, "ratio": "12/12", "sel": "합격자 평균평점 선발기준 (이상)", "src": "human25a", "kind": "standard"}]}, "eng_env": {"latest": {"term": "2026-2", "gpa": 2.91, "ratio": "4/4", "sel": "평점평균 · 지원자 전원 선발", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": 2.92, "ratio": "8/8", "sel": "", "src": "coe"}, {"term": "2025-2", "gpa": 3.03, "ratio": "6/6", "sel": "", "src": "coe25b"}, {"term": "2025-1", "gpa": 3.38, "ratio": "7/7", "sel": "", "src": "coe25a"}]}, "eng_urb": {"latest": {"term": "2026-2", "gpa": 3.66, "ratio": "7/10", "sel": "평점평균", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": 3.52, "ratio": "8/14", "sel": "", "src": "coe"}, {"term": "2025-2", "gpa": 3.61, "ratio": "8/14", "sel": "", "src": "coe25b"}, {"term": "2025-1", "gpa": 3.8, "ratio": "9/25", "sel": "", "src": "coe25a"}]}, "eng_arc": {"latest": {"term": "2026-2", "gpa": 3.35, "ratio": "4/4", "sel": "평점평균", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": 3.06, "ratio": "3/3", "sel": "", "src": "coe"}, {"term": "2025-2", "gpa": 3.14, "ratio": "12/12", "sel": "", "src": "coe25b"}, {"term": "2025-1", "gpa": 3.37, "ratio": "7/7", "sel": "", "src": "coe25a"}]}, "eng_chem": {"latest": {"term": "2026-2", "gpa": 3.63, "ratio": "12/27", "sel": "평점평균 · 지원동기(지원자 전원 작성)", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": 3.6, "ratio": "12/37", "sel": "", "src": "coe"}, {"term": "2025-2", "gpa": 3.79, "ratio": "12/25", "sel": "", "src": "coe25b"}, {"term": "2025-1", "gpa": 3.91, "ratio": "12/40", "sel": "", "src": "coe25a"}]}, "eng_me": {"latest": {"term": "2026-2", "gpa": 4.08, "ratio": "5/18", "sel": "평점평균", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": 3.93, "ratio": "9/35", "sel": "", "src": "coe"}, {"term": "2025-2", "gpa": null, "ratio": "0/11", "sel": "2025-2 선발 0명 (지원 11명)", "src": "coe25b"}, {"term": "2025-1", "gpa": 3.91, "ratio": "7/30", "sel": "", "src": "coe25a"}]}, "eng_nuc": {"latest": {"term": "2026-2", "gpa": 2.85, "ratio": "24/24", "sel": "에너지시스템공학부 단위 선발 · 평점평균", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": 2.63, "ratio": "24/24", "sel": "", "src": "coe"}, {"term": "2025-2", "gpa": 2.21, "ratio": "12/13", "sel": "", "src": "coe25b"}, {"term": "2025-1", "gpa": 3.78, "ratio": "7/10", "sel": "", "src": "coe25a"}]}, "eng_pgm": {"latest": {"term": "2026-2", "gpa": 2.85, "ratio": "24/24", "sel": "에너지시스템공학부 단위 선발 · 평점평균", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": 2.63, "ratio": "24/24", "sel": "", "src": "coe"}, {"term": "2025-2", "gpa": 2.21, "ratio": "12/13", "sel": "", "src": "coe25b"}, {"term": "2025-1", "gpa": 3.78, "ratio": "7/10", "sel": "", "src": "coe25a"}]}, "eng_pge": {"latest": {"term": "2026-2", "gpa": 2.85, "ratio": "24/24", "sel": "에너지시스템공학부 단위 선발 · 평점평균", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": 2.63, "ratio": "24/24", "sel": "", "src": "coe"}, {"term": "2025-2", "gpa": 2.21, "ratio": "12/13", "sel": "", "src": "coe25b"}, {"term": "2025-1", "gpa": 3.78, "ratio": "7/10", "sel": "", "src": "coe25a"}]}, "eng_mat": {"latest": {"term": "2026-2", "gpa": 3.64, "ratio": "1/3", "sel": "평점평균", "src": "coe26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "0/2", "sel": "2026-1 선발 0명 (지원 2명)", "src": "coe"}, {"term": "2025-2", "gpa": 3.84, "ratio": "1/1", "sel": "", "src": "coe25b"}, {"term": "2025-1", "gpa": null, "ratio": "0/1", "sel": "2025-1 선발 0명 (지원 1명)", "src": "coe25a"}]}, "ict_ee": {"latest": {"term": "2026-1", "gpa": 3.51, "ratio": "32/52", "sel": "평점평균 3.5 이상 선발 (연관성·상대적 평점 고려, 단일전공 정원 약 15% 내외)", "src": "ict"}, "hist": [{"term": "2025-1", "gpa": 3.5, "ratio": "25/57", "sel": "평점평균 3.00 이상 선발 (연관성·상대적 평점 고려, 단일전공 정원 약 10% 내외)", "src": "ict25a"}]}, "ict_nano": {"latest": {"term": "2026-1", "gpa": 3.29, "ratio": "13/14", "sel": "평점평균 3.00 이상 선발 (융합공학부 나노소재공학)", "src": "ict"}, "hist": [{"term": "2025-1", "gpa": 3.07, "ratio": "21/21", "sel": "융합공학부 단위 선발 · 평점평균 3.00 이상", "src": "ict25a"}]}, "ict_bme": {"latest": {"term": "2026-1", "gpa": 3.1, "ratio": "18/18", "sel": "평점평균 3.00 이상 선발 (융합공학부 바이오메디컬공학)", "src": "ict"}, "hist": [{"term": "2025-1", "gpa": 3.07, "ratio": "21/21", "sel": "융합공학부 단위 선발 · 평점평균 3.00 이상", "src": "ict25a"}]}, "etc_semi": {"latest": {"term": "2026-1", "gpa": 3.19, "ratio": "27/27", "sel": "평점평균 3.00 이상 신청 가능 · 재학생 제외", "src": "ict"}, "hist": [{"term": "2025-1", "gpa": 3.11, "ratio": "21/23", "sel": "평점평균 3.00 이상 선발 · 재학생 제외", "src": "ict25a"}]}, "sw_sw": {"latest": {"term": "2026-1", "gpa": 4.0, "ratio": "25/60", "sel": "평균평점 4.0 이상 선발 · 연간 복수·부전공 선발인원 총 60명 내외 유지", "src": "sw"}, "hist": [{"term": "2025-2", "gpa": 4.12, "ratio": "16/71", "sel": "평균평점 4.1 이상 선발 · 연간 복수·부전공 선발인원 총 40명 내외 유지", "src": "sw25b"}, {"term": "2025-1", "gpa": 4.25, "ratio": "19/119", "sel": "평균평점 · 연간 복수·부전공 선발인원 총 40명 내외 유지", "src": "sw25a"}]}, "sw_ai": {"latest": {"term": "2026-1", "gpa": 4.0, "ratio": "13/50", "sel": "지원동기·전공기초지식·전공적합도·학습역량 (평점 외 요소 반영)", "src": "sw"}, "hist": [{"term": "2025-2", "gpa": 4.13, "ratio": "5/41", "sel": "지원동기·전공기초지식·전공적합도·학습역량 (평점 외 요소 반영)", "src": "sw25b"}, {"term": "2025-1", "gpa": 4.21, "ratio": "4/45", "sel": "지원동기·전공기초지식·전공적합도·학습역량 (평점 외 요소 반영)", "src": "sw25a"}]}, "biz_man": {"latest": {"term": "2026-2", "gpa": 4.27, "ratio": "29/152", "sel": "열람용 평균평점 · 평점평균", "src": "bne26b"}, "hist": [{"term": "2026-1", "gpa": 4.36, "ratio": "37/216", "sel": "", "src": "bne"}, {"term": "2025-2", "gpa": 4.21, "ratio": "36/136", "sel": "", "src": "bne25b"}, {"term": "2025-1", "gpa": 4.36, "ratio": "34/225", "sel": "", "src": "bne25a"}], "est": [{"year": 2025, "label": "4.4 이상", "note": "\"경영대학은 워낙 많은 학생들이 복수전공을 하려고 하기 때문에 커트라인이 매우 높습니다. 거의 4.4 이상 학생들만 복전을 한다고 할 정도\" — 링커리어 편입 멘토 답변", "src": {"name": "링커리어 멘토 Q&A (2025-03-09)", "url": "https://community.linkareer.com/mentor-qna/3987418"}, "gpa": 4.4}]}, "biz_eco": {"latest": {"term": "2026-2", "gpa": 2.5, "ratio": "157/159", "sel": "열람용 평균평점 2.5 · 평점평균", "src": "bne26b"}, "hist": [{"term": "2026-1", "gpa": 2.43, "ratio": "162/162", "sel": "", "src": "bne"}, {"term": "2025-2", "gpa": 3.5, "ratio": "118/148", "sel": "평균평점 — 수학과·응용통계학과 3.00 / 그 외 학과 3.50", "src": "bne25b"}, {"term": "2025-1", "gpa": 3.5, "ratio": "117/139", "sel": "평균평점 — 경영경제대학·자연과학대학 3.00 / 그 외 단과대학 3.50", "src": "bne25a"}]}, "biz_sta": {"latest": {"term": "2026-2", "gpa": 3.81, "ratio": "37/73", "sel": "평점평균", "src": "bne26b"}, "hist": [{"term": "2026-1", "gpa": 3.9, "ratio": "53/107", "sel": "평균평점 (경영경제대학 공지 PDF 2026-04-21)", "src": "bne"}, {"term": "2025-2", "gpa": 3.8, "ratio": "51/85", "sel": "평점평균", "src": "bne25b"}, {"term": "2025-1", "gpa": 4.01, "ratio": "42/108", "sel": "평점평균", "src": "bne25a"}], "alt": {"term": "2026-1", "gpa": 3.8, "ratio": "51/85", "sel": "평점평균 (응용통계학과 공지 2026-01-28)", "src": "stat"}, "est": [{"year": 2026, "label": "3.9 ~ 4.2", "note": "\"복전은 컷이 3.9-4.2인 듯합니다. 복전은 학점만 잘 받으면 돼요.\" — 에브리타임 재학생 답변 (전과 질문에 대한 복전 언급)", "src": {"name": "대학백과/에브리타임 Q&A (2026-01-16)", "url": "https://www.univ100.kr/qna/2/161/view/1348299"}, "lo": 3.9, "hi": 4.2}]}, "biz_ad": {"latest": {"term": "2026-2", "gpa": 4.0, "ratio": "5/61", "sel": "1차 학점(4.0 이상) → 2차 서류전형 및 면접(인성·학업계획·전공적합성 등)", "src": "bne26b"}, "hist": [{"term": "2026-1", "gpa": 4.0, "ratio": "5/65", "sel": "", "src": "bne"}, {"term": "2025-2", "gpa": 4.04, "ratio": "4/35", "sel": "1차 학점(4.0 이상) → 2차 서류전형 및 면접", "src": "bne25b"}, {"term": "2025-1", "gpa": 4.25, "ratio": "4/90", "sel": "1차 학점(4.2 이상) → 2차 서류전형 및 면접", "src": "bne25a"}]}, "biz_log": {"latest": {"term": "2026-2", "gpa": 4.2, "ratio": "5/38", "sel": "평균평점 및 전공적합도 고려", "src": "bne26b"}, "hist": [{"term": "2026-1", "gpa": 4.26, "ratio": "5/30", "sel": "", "src": "bne"}, {"term": "2025-2", "gpa": 4.29, "ratio": "5/56", "sel": "", "src": "bne25b"}, {"term": "2025-1", "gpa": 4.19, "ratio": "5/89", "sel": "", "src": "bne25a"}]}, "biz_sec": {"latest": {"term": "2026-2", "gpa": 4.2, "ratio": "12/22", "sel": "평균평점", "src": "bne26b"}, "hist": [{"term": "2026-1", "gpa": 4.2, "ratio": "6/24", "sel": "", "src": "bne"}, {"term": "2025-2", "gpa": 4.21, "ratio": "4/31", "sel": "", "src": "bne25b"}, {"term": "2025-1", "gpa": 4.22, "ratio": "12/62", "sel": "", "src": "bne25a"}]}, "art_the": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/4", "sel": "선발 0명 (지원 4명)", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 4.47, "ratio": "1/7", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "0/7", "sel": "선발 0명 (지원 7명)", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "0/10", "sel": "선발 0명 (지원 10명)", "src": "arts25a"}]}, "art_fil": {"latest": {"term": "2026-2", "gpa": 4.41, "ratio": "1/7", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 3.8, "ratio": "1/9", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "0/12", "sel": "선발 0명 (지원 12명)", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "0/20", "sel": "선발 0명 (지원 20명)", "src": "arts25a"}]}, "art_spa": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/2", "sel": "선발 0명 (지원 2명)", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "0/8", "sel": "선발 0명 (지원 8명)", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "0/9", "sel": "선발 0명 (지원 9명)", "src": "arts25b"}, {"term": "2025-1", "gpa": 4.04, "ratio": "1/12", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_wri": {"latest": {"term": "2026-2", "gpa": 4.0, "ratio": "1/1", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 2.41, "ratio": "4/7", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 3.12, "ratio": "2/6", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 4.01, "ratio": "2/5", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_pho": {"latest": {"term": "2026-2", "gpa": 4.24, "ratio": "1/4", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 3.52, "ratio": "11/17", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 3.56, "ratio": "10/14", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 3.87, "ratio": "9/24", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_dan": {"latest": {"term": "2026-2", "gpa": 4.27, "ratio": "1/1", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "", "sel": "신청자 없음", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "0/3", "sel": "선발 0명 (지원 3명)", "src": "arts25a"}]}, "art_kpa": {"latest": {"term": "2026-2", "gpa": null, "ratio": "", "sel": "모집 없음", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "", "sel": "모집 없음 (2026-1)", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "", "sel": "모집 없음 (2025-2)", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "", "sel": "모집 없음 (2025-1)", "src": "arts25a"}]}, "art_wpa": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts25b"}, {"term": "2025-1", "gpa": 4.38, "ratio": "1/2", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_scu": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 3.39, "ratio": "2/3", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 3.83, "ratio": "1/1", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 3.3, "ratio": "5/8", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_cra": {"latest": {"term": "2026-2", "gpa": 3.24, "ratio": "4/5", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 3.13, "ratio": "13/16", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 3.6, "ratio": "7/7", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 3.26, "ratio": "10/10", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_vd": {"latest": {"term": "2026-2", "gpa": 3.93, "ratio": "4/13", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 4.28, "ratio": "3/18", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 4.21, "ratio": "4/24", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 4.27, "ratio": "4/38", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_id": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/5", "sel": "선발 0명 (지원 5명)", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 4.25, "ratio": "2/8", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 4.03, "ratio": "1/5", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 4.14, "ratio": "2/24", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_int": {"latest": {"term": "2026-2", "gpa": 3.72, "ratio": "1/4", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 3.84, "ratio": "5/9", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 3.87, "ratio": "5/8", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 3.51, "ratio": "7/14", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_fas": {"latest": {"term": "2026-2", "gpa": 2.5, "ratio": "4/4", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 2.31, "ratio": "12/12", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 3.16, "ratio": "3/3", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 2.94, "ratio": "10/10", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_cmp": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "0/4", "sel": "선발 0명 (지원 4명)", "src": "arts"}, {"term": "2025-2", "gpa": 4.38, "ratio": "1/1", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 3.64, "ratio": "1/4", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_voc": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/0", "sel": "신청·선발 없음", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "", "sel": "다전공 모집 없음", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "", "sel": "신청자 없음", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "", "sel": "다전공 모집 없음", "src": "arts25a"}]}, "art_pia": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/0", "sel": "신청·선발 없음", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "", "sel": "다전공 모집 없음", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "", "sel": "신청자 없음", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "", "sel": "다전공 모집 없음", "src": "arts25a"}]}, "art_orc": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/0", "sel": "신청·선발 없음", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "", "sel": "다전공 모집 없음", "src": "arts25a"}]}, "art_trm": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/0", "sel": "신청·선발 없음", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "0/3", "sel": "선발 0명 (지원 3명)", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts25a"}]}, "art_trp": {"latest": {"term": "2026-2", "gpa": null, "ratio": "0/0", "sel": "신청·선발 없음", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "", "sel": "신청자 없음", "src": "arts25b"}, {"term": "2025-1", "gpa": null, "ratio": "0/1", "sel": "선발 0명 (지원 1명)", "src": "arts25a"}]}, "art_tv": {"latest": {"term": "2026-2", "gpa": 3.25, "ratio": "2/2", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 3.25, "ratio": "3/6", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 3.15, "ratio": "4/5", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 2.69, "ratio": "2/2", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_pop": {"latest": {"term": "2026-2", "gpa": 2.44, "ratio": "4/6", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 2.93, "ratio": "1/5", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": null, "ratio": "", "sel": "신청자 없음", "src": "arts25b"}, {"term": "2025-1", "gpa": 2.66, "ratio": "1/5", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "art_gam": {"latest": {"term": "2026-2", "gpa": 3.88, "ratio": "2/3", "sel": "실기·면접 없음 · 평점평균", "src": "arts26b"}, "hist": [{"term": "2026-1", "gpa": 2.28, "ratio": "7/7", "sel": "실기·면접 없음 · 평점평균", "src": "arts"}, {"term": "2025-2", "gpa": 3.67, "ratio": "6/7", "sel": "실기·면접 없음 · 평점평균", "src": "arts25b"}, {"term": "2025-1", "gpa": 3.63, "ratio": "2/5", "sel": "실기·면접 없음 · 평점평균", "src": "arts25a"}]}, "pe_lei": {"latest": {"term": "2026-2", "gpa": 3.0, "ratio": "", "sel": "2026-2 합격 커트라인: 평균평점 3.0 이상 (합격인원 0명)", "src": "sport26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 3.0, "ratio": "", "sel": "2026-1 합격 커트라인: 평균평점 3.0 이상", "src": "sport", "kind": "standard"}]}, "pe_ind": {"latest": {"term": "2026-2", "gpa": 3.0, "ratio": "", "sel": "2026-2 합격 커트라인: 평균평점 3.0 이상 (합격인원 0명)", "src": "sport26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 3.0, "ratio": "", "sel": "2026-1 합격 커트라인: 평균평점 3.0 이상", "src": "sport", "kind": "standard"}]}, "pe_gol": {"latest": {"term": "2026-2", "gpa": 3.0, "ratio": "", "sel": "2026-2 합격 커트라인: 평균평점 3.0 이상 (합격인원 0명)", "src": "sport26b", "kind": "standard"}, "hist": [{"term": "2026-1", "gpa": 3.0, "ratio": "", "sel": "2026-1 합격 커트라인: 평균평점 3.0 이상", "src": "sport", "kind": "standard"}]}, "bio_ani": {"latest": {"term": "2025-2", "gpa": 3.33, "ratio": "1/1", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25b"}, "hist": [{"term": "2025-1", "gpa": 3.03, "ratio": "1/1", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25a"}]}, "bio_pla": {"latest": {"term": "2025-2", "gpa": 2.27, "ratio": "1/1", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25b"}, "hist": [{"term": "2025-1", "gpa": 3.5, "ratio": "1/1", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25a"}]}, "bio_foo": {"latest": {"term": "2026-2", "gpa": 4.17, "ratio": "2/2", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio26b"}, "hist": [{"term": "2026-1", "gpa": 4.26, "ratio": "5/5", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio26a"}, {"term": "2025-2", "gpa": 3.0, "ratio": "1/1", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25b"}, {"term": "2025-1", "gpa": 3.5, "ratio": "2/3", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25a"}]}, "bio_nut": {"latest": {"term": "2025-2", "gpa": 3.67, "ratio": "2/2", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25b"}, "hist": [{"term": "2025-1", "gpa": 3.5, "ratio": "2/3", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25a"}]}, "bio_sys": {"latest": {"term": "2026-1", "gpa": 3.56, "ratio": "2/2", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio26a"}, "hist": [{"term": "2025-2", "gpa": 4.13, "ratio": "1/2", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25b"}, {"term": "2025-1", "gpa": 2.28, "ratio": "3/3", "sel": "평점평균 · 서류(지원동기 및 학업계획서)", "src": "cobio25a"}]}};
+
 
   // 2027학년도 전과(부) 모집 요강 — 모집인원 [2학년, 3학년, 4학년] · 면접 유형
   var TRANSFER = {
@@ -1206,6 +1175,7 @@
       tab: 'grades',
       inputTab: 'capture',
       quickSems: [],
+      wishExtras: [],
       courses: [],
       target: {scope:'total', gpa:4.0, credits:18}
     };
@@ -1213,7 +1183,7 @@
   var state = defaultState();
   var derived = null;
   var ui = {open:{}, portalText:'', focusId:null, settingsOpen:null, preview:null, previewError:'', capRaw:'', capBusy:false,
-    deptOpen:false, deptCat:'all', deptQuery:'', pickSrc:'double', pickQuery:'', pickSem:null};
+    deptOpen:false, deptCat:'all', deptQuery:'', pickSrc:'double', pickQuery:'', pickSem:null, addWish:false};
   var courseDB = {status:'idle', byId:{}, meta:null, error:''};
   var dbWaiters = [];
   function uid(){ return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -1258,6 +1228,7 @@
       d.quickSems = quickSanitizeList(d.quickSems);
       if(!MAJOR_BY_ID[d.mainId]) d.mainId = 'biz_man';
       if(!MAJOR_BY_ID[d.doubleId] || MAJOR_BY_ID[d.doubleId].noDouble) d.doubleId = 'sw_sw';
+      d.wishExtras = (Array.isArray(d.wishExtras) ? d.wishExtras : []).filter(function(id,i,a){ return MAJOR_BY_ID[id] && !MAJOR_BY_ID[id].noDouble && id !== d.doubleId && a.indexOf(id) === i; }).slice(0,2);
       state = d;
     }catch(e){ state = defaultState(); }
   }
@@ -2455,6 +2426,176 @@
      복전 커트라인 비교
      ============================================================ */
   function shortMajor(m){ return m ? m.name.replace(/\s*전공$/,'') : ''; }
+  /* ---------- 희망학과 (최대 3개) ---------- */
+  function wishIds(){
+    var arr = [state.doubleId];
+    (state.wishExtras || []).forEach(function(id){
+      if(id !== state.doubleId && arr.indexOf(id) < 0 && MAJOR_BY_ID[id] && !MAJOR_BY_ID[id].noDouble) arr.push(id);
+    });
+    return arr.slice(0, 3);
+  }
+  function wishPick(id){
+    if(!MAJOR_BY_ID[id] || MAJOR_BY_ID[id].noDouble || id === state.doubleId) return;
+    var old = state.doubleId;
+    var rest = (state.wishExtras || []).filter(function(x){ return x !== id && x !== old; });
+    state.wishExtras = [old].concat(rest).filter(function(x,i,a){ return x && a.indexOf(x) === i; }).slice(0, 2);
+    state.doubleId = id;
+    state.overrides = {};
+    state.doubleBaseChecked = false;
+    ui.deptCat = 'all'; ui.deptQuery = ''; ui.pickQuery = ''; ui.addWish = false;
+    renderAll();
+    toast('분석 대상: ' + shortMajor(MAJOR_BY_ID[id]) + ' (1지망)');
+  }
+  function renderWishBox(){
+    var box = document.getElementById('wishBox');
+    if(!box) return;
+    var ids = wishIds();
+    var chips = ids.map(function(id, i){
+      var m = MAJOR_BY_ID[id];
+      if(!m) return '';
+      var on = id === state.doubleId;
+      var rank = i === 0 ? '1지망' : (i === 1 ? '2지망' : '3지망');
+      return '<span class="wchip' + (on ? ' on' : '') + '">' +
+        '<button type="button" class="wchip-main" data-act="wish-pick" data-id="' + id + '"' + (on ? ' aria-current="true"' : '') + '>' + (on ? '● ' : '') + rank + ' · ' + esc(shortMajor(m)) + '</button>' +
+        (on ? '' : '<button type="button" class="wchip-x" data-act="wish-del" data-id="' + id + '" aria-label="' + esc(m.name) + ' 희망학과에서 삭제">×</button>') +
+        '</span>';
+    }).join('');
+    var add = '';
+    if(ids.length < 3){
+      if(ui.addWish){
+        var opts = SORTED_MAJORS.filter(function(mj){ return !mj.noDouble && ids.indexOf(mj.id) < 0; }).map(function(mj){
+          return '<option value="' + mj.id + '">' + esc(mj.name) + ' · ' + esc(mj.college) + '</option>';
+        }).join('');
+        add = '<div class="wish-add"><select id="wishAddSel" aria-label="추가할 희망 학과"><option value="">추가할 학과 선택…</option>' + opts + '</select>' +
+          '<button type="button" class="btn-soft" data-act="wish-add-confirm">추가</button>' +
+          '<button type="button" class="btn-ghost" data-act="wish-add-cancel">취소</button></div>';
+      } else {
+        add = '<button type="button" class="wish-addbtn" data-act="wish-add-open">＋ 희망학과 추가 (최대 3개)</button>';
+      }
+    } else {
+      add = '<span class="wish-full">희망학과 3개 등록됨</span>';
+    }
+    box.innerHTML = '<div class="wish-chips">' + chips + add + '</div>' +
+      '<p class="wish-hint">' + (ids.length > 1 ? '칩을 누르면 메인 분석 대상이 그 학과로 바뀌어요.' : '2~3개까지 등록하면 나란히 비교해 드려요.') + ' · ' + (state.mode === 'transfer' ? '전과 희망 학과' : '복수전공 학과') + ' 기준</p>';
+  }
+  function needCreditsFor(m){
+    if(!m) return {total:0, label:''};
+    var y = state.entryYear;
+    if(state.mode === 'transfer'){
+      var rule = COLLEGE_RULES[m.college] || COLLEGE_RULES['기타'];
+      var deep = (m.deep != null) ? m.deep : rule.deep;
+      if(m.id === 'sw_sw') deep = y >= 2025 ? 72 : 84;
+      if(m.id === 'sw_ai' || m.id === 'ict_intel') deep = 72;
+      var base = Number(valOf(m.base, y)) || 0;
+      return {total: deep + base, label: '전공심화 ' + fmtCr(deep) + ' + 전공기초 ' + fmtCr(base)};
+    }
+    var d = dblOf(m, y);
+    var noReq = !!m.approx || (d.req === 0 && d.elec === 0 && d.total > 0);
+    var total = noReq ? d.total : (d.req + d.elec);
+    return {total: total, label: noReq ? ('복수전공 총 ' + fmtCr(total)) : ('전필 ' + fmtCr(d.req) + ' + 전선 ' + fmtCr(d.elec))};
+  }
+  function mineVsCut(rc, myG){
+    if(!rc || rc.kind === 'none' || myG == null) return null;
+    if(rc.kind === 'est'){
+      var lo = rc.gpa, hi = rc.hi;
+      if(lo == null) return null;
+      if(myG < lo - 1e-9) return {cls:'bad', txt:'-' + (lo - myG).toFixed(2) + ' (하한 대비)'};
+      if(myG > hi + 1e-9) return {cls:'ok', txt:'+' + (myG - hi).toFixed(2) + ' (상한 대비)'};
+      return {cls:'ok', txt:'추정 범위 내'};
+    }
+    if(rc.gpa == null) return null;
+    var df = myG - rc.gpa;
+    return {cls: df >= 0 ? 'ok' : 'bad', txt: (df >= 0 ? '+' : '-') + Math.abs(df).toFixed(2) + ' ' + (df >= 0 ? '여유' : '부족')};
+  }
+  function renderWishCompare(){
+    var box = document.getElementById('wishCompareCard');
+    if(!box) return;
+    var ids = wishIds();
+    if(ids.length < 2){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var myG = derived ? derived.gpaTotal.gpa : null;
+    var rows = ids.map(function(id, i){
+      var m = MAJOR_BY_ID[id];
+      if(!m) return '';
+      var rc = repCut(m);
+      var cutHTML;
+      if(rc.kind === 'official'){
+        cutHTML = '<b>' + (rc.gpa == null ? '—' : rc.gpa.toFixed(2)) + '</b><small><i class="mini off">공식</i>' + esc(rc.term) + (rc.gpa == null ? ' · 선발 0명' : '') + '</small>';
+      } else if(rc.kind === 'est'){
+        cutHTML = '<b>' + esc(rc.label) + '</b><small><i class="mini est">수기추정</i>' + esc(rc.year) + '</small>';
+      } else {
+        cutHTML = '<b>—</b><small><i class="mini none">미공개</i>공식 컷 없음</small>';
+      }
+      var vs = mineVsCut(rc, myG);
+      var cr = needCreditsFor(m);
+      var on = id === state.doubleId;
+      return '<button type="button" class="wcmp-row' + (on ? ' on' : '') + '" data-act="wish-pick" data-id="' + id + '">' +
+        '<div class="wcmp-name"><span class="wcmp-rank">' + (i + 1) + '지망' + (on ? ' · 분석 중' : '') + '</span><b>' + esc(shortMajor(m)) + '</b><small>' + esc(m.college) + '</small></div>' +
+        '<div class="wcmp-col"><span>최신 컷</span>' + cutHTML + '</div>' +
+        '<div class="wcmp-col"><span>내 평점 대비</span>' + (vs ? '<b class="' + vs.cls + '">' + esc(vs.txt) + '</b><small>내 평점 ' + fmtGpa(myG) + '</small>' : '<b class="none">—</b><small>' + (myG == null ? '성적 입력 필요' : '비교할 컷 없음') + '</small>') + '</div>' +
+        '<div class="wcmp-col"><span>합격 후 이수</span><b>총 ' + fmtCr(cr.total) + '학점</b><small>' + esc(cr.label) + '</small></div>' +
+        '<span class="wcmp-go">상세 보기 →</span>' +
+      '</button>';
+    }).join('');
+    box.innerHTML = '<div class="card-head"><h2>⚖️ 희망학과 비교</h2><span class="badge">최대 3개 · ' + (state.mode === 'transfer' ? '전과' : '복수전공') + '</span></div>' +
+      '<div class="wcmp">' + rows + '</div>' +
+      '<p class="tiny">컷은 공개된 최신 공식 결과(공식 자료가 없으면 수기 기반 추정) 기준이에요. 행을 누르면 그 학과로 메인 분석 대상이 바뀌어요.</p>';
+  }
+  /* ---------- 최근 3년(2024·2025·2026) 커트라인 추이 ---------- */
+  function yrOfTerm(t){ return Number(String(t || '').slice(0, 4)) || 0; }
+  function cutTerms(rec){
+    var a = [];
+    if(rec){ if(rec.latest) a.push(rec.latest); (rec.hist || []).forEach(function(x){ if(x) a.push(x); }); }
+    return a;
+  }
+  function cutForYear(rec, year){
+    var offs = cutTerms(rec).filter(function(t){ return yrOfTerm(t.term) === year; });
+    if(offs.length) return {kind:'official', items: offs};
+    var est = (rec && rec.est) ? rec.est.filter(function(e){ return String(e.year) === String(year); }) : [];
+    if(est.length) return {kind:'est', items: est};
+    return {kind:'none', items:[]};
+  }
+  function repCut(m){
+    var rec = m ? CUTOFFS[m.id] : null;
+    var ts = cutTerms(rec);
+    if(ts.length){
+      var t = ts[0];
+      return {kind:'official', gpa: t.gpa, hi: t.gpa, term: t.term, rec: t, label: (t.gpa == null ? '—' : t.gpa.toFixed(2))};
+    }
+    if(rec && rec.est && rec.est.length){
+      var e = rec.est[0];
+      var lo = e.lo != null ? e.lo : (e.gpa != null ? e.gpa : null);
+      var hi = e.hi != null ? e.hi : (e.gpa != null ? e.gpa : null);
+      return {kind:'est', gpa: lo, hi: hi, label: e.label, year: e.year, est: e};
+    }
+    return {kind:'none'};
+  }
+  function cutTrendHTML(rec, showTitle){
+    var years = [2026, 2025, 2024];
+    var cells = years.map(function(y){
+      var g = cutForYear(rec, y);
+      if(g.kind === 'official'){
+        var inner = g.items.slice().sort(function(a,b){ return String(b.term).localeCompare(String(a.term)); }).map(function(t){
+          var val = t.gpa == null ? '—' : t.gpa.toFixed(2);
+          var sub = t.term.slice(5) + '학기' + (t.gpa == null ? ' · 선발 0명' : (t.kind === 'standard' ? ' · 기준' : ''));
+          return '<div class="yo"><b>' + val + '</b><span>' + esc(sub) + '</span></div>';
+        }).join('');
+        return '<div class="y off"><em class="ytag off">공식</em><span class="yr">' + y + '</span>' + inner + '</div>';
+      }
+      if(g.kind === 'est'){
+        var ei = g.items.map(function(e){ return '<div class="yo"><b>' + esc(e.label) + '</b><span>수기 추정</span></div>'; }).join('');
+        return '<div class="y est"><em class="ytag est">추정</em><span class="yr">' + y + '</span>' + ei + '</div>';
+      }
+      return '<div class="y none"><em class="ytag none">미공개</em><span class="yr">' + y + '</span><div class="yo"><b>—</b><span>공식 발표 없음</span></div></div>';
+    }).join('');
+    var h = showTitle ? '<p class="tiny" style="margin:10px 0 0; font-weight:800">📅 최근 3년 커트라인 추이 (2026 → 2024)</p>' : '';
+    h += '<div class="yr3">' + cells + '</div>';
+    var estNotes = (rec && rec.est ? rec.est : []).map(function(e){
+      return '<p class="est-note"><b>[' + esc(e.year) + ' 수기 기반 추정 · ' + esc(e.label) + ']</b> ' + esc(e.note) + ' <a class="linkbtn" href="' + safeUrl(e.src.url) + '" target="_blank" rel="noopener">' + esc(e.src.name) + ' ↗</a></p>';
+    }).join('');
+    if(estNotes) h += '<div class="est-box"><span class="est-disc">⚠️ 수기 기반 추정 — 공식 발표가 아니라 합격 후기·커뮤니티 답변에서 확인된 참고 범위예요. 실제 컷과 다를 수 있어요.</span>' + estNotes + '</div>';
+    return h;
+  }
   function renderCut(){
     var d = derived;
     if(d.crit.mode === 'transfer'){ renderCutTransfer(); return; }
@@ -2530,12 +2671,14 @@
     html += '</div>';
     if(r.note) html += '<div class="note warn"><span>⚠️ '+esc(r.note)+'</span></div>';
     if(rec.alt) html += '<div class="note"><span>참고: '+esc(rec.alt.term)+'학기 '+rec.alt.gpa.toFixed(2)+' ('+esc(rec.alt.sel)+', 선발/지원 '+esc(rec.alt.ratio)+') — '+esc((SRC[rec.alt.src]||{}).name||'')+'</span></div>';
-    if(rec.hist && rec.hist.length){
-      html += '<div class="cut-hist">' + rec.hist.map(function(h){
-        return '<div><span>'+esc(h.term)+'학기</span><b>'+(h.gpa==null?'—':h.gpa.toFixed(2))+'</b></div>';
-      }).join('') + '</div>';
+    html += cutTrendHTML(rec, true);
+    var srcTerms = cutTerms(rec).map(function(t){ return t.src; }).filter(function(v,i,a){ return v && a.indexOf(v) === i; });
+    if(srcTerms.length){
+      html += '<p class="tiny">출처: ' + srcTerms.map(function(sk){
+        var s = SRC[sk];
+        return s ? '<a class="linkbtn" style="margin:2px 4px 2px 0" href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : '';
+      }).join('') + '</p>';
     }
-    if(src) html += '<p class="tiny">출처: <a class="linkbtn" href="'+src.url+'" target="_blank" rel="noopener">'+esc(src.name)+'</a></p>';
     html += '<p class="tiny">마지막 합격자 평균평점은 해당 학기의 공개 결과예요. 중앙대는 50%·70%컷을 공식 공개하지 않으며 학년도·지원자에 따라 달라지니 참고용으로만 봐 주세요.</p>';
     document.getElementById('cutCard').innerHTML = html;
   }
@@ -2561,7 +2704,19 @@
     html += '<p class="tiny">일정(2027학년도): 원서접수 2027.1.8.(금) 10:00 ~ 1.11.(월) 15:00 · 1단계 발표 1.14. · 면접·실기·지필 1.20. · 최종 발표 1.27. · 합격자 전과 취소 2.23.까지 (합격 후 취소자 재지원 불가) · 매년 1월 초 시행</p>';
     html += '<p class="tiny">모집요강: <a class="linkbtn" href="'+TRANSFER.url+'" target="_blank" rel="noopener">'+esc(TRANSFER.year)+' (PDF)</a> · <a class="linkbtn" href="'+TRANSFER.notice+'" target="_blank" rel="noopener">캠퍼스 간 1단계 선발 결과 공지</a></p>';
     html += '<div class="note '+(el.ok?'blue':'warn')+'"><b>'+(el.ok?'✅ 지원 가능성 체크':'⚠️ 제한·유의 사항')+'</b><span>'+(el.msgs.length?el.msgs.map(esc).join('<br>'):'현재 선택한 학과 조합에서 확인된 전과 제한은 없어요. 같은 학부 내 전공 간 전과 제한은 학부 입학 방식에 따라 달라요.')+'</span></div>';
-    html += '<p class="tiny">※ 전과는 학업성적 30% + 면접 70%로 선발되어 공개 커트라인 숫자가 없습니다. 면접 비중이 크니 학업계획서·전공 기초지식 준비가 중요해요.</p>';
+    html += '<div class="prep-block" style="margin-top:10px"><h3>📅 최근 3년(2024·2025·2026) 전과 커트라인</h3>' +
+      '<div class="yr3">' +
+        '<div class="y off"><em class="ytag off">공식</em><span class="yr">2026</span><div class="yo"><b>1단계 컷</b><span>교무처 공지 · 캠퍼스 간</span></div></div>' +
+        '<div class="y off"><em class="ytag off">공식</em><span class="yr">2025</span><div class="yo"><b>1단계 컷</b><span>교무처 공지 · 캠퍼스 간</span></div></div>' +
+        '<div class="y none"><em class="ytag none">미공개</em><span class="yr">2024</span><div class="yo"><b>—</b><span>학과별 컷 비공개</span></div></div>' +
+      '</div>' +
+      '<div class="note blue"><b>학과별 전과 커트라인 (2024·2025·2026) — 공식 비공개</b><span>전과는 성적 30% + 면접 70%로 선발되어 학과별 합격 커트라인이 공개되지 않아요. 공식 공개 숫자는 <b>캠퍼스 간 전과 1단계(성적순) 합격자 커트라인</b>뿐이에요 — 교무처 공지에서 확인하세요.</span>' +
+      '<span style="display:block;margin-top:4px">· <a class="linkbtn" href="https://www.cau.ac.kr/cms/FR_CON/BoardView.do?BBS_SEQ=29528&BOARD_CATEGORY_NO=&BOARD_SEQ=&CONTENTS_NO=1&MENU_ID=100&P_TAB_NO=&SITE_NO=&TAB_NO=" target="_blank" rel="noopener">2026학년도 1단계 선발 결과 (2026-01-15) ↗</a> · <a class="linkbtn" href="https://www.cau.ac.kr/cms/FR_CON/BoardView.do?BBS_SEQ=28514&BOARD_CATEGORY_NO=&BOARD_SEQ=&CONTENTS_NO=1&MENU_ID=100&P_TAB_NO=&SITE_NO=&TAB_NO=" target="_blank" rel="noopener">2025학년도 1단계 선발 결과 (2025-01-16) ↗</a></span>' +
+      '<span style="display:block;margin-top:4px">2024학년도 1단계 커트라인 공지: 검색으로 확인되지 않음 (학교 홈페이지에 2024 전과 합격현황만 일부 학과에서 확인)</span></div>' +
+      '<div class="est-box"><span class="est-disc">⚠️ 수기 기반 추정 · 확인된 합격 후기 사례 — 공식 발표가 아니며 참고용이에요. 실제 합격 여부는 면접 점수에 따라 크게 달라져요.</span>' +
+      '<p class="est-note"><b>[소프트웨어학부 전과 · 2023학년도 합격]</b> 상평 4.41로 합격 (소프트웨어학부 전과 후기, 2023-02) <a class="linkbtn" href="https://velog.io/@sanghyunna/%EC%A4%91%EC%95%99%EB%8C%80-%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%ED%95%99%EB%B6%80-%EC%A0%84%EA%B3%BC" target="_blank" rel="noopener">velog 후기 ↗</a></p>' +
+      '<p class="est-note"><b>[인기 학과 · 2019년 오르비 정리글]</b> “인기과의 경우 거의 4.2~4.3x에서 컷이 나는 경우도 있고”, “경영 전과 합격자 중 학점이 가장 낮았던 분이 3.7 정도(CPA 1차·인턴·전공 A+ 등 스펙 보유)” <a class="linkbtn" href="https://orbi.kr/00020933586" target="_blank" rel="noopener">오르비 글 ↗</a></p></div>' +
+      '<p class="tiny">※ 전과는 학업성적 30% + 면접 70%로 선발되어 공개 커트라인 숫자가 없습니다. 면접 비중이 크니 학업계획서·전공 기초지식 준비가 중요해요.</p>';
     document.getElementById('cutCard').innerHTML = html;
   }
 
@@ -3238,7 +3393,8 @@
       html += '<div class="prep-block"><h3>① 합격에 필요한 평점 · 자격</h3>' +
         '<div class="prep-big"><b>' + (tr.tooEarly ? ('지금 ' + tr.completed + '학기') : (tr.over ? '지원 기간 지남' : (tr.targetGrade + '학년 전과 시기'))) + '</b><small>' + (m ? esc(campusOf(m)) + '캠퍼스 · 2027 모집요강 기준' : '') + '</small></div>' +
         '<p class="prep-line">전과는 공개 커트라인이 없고 <b>학업성적 30% + 면접(지필·실기 포함) 70%</b>로 선발돼요. 평균평점 2.00 이상이 지원 자격이에요.</p>' +
-        '<div class="prep-kv"><span>이수 학기</span><b>' + tr.completed + '학기</b><span>수료 80% 학점</span><b>' + fmtCr(d.rawEarned) + ' / ' + tr.reqCredits + '학점 ' + (credOk ? '✓' : '✗') + '</b><span>평균평점 2.00</span><b>' + (myG == null ? '성적 입력 필요' : (gpaOk ? fmtGpa(myG) + ' ✓' : fmtGpa(myG) + ' ✗')) + '</b></div></div>';
+        '<div class="prep-kv"><span>이수 학기</span><b>' + tr.completed + '학기</b><span>수료 80% 학점</span><b>' + fmtCr(d.rawEarned) + ' / ' + tr.reqCredits + '학점 ' + (credOk ? '✓' : '✗') + '</b><span>평균평점 2.00</span><b>' + (myG == null ? '성적 입력 필요' : (gpaOk ? fmtGpa(myG) + ' ✓' : fmtGpa(myG) + ' ✗')) + '</b></div>' +
+        '<div class="note"><b>최근 3년(2024·2025·2026) 전과 학과별 커트라인 — 공식 비공개</b><span>중앙대는 전과 학과별 합격 컷을 공개하지 않아요. 공개되는 것은 <b>캠퍼스 간 전과 1단계(성적순) 커트라인</b>뿐이며, 📈 커트라인 탭에서 3년치 공지 링크와 확인된 수기 사례를 볼 수 있어요.</span></div></div>';
     } else if(!m){
       html += '<div class="note"><span>복수전공(또는 전과 희망) 학과를 고르면 필요한 평점과 준비사항을 정리해 드려요.</span></div>';
     } else if(latest && latest.gpa != null){
@@ -3247,9 +3403,10 @@
         '<div class="prep-big"><b>' + latest.gpa.toFixed(2) + ' / 4.5</b><small>' + esc(latest.term) + '학기 ' + (latest.kind === 'standard' ? '합격자 평균평점 선발 기준' : '마지막 합격자 평균평점') + (latest.ratio ? ' · 선발/지원 ' + esc(latest.ratio) : '') + '</small></div>' +
         (diff != null ? '<div class="prep-vs"><div><span>내 전체 평점</span><b>' + fmtGpa(myG) + '</b></div><div class="' + (diff >= 0 ? 'ok' : 'bad') + '"><span>' + (diff >= 0 ? '여유' : '부족') + '</span><b>' + (diff >= 0 ? '+' : '') + diff.toFixed(2) + '</b></div></div><p class="prep-line"><b>' + esc(needSemText(myG, p.rawG, latest.gpa)) + '</b></p>' : '<p class="prep-line">성적을 입력하면 컷 대비 몇 점 부족/여유인지 바로 계산해 드려요.</p>') +
         (latest.sel ? '<p class="prep-line muted">선발 기준: ' + esc(latest.sel) + '</p>' : '') +
+        cutTrendHTML(rec, true) +
         '</div>';
     } else {
-      html += '<div class="prep-block"><h3>① 합격에 필요한 평점</h3><div class="prep-big"><b>공식 컷 비공개</b><small>' + (latest ? esc(latest.term) + ' ' + esc(latest.sel || '') : '중앙대는 50%·70%컷을 공개하지 않아요') + '</small></div><p class="prep-line">숫자를 추측하지 않고, 공개된 지원 자격과 선발 정보만 안내해요.</p></div>';
+      html += '<div class="prep-block"><h3>① 합격에 필요한 평점</h3><div class="prep-big"><b>공식 컷 비공개</b><small>' + (latest ? esc(latest.term) + ' ' + esc(latest.sel || '') : '중앙대는 50%·70%컷을 공개하지 않아요') + '</small></div><p class="prep-line">숫자를 추측하지 않고, 공개된 지원 자격과 선발 정보만 안내해요.</p>' + cutTrendHTML(rec, true) + '</div>';
     }
     /* ② 필수 준비사항 */
     var items = '';
@@ -3515,6 +3672,7 @@
       var arrow = isT ? ' → ' : ' + ';
       sum.textContent = state.entryYear + '학번 · ' + mName + arrow + dName + ' · ' + state.currentGrade + '학년 ' + state.currentTerm + '학기' + (state.status==='leave' ? ' · 휴학·복무 중' : '');
     }
+    renderWishBox();
     var sb = document.getElementById('settingsBody');
     var openSet = (ui.settingsOpen !== null && ui.settingsOpen !== undefined) ? !!ui.settingsOpen : (state.courses.length === 0 && (!state.quickSems || state.quickSems.length === 0));
     if(sb) sb.hidden = !openSet;
@@ -3564,6 +3722,7 @@
     renderSettings();
     renderDash();
     renderVerdict();
+    renderWishCompare();
     renderPrep();
     renderProg();
     renderCheck();
@@ -3583,6 +3742,7 @@
     compute();
     renderDash();
     renderVerdict();
+    renderWishCompare();
     renderPrep();
     renderProg();
     renderCheck();
@@ -3903,6 +4063,29 @@
         if(prow0 && ui.preview){ ui.preview.splice(Number(prow0.getAttribute('data-pv')), 1); renderPreview(); }
         return;
       }
+      if(act === 'wish-add-open'){ ui.addWish = true; renderWishBox(); return; }
+      if(act === 'wish-add-cancel'){ ui.addWish = false; renderWishBox(); return; }
+      if(act === 'wish-add-confirm'){
+        var wsel = document.getElementById('wishAddSel');
+        var wid0 = wsel ? wsel.value : '';
+        if(!wid0 || !MAJOR_BY_ID[wid0] || MAJOR_BY_ID[wid0].noDouble){ toast('추가할 학과를 선택해 주세요'); return; }
+        var wids = wishIds();
+        if(wids.indexOf(wid0) >= 0){ toast('이미 등록된 학과예요'); return; }
+        if(wids.length >= 3){ toast('희망학과는 최대 3개까지 등록할 수 있어요'); return; }
+        state.wishExtras = (state.wishExtras || []).concat([wid0]);
+        ui.addWish = false;
+        renderAll();
+        toast(shortMajor(MAJOR_BY_ID[wid0]) + ' 추가 — 희망학과 ' + wishIds().length + '개');
+        return;
+      }
+      if(act === 'wish-pick'){ wishPick(b.getAttribute('data-id')); return; }
+      if(act === 'wish-del'){
+        var widDel = b.getAttribute('data-id');
+        state.wishExtras = (state.wishExtras || []).filter(function(x){ return x !== widDel; });
+        renderAll();
+        toast('희망학과에서 삭제했어요');
+        return;
+      }
       if(act === 'toggle-dept-courses'){
         ui.deptOpen = !ui.deptOpen;
         if(ui.deptOpen && courseDB.status !== 'ready') loadCourseDB(function(){ renderPrep(); });
@@ -4037,7 +4220,7 @@
       }
       if(t.id === 'entryYear'){ state.entryYear = Number(t.value); state.overrides = {}; renderAll(); return; }
       if(t.id === 'mainMajor'){ state.mainId = t.value; state.overrides = {}; ui.deptCat = 'all'; ui.deptQuery = ''; ui.pickQuery = ''; renderAll(); return; }
-      if(t.id === 'doubleMajor'){ state.doubleId = t.value; state.overrides = {}; state.doubleBaseChecked = false; ui.deptCat = 'all'; ui.deptQuery = ''; ui.pickQuery = ''; renderAll(); return; }
+      if(t.id === 'doubleMajor'){ state.doubleId = t.value; state.overrides = {}; state.doubleBaseChecked = false; state.wishExtras = (state.wishExtras || []).filter(function(x){ return x !== t.value && MAJOR_BY_ID[x] && !MAJOR_BY_ID[x].noDouble; }).slice(0,2); ui.deptCat = 'all'; ui.deptQuery = ''; ui.pickQuery = ''; ui.addWish = false; renderAll(); return; }
       if(t.id === 'pickSem'){ ui.pickSem = SEM_BY_ID[t.value] ? t.value : currentSemKey(); return; }
       if(t.id === 'curGrade'){ state.currentGrade = Number(t.value); ui.open[currentSemKey()] = true; renderAll(); return; }
       if(t.id === 'curTerm'){ state.currentTerm = Number(t.value); ui.open[currentSemKey()] = true; renderAll(); return; }
