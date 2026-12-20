@@ -1773,9 +1773,12 @@
 
     /* 학점 찾기 — ① 'N학점' 토큰 ② 등급 앞 숫자 ③ 등급 뒤 숫자(등급·학점·과목명 순서 표 대응) */
     var ci=-1, cr=null;
+    function cleanCrTok(x){
+      return String(x||'').replace(/[()\[\]{}]/g,'').replace(/^[._~*·•,\-]+|[._~*·•,\-]+$/g,'').trim();
+    }
     for(i=0;i<toks.length && ci<0;i++){
       if(i===gi) continue;
-      var tc1 = toks[i].replace(/[()\[\]]/g,'').trim();
+      var tc1 = cleanCrTok(toks[i]);
       var mh = tc1.match(/^(\d+(?:\.\d+)?)\s*학점$/);
       if(mh){ var v1 = parseFloat(mh[1]); if(v1>=0 && v1<=6){ ci=i; cr=v1; break; } }
     }
@@ -1784,7 +1787,7 @@
         for(i=gi-1;i>=0;i--){
           var paren = /[()\[\]]/.test(toks[i]);
           if(pass === 0 && paren) continue; // 괄호 안 숫자(예: (4.5) 평점 환산)는 뒤로 미룸
-          var tc = toks[i].replace(/[()\[\]]/g,'').replace(/학점|점/g,'').trim();
+          var tc = cleanCrTok(toks[i]).replace(/학점|점/g,'').trim();
           if(/^\d+(\.\d+)?$/.test(tc)){
             var v = parseFloat(tc);
             if(v>=0 && v<=6){ ci=i; cr=v; break; }
@@ -1795,7 +1798,7 @@
     if(ci<0){
       for(i=gi+1;i<toks.length;i++){
         if(/[()\[\]]/.test(toks[i])) continue; // (4.5) 같은 평점 환산 표기 제외
-        var tc2 = toks[i].replace(/학점|점/g,'').trim();
+        var tc2 = cleanCrTok(toks[i]).replace(/학점|점/g,'').trim();
         if(/^\d+(\.\d+)?$/.test(tc2)){
           var v2 = parseFloat(tc2);
           if(v2>0 && v2<=4){ ci=i; cr=v2; break; }
