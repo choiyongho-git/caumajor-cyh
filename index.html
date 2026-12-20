@@ -481,8 +481,59 @@
   .after-rem{margin:6px 0 0; font-size:12px; color:var(--ink); font-weight:700}
   .after-note{margin:4px 0 0; font-size:11.5px; color:var(--blue-ink); line-height:1.5; word-break:keep-all}
 
+  /* ---------- 학과 실제 과목 DB ---------- */
+  .dept-toggle{width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px; padding:11px 12px; border-radius:12px; background:var(--card); color:var(--blue-ink); font-weight:800; font-size:13px; text-align:left; line-height:1.4; box-shadow:var(--shadow)}
+  .dept-toggle .chev{color:var(--blue-ink); transition:transform .2s}
+  .dept-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .dept-sub{margin:6px 2px 0; font-size:11px; color:var(--blue-ink); opacity:.85; line-height:1.45}
+  .dept-box{margin-top:9px; background:var(--card); border-radius:14px; padding:12px; box-shadow:var(--shadow)}
+  .dept-box .note{margin:0 0 8px}
+  .dept-box .note span{word-break:keep-all}
+  .dept-box .empty{padding:12px 6px}
+  .dc-sum{background:var(--card2); border-radius:12px; padding:10px 11px; margin:8px 0}
+  .dc-sum b{display:block; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.4; word-break:keep-all}
+  .dc-sum b.ok{color:var(--green)}
+  .dc-sum span{display:block; font-size:11.5px; color:var(--muted); line-height:1.5; margin-top:3px; word-break:keep-all}
+  .dc-sum span em{font-style:normal; color:var(--ink); font-weight:700}
+  .dc-chips{margin:8px 0 6px}
+  .dc-chips button{background:var(--card2); color:var(--muted); font-size:11.5px; font-weight:800; padding:7px 10px; border-radius:10px}
+  .dc-chips button.on{background:var(--blue-soft); color:var(--blue-ink)}
+  .dc-search{width:100%; margin:0 0 4px; min-height:38px; padding:8px 11px; font-size:13px}
+  .dc-list{margin-top:4px; max-height:430px; overflow:auto; -webkit-overflow-scrolling:touch}
+  .dc-row{padding:10px 2px; border-top:1px solid var(--line)}
+  .dc-row:first-child{border-top:0}
+  .dc-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .dc-cat{flex:none; font-size:10px; font-weight:800; padding:2px 6px; border-radius:7px; white-space:nowrap}
+  .dc-cat.req{background:var(--blue-soft); color:var(--blue-ink)}
+  .dc-cat.elec{background:var(--green-soft); color:var(--green)}
+  .dc-cat.base{background:var(--purple-soft); color:var(--purple)}
+  .dc-name{flex:1; min-width:0; font-size:13px; font-weight:800; line-height:1.35; word-break:keep-all}
+  .dc-done{flex:none; font-size:10.5px; font-weight:800; padding:3px 7px; border-radius:999px; background:var(--green-soft); color:var(--green); white-space:nowrap}
+  .dc-meta{font-size:11px; color:var(--muted); font-weight:600; margin-top:3px; line-height:1.4}
+  .dc-sumtxt{margin:5px 0 0; font-size:11.5px; color:var(--muted); line-height:1.55; word-break:keep-all}
+
+  /* ---------- 직접입력: 학과 과목 빠른 담기 ---------- */
+  .qp{background:var(--card2); border-radius:14px; padding:11px 12px; margin:0 0 10px}
+  .qp-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px}
+  .qp-head b{font-size:12.5px; font-weight:800; letter-spacing:-.01em}
+  .qp-src{margin:0 0 7px}
+  .qp-src button{font-size:11px; padding:6px 9px; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; border-radius:9px}
+  .qp-row{display:grid; grid-template-columns:.95fr 1.25fr; gap:6px; align-items:center}
+  .qp-row select, .qp-row input{min-height:38px; padding:8px 10px; font-size:12.5px; border-radius:10px; background:var(--card)}
+  .qp-row select{padding-right:24px; background-position:right 7px center; font-weight:700}
+  .qp-list{margin-top:7px; max-height:260px; overflow:auto; -webkit-overflow-scrolling:touch; border-radius:10px; background:var(--card)}
+  .qp-list:empty{display:none}
+  .qp-item{width:100%; display:flex; align-items:center; gap:7px; padding:9px 10px; border-top:1px solid var(--line); text-align:left}
+  .qp-item:first-child{border-top:0}
+  .qp-item:active{background:var(--blue-soft)}
+  .qp-name{flex:1; min-width:0; font-size:12.5px; font-weight:700; line-height:1.35; word-break:keep-all}
+  .qp-name small{display:block; font-size:10.5px; color:var(--muted); font-weight:600; margin-top:1px}
+  .qp-plus{flex:none; font-size:15px; font-weight:800; color:var(--blue-ink)}
+
   @media (max-width:600px){
     .subtabs{top:51px; gap:4px}
+    .qp-row{grid-template-columns:1fr 1.15fr}
+    .dc-list{max-height:380px}
     .subtab{font-size:11.5px; padding:9px 2px; border-radius:12px}
     .itab{font-size:11px}
     .pv-row select.pv-sem{width:100px}
@@ -633,6 +684,7 @@
         <!-- ④ 직접입력 -->
         <div class="ipanel" id="ipanel-manual" hidden>
           <p class="hint">학기 카드를 눌러 과목을 하나씩 추가·수정할 수 있어요.</p>
+          <div id="quickPick"></div>
           <div id="semList"></div>
         </div>
       </section>
@@ -718,6 +770,7 @@
           <p>· 중앙대학교 다전공과정 안내 — 대학·학과별 복수전공 이수 기준표 (<a href="https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=2220&amp;P_TAB_NO=2&amp;TAB_NO=11" target="_blank" rel="noopener">cau.ac.kr</a>)</p>
           <p>· 2026학년도 신입생 학사가이드 · 2026학년도 제1학기 수강 및 학사안내 (교육과정 기본체계·졸업요건·복수전공·군복무 중 원격수업) · 2026-2학기 다전공 신청 안내문</p>
           <p>· 중앙대학교 학사운영규정 I 제20조(재수강)·제39조(성적평가)·제40조(평균평점)</p>
+          <p>· 전 학과 실제 과목 DB — 96개 학과 1,178과목(전필 624 · 전선 460 · 전기 94): 2026학년도 제1학기 수강 및 학사안내 「대학·학과별 전공필수 교과목 일람」 · 각 학과 공식 홈페이지 교과과정표. 학과별 수록 범위(coverage)를 화면에 그대로 표시하며, 강의평가 별점 등 비공개 정보는 넣지 않았어요.</p>
           <p>· 단과대학·학과 다전공 선발 결과 공지 (사회과학대학·인문대학·공과대학·창의ICT공과대학·소프트웨어대학·AI학과·경영경제대학·응용통계학과·예술대학·체육대학)</p>
           <p style="margin-top:8px">※ 이수기준은 매년 변경될 수 있어요. 졸업사정 전에 학과 사무실·중앙대 포털에서 꼭 확인하세요. 이 계산기는 참고용이에요.</p>
       </details>
@@ -1158,7 +1211,10 @@
   }
   var state = defaultState();
   var derived = null;
-  var ui = {open:{}, portalText:'', focusId:null, settingsOpen:null, preview:null, previewError:'', capRaw:'', capBusy:false};
+  var ui = {open:{}, portalText:'', focusId:null, settingsOpen:null, preview:null, previewError:'', capRaw:'', capBusy:false,
+    deptOpen:false, deptCat:'all', deptQuery:'', pickSrc:'double', pickQuery:'', pickSem:null};
+  var courseDB = {status:'idle', byId:{}, meta:null, error:''};
+  var dbWaiters = [];
   function uid(){ return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
   function esc(s){
     return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -2822,6 +2878,248 @@
   }
 
   /* ============================================================
+     📚 전 학과 실제 과목 DB (data/cau-courses.json)
+     ============================================================ */
+  function loadCourseDB(cb){
+    if(courseDB.status === 'ready'){ if(cb){ try{ cb(); }catch(e){} } return; }
+    if(cb) dbWaiters.push(cb);
+    if(courseDB.status === 'loading') return;
+    courseDB.status = 'loading';
+    fetch('./data/cau-courses.json').then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(d){
+      var byId = {};
+      ((d && d.departments) || []).forEach(function(dep){
+        if(dep && dep.id) byId[dep.id] = dep;
+      });
+      courseDB = {status:'ready', byId:byId, meta:(d && d.meta) || {}, error:''};
+      var cbs = dbWaiters.splice(0);
+      cbs.forEach(function(fn){ try{ fn(); }catch(e){} });
+    }).catch(function(err){
+      courseDB = {status:'error', byId:{}, meta:null, error:String((err && err.message) || err || 'error')};
+      var cbs2 = dbWaiters.splice(0);
+      cbs2.forEach(function(fn){ try{ fn(); }catch(e){} });
+    });
+  }
+  function safeUrl(u){
+    u = String(u || '').trim();
+    return /^https?:\/\//i.test(u) ? u : '';
+  }
+  function doneCourseMap(){
+    var map = {};
+    var list = (derived && derived.list) ? derived.list : [];
+    list.forEach(function(c){
+      var k = normName(c.name);
+      if(!k) return;
+      var g = c._grade || c.grade;
+      var pts = gradePoint(g);
+      var score = (c._inc ? 100 : 0) + (pts == null ? -50 : pts);
+      var prev = map[k];
+      if(!prev || score > prev._score){
+        map[k] = {grade:g, pts:pts, credits:c.credits, sem:c.sem, _score:score, inc:!!c._inc, retake:!!c.retake};
+      }
+    });
+    return map;
+  }
+  function joinNames(list, max){
+    var names = list.map(function(c){ return c.name; });
+    if(names.length > max) return names.slice(0, max).join(' · ') + ' 외 ' + (names.length - max) + '과목';
+    return names.join(' · ');
+  }
+  function currentDeptData(){
+    return (courseDB.status === 'ready' && state.doubleId) ? (courseDB.byId[state.doubleId] || null) : null;
+  }
+  function deptRowHTML(c, done){
+    var hit = done[normName(c.name)] || null;
+    var cls = c.category === '전필' ? 'req' : (c.category === '전선' ? 'elec' : 'base');
+    var meta = [];
+    if(c.code) meta.push('학수번호 ' + c.code);
+    if(c.credits != null && isFinite(Number(c.credits))) meta.push(fmtCr(c.credits) + '학점');
+    if(c.gradeLevel) meta.push(c.gradeLevel);
+    return '<div class="dc-row">' +
+      '<div class="dc-top"><span class="dc-cat ' + cls + '">' + esc(c.category) + '</span>' +
+      '<b class="dc-name">' + esc(c.name) + '</b>' +
+      (hit ? '<span class="dc-done">✓ 이수함 (' + esc(hit.grade) + (hit.pts != null ? ' · ' + hit.pts.toFixed(1) : '') + ')</span>' : '') +
+      '</div>' +
+      (meta.length ? '<div class="dc-meta">' + esc(meta.join(' · ')) + '</div>' : '') +
+      (c.summary ? '<p class="dc-sumtxt">' + esc(c.summary) + '</p>' : '') +
+      '</div>';
+  }
+  function deptBoxHTML(dep){
+    if(courseDB.status === 'loading' || courseDB.status === 'idle'){
+      return '<div class="empty">📚 과목 DB를 불러오는 중…</div>';
+    }
+    if(courseDB.status === 'error'){
+      return '<div class="note warn"><b>과목 DB를 불러오지 못했어요</b><span>네트워크 상태를 확인하고 다시 시도해 주세요.</span></div>' +
+        '<button type="button" class="btn-ghost" data-act="dept-retry">다시 불러오기</button>';
+    }
+    if(!dep){
+      return '<div class="empty">이 학과는 과목 DB에서 찾을 수 없어요.</div>';
+    }
+    var courses = dep.courses || [];
+    var href = safeUrl(dep.curriculumUrl);
+    var link = href ? '<a class="linkbtn" href="' + esc(href) + '" target="_blank" rel="noopener">학과 교과과정 페이지 ↗</a>' : '';
+    var cov = '';
+    if(dep.coverage === 'full'){
+      var src = (courseDB.meta && courseDB.meta.sources && courseDB.meta.sources[0]) || null;
+      var srcUrl = src ? safeUrl(src.url) : '';
+      cov = '<div class="note blue"><b>✓ 전 학년 교과과정 수록 (전필·전선·전기)</b><span>공식 출처: ' + (link || '학과 홈페이지') +
+        (srcUrl ? ' · <a class="linkbtn" href="' + esc(srcUrl) + '" target="_blank" rel="noopener">2026 수강 및 학사안내 PDF ↗</a>' : '') + '</span></div>' +
+        (dep.coverageNote ? '<p class="tiny" style="margin:0 0 6px">' + esc(dep.coverageNote) + '</p>' : '');
+    } else if(dep.coverage === 'partial'){
+      cov = '<div class="note warn"><b>2026 공식 전공필수 과목만 수록됨</b><span>전선/전기는 학과 교과과정 페이지 확인' + (link ? ' · ' + link : '') + '</span></div>';
+    } else {
+      cov = '<div class="note"><b>과목 목록 미확인</b><span>' + esc(dep.coverageNote || '공개된 공식 교과과정에서 학과 전공과목 목록을 확인하지 못했습니다.') + (link ? ' · ' + link : '') + '</span></div>';
+    }
+    var done = doneCourseMap();
+    var reqAll = courses.filter(function(c){ return c.category === '전필'; });
+    var reqDone = reqAll.filter(function(c){ return done[normName(c.name)]; });
+    var reqLeft = reqAll.filter(function(c){ return !done[normName(c.name)]; });
+    var sum = '';
+    if(reqAll.length){
+      if(!reqDone.length){
+        sum = '<div class="dc-sum"><b>전공필수 ' + reqAll.length + '과목 · 아직 이수 0과목</b>' +
+          '<span>남은 전필: <em>' + esc(joinNames(reqLeft, 8)) + '</em></span>' +
+          '<span>성적표에 입력한 과목명과 같은 과목이 있으면 ✓ 이수함 배지가 자동으로 붙어요.</span></div>';
+      } else if(!reqLeft.length){
+        sum = '<div class="dc-sum"><b class="ok">🎉 전공필수 ' + reqAll.length + '과목을 모두 이수했어요</b><span>성적표 기준 자동 대조 결과예요.</span></div>';
+      } else {
+        sum = '<div class="dc-sum"><b>전공필수 ' + reqAll.length + '과목 중 ' + reqDone.length + '과목 이수 ✓ · 남은 전필 ' + reqLeft.length + '과목</b>' +
+          '<span>남은 전필: <em>' + esc(joinNames(reqLeft, 8)) + '</em></span></div>';
+      }
+    }
+    var counts = {'전필':0, '전선':0, '전기':0};
+    courses.forEach(function(c){ if(counts[c.category] != null) counts[c.category]++; });
+    var cats = ['전필','전선','전기'].filter(function(k){ return counts[k] > 0; });
+    if(ui.deptCat !== 'all' && cats.indexOf(ui.deptCat) < 0) ui.deptCat = 'all';
+    var chips = '';
+    if(courses.length){
+      chips = '<div class="quick-row dc-chips">' +
+        '<button type="button" data-act="dept-cat" data-v="all" class="' + (ui.deptCat === 'all' ? 'on' : '') + '">전체 ' + courses.length + '</button>' +
+        cats.map(function(k){ return '<button type="button" data-act="dept-cat" data-v="' + k + '" class="' + (ui.deptCat === k ? 'on' : '') + '">' + k + ' ' + counts[k] + '</button>'; }).join('') +
+        '</div>';
+    }
+    var search = courses.length ? '<input class="dc-search" type="search" id="deptSearch" value="' + esc(ui.deptQuery || '') + '" placeholder="과목명 · 학수번호 검색" aria-label="과목 검색" autocomplete="off">' : '';
+    var listHtml = courses.length ? '<div id="deptList" class="dc-list"></div>' : '';
+    return cov + sum + chips + search + listHtml;
+  }
+  function renderDeptCourseList(){
+    var el = document.getElementById('deptList');
+    if(!el) return;
+    var dep = currentDeptData();
+    if(!dep){ el.innerHTML = ''; return; }
+    var done = doneCourseMap();
+    var q = String(ui.deptQuery || '').trim().toLowerCase();
+    var cat = ui.deptCat || 'all';
+    var rows = (dep.courses || []).filter(function(c){
+      if(cat !== 'all' && c.category !== cat) return false;
+      if(q){
+        var n = String(c.name || '').toLowerCase();
+        var code = String(c.code || '').toLowerCase();
+        if(n.indexOf(q) < 0 && code.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    if(!rows.length){ el.innerHTML = '<div class="empty">조건에 맞는 과목이 없어요.</div>'; return; }
+    var html = '';
+    rows.forEach(function(c){ html += deptRowHTML(c, done); });
+    el.innerHTML = html;
+  }
+  function syncDeptChips(){
+    var btns = document.querySelectorAll('[data-act="dept-cat"]');
+    for(var i=0; i<btns.length; i++){
+      btns[i].className = btns[i].getAttribute('data-v') === ui.deptCat ? 'on' : '';
+    }
+  }
+  function pickerDept(){
+    if(courseDB.status !== 'ready') return null;
+    var id = ui.pickSrc === 'main' ? state.mainId : state.doubleId;
+    return courseDB.byId[id] || null;
+  }
+  function renderQuickPick(){
+    var box = document.getElementById('quickPick');
+    if(!box) return;
+    var isT = state.mode === 'transfer';
+    var main = MAJOR_BY_ID[state.mainId], dbl = MAJOR_BY_ID[state.doubleId];
+    var srcMain = ui.pickSrc === 'main';
+    var labelMain = (isT ? '전적 학과' : '주전공') + ' · ' + (main ? shortMajor(main) : '—');
+    var labelDbl = (isT ? '전입 학과' : '복수전공') + ' · ' + (dbl ? shortMajor(dbl) : '—');
+    var sem = (ui.pickSem && SEM_BY_ID[ui.pickSem]) ? ui.pickSem : currentSemKey();
+    ui.pickSem = sem;
+    var semOpts = SEMESTERS.map(function(s){ return '<option value="' + s.id + '"' + (s.id === sem ? ' selected' : '') + '>' + s.label + '</option>'; }).join('');
+    box.innerHTML = '<div class="qp">' +
+      '<div class="qp-head"><b>📚 학과 실제 과목에서 빠르게 담기</b></div>' +
+      '<div class="quick-row qp-src">' +
+        '<button type="button" data-act="pick-src" data-v="main" class="' + (srcMain ? 'on' : '') + '">' + esc(labelMain) + '</button>' +
+        '<button type="button" data-act="pick-src" data-v="double" class="' + (srcMain ? '' : 'on') + '">' + esc(labelDbl) + '</button>' +
+      '</div>' +
+      '<div class="qp-row">' +
+        '<select id="pickSem" aria-label="추가할 학기">' + semOpts + '</select>' +
+        '<input type="search" id="pickSearch" value="' + esc(ui.pickQuery || '') + '" placeholder="과목명·학수번호 검색" aria-label="학과 과목 검색" autocomplete="off">' +
+      '</div>' +
+      '<div id="pickList" class="qp-list"></div>' +
+    '</div>';
+    renderPickList();
+  }
+  function renderPickList(){
+    var el = document.getElementById('pickList');
+    if(!el) return;
+    if(courseDB.status === 'loading' || courseDB.status === 'idle'){
+      el.innerHTML = '<div class="empty">과목 DB를 불러오는 중…</div>'; return;
+    }
+    if(courseDB.status === 'error'){
+      el.innerHTML = '<div class="empty">과목 DB를 불러오지 못했어요.<br><button type="button" class="btn-ghost" data-act="pick-retry">다시 불러오기</button></div>'; return;
+    }
+    var dep = pickerDept();
+    if(!dep){ el.innerHTML = '<div class="empty">학과 과목 정보를 찾을 수 없어요.</div>'; return; }
+    if(dep.coverage === 'unavailable' || !(dep.courses || []).length){
+      var url = safeUrl(dep.curriculumUrl);
+      el.innerHTML = '<div class="note"><b>' + esc(dep.name) + ' 과목 정보 미수록</b><span>' + esc(dep.coverageNote || '공개된 공식 교과과정에서 과목 목록을 확인하지 못했습니다.') +
+        (url ? ' · <a class="linkbtn" href="' + esc(url) + '" target="_blank" rel="noopener">학과 페이지 확인 ↗</a>' : '') + '</span></div>';
+      return;
+    }
+    var q = String(ui.pickQuery || '').trim().toLowerCase();
+    var rows = (dep.courses || []).filter(function(c){
+      if(!q) return true;
+      return String(c.name || '').toLowerCase().indexOf(q) >= 0 || String(c.code || '').toLowerCase().indexOf(q) >= 0;
+    });
+    if(!rows.length){ el.innerHTML = '<div class="empty">조건에 맞는 과목이 없어요.</div>'; return; }
+    var html = '';
+    rows.forEach(function(c){
+      var idx = dep.courses.indexOf(c);
+      var cls = c.category === '전필' ? 'req' : (c.category === '전선' ? 'elec' : 'base');
+      var bits = [];
+      if(c.code) bits.push(c.code);
+      if(c.credits != null && isFinite(Number(c.credits))) bits.push(fmtCr(c.credits) + '학점');
+      if(c.gradeLevel) bits.push(c.gradeLevel);
+      html += '<button type="button" class="qp-item" data-act="pick-add" data-idx="' + idx + '">' +
+        '<span class="dc-cat ' + cls + '">' + esc(c.category) + '</span>' +
+        '<span class="qp-name">' + esc(c.name) + (bits.length ? '<small>' + esc(bits.join(' · ')) + '</small>' : '') + '</span>' +
+        '<span class="qp-plus" aria-hidden="true">＋</span></button>';
+    });
+    el.innerHTML = html;
+  }
+  function pickAddCourse(idx){
+    var dep = pickerDept();
+    if(!dep || !dep.courses || !dep.courses[idx]) return;
+    var c = dep.courses[idx];
+    var sem = (ui.pickSem && SEM_BY_ID[ui.pickSem]) ? ui.pickSem : currentSemKey();
+    var src = ui.pickSrc === 'main' ? 'main' : 'double';
+    var cat = src === 'main' ? 'main_elec' : 'double_elec';
+    if(c.category === '전필') cat = src === 'main' ? 'main_req' : 'double_req';
+    else if(c.category === '전기') cat = src === 'main' ? 'main_base' : 'double_base';
+    else if(c.category === '전선') cat = src === 'main' ? 'main_elec' : 'double_elec';
+    var dup = state.courses.some(function(x){ return x.sem === sem && normName(x.name) === normName(c.name); });
+    if(dup){ toast('이미 ' + SEM_BY_ID[sem].label + '에 같은 과목이 있어요'); return; }
+    var cr = (c.credits != null && isFinite(Number(c.credits))) ? Number(c.credits) : 3;
+    state.courses.push({id:uid(), sem:sem, name:c.name, cat:cat, credits:cr, grade:'A', retake:false});
+    ui.open[sem] = true;
+    renderAll();
+    toast('✅ ' + c.name + ' · ' + c.category + ' ' + fmtCr(cr) + '학점 추가 (' + SEM_BY_ID[sem].label + ')');
+  }
+
+  /* ============================================================
      🎯 합격 진단 · 준비·전략 핵심 요약
      ============================================================ */
   function prepCommon(){
@@ -2964,14 +3262,28 @@
       items += prepItem('info', '학과 선택', '내 학과 설정에서 복수전공(또는 전과 희망) 학과를 골라 주세요');
     }
     html += '<div class="prep-block"><h3>② 필수 준비사항</h3>' + items + '</div>';
-    /* ③ 합격 후 이수해야 할 수업 분량 */
+    /* ③ 합격 후 이수해야 할 수업 분량 + 📚 이 학과 실제 과목 */
+    var deptExtra = '';
+    if(m){
+      var dLabel = '📚 이 학과 실제 전필·전선 과목 보기';
+      if(courseDB.status === 'ready'){
+        var dData = courseDB.byId[m.id];
+        if(dData) dLabel += (dData.courses && dData.courses.length) ? (' (' + dData.courses.length + '과목)') : ' (미수록)';
+      }
+      deptExtra = '<button type="button" class="dept-toggle" data-act="toggle-dept-courses" aria-expanded="' + (ui.deptOpen ? 'true' : 'false') + '">' +
+        '<span>' + esc(dLabel) + '</span><span class="chev" aria-hidden="true">▾</span></button>' +
+        '<p class="dept-sub">내가 입력한 성적표와 자동 대조해 이수한 과목을 표시해요.</p>' +
+        (ui.deptOpen ? '<div id="deptCoursesBox" class="dept-box">' + deptBoxHTML(courseDB.status === 'ready' ? courseDB.byId[m.id] : null) + '</div>' : '');
+    }
     html += '<div class="prep-block after"><h3>③ 합격 후 이수해야 할 수업</h3>' +
       '<div class="after-head">' + esc(after.head) + '</div>' +
       '<p class="after-sub">' + esc(after.sub) + '</p>' +
       (after.rem ? '<p class="after-rem">' + esc(after.rem) + '</p>' : '') +
       (after.note ? '<p class="after-note">' + (isT ? esc(after.note) : after.note) + '</p>' : '') +
+      deptExtra +
       '</div>';
     box.innerHTML = html;
+    if(ui.deptOpen) renderDeptCourseList();
   }
 
   function semMetaHTML(sm){
@@ -3245,6 +3557,7 @@
     renderCut();
     renderStrategy();
     renderSems();
+    renderQuickPick();
     renderQuick();
     renderSim();
     updateFillBtn();
@@ -3366,6 +3679,7 @@
 
   function addCourse(sem){
     var id = uid();
+    ui.pickSem = sem;
     state.courses.push({id:id, sem:sem, name:'', cat:'main_elec', credits:3, grade:'A', retake:false});
     ui.open[sem] = true;
     ui.focusId = id;
@@ -3576,6 +3890,35 @@
         if(prow0 && ui.preview){ ui.preview.splice(Number(prow0.getAttribute('data-pv')), 1); renderPreview(); }
         return;
       }
+      if(act === 'toggle-dept-courses'){
+        ui.deptOpen = !ui.deptOpen;
+        if(ui.deptOpen && courseDB.status !== 'ready') loadCourseDB(function(){ renderPrep(); });
+        renderPrep();
+        return;
+      }
+      if(act === 'dept-cat'){
+        ui.deptCat = b.getAttribute('data-v') || 'all';
+        syncDeptChips();
+        renderDeptCourseList();
+        return;
+      }
+      if(act === 'dept-retry'){
+        loadCourseDB(function(){ renderPrep(); renderQuickPick(); });
+        renderPrep();
+        return;
+      }
+      if(act === 'pick-src'){
+        ui.pickSrc = b.getAttribute('data-v') === 'main' ? 'main' : 'double';
+        ui.pickQuery = '';
+        renderQuickPick();
+        return;
+      }
+      if(act === 'pick-add'){ pickAddCourse(Number(b.getAttribute('data-idx'))); return; }
+      if(act === 'pick-retry'){
+        loadCourseDB(function(){ renderQuickPick(); renderPrep(); });
+        renderQuickPick();
+        return;
+      }
       if(act === 'export-json'){ exportJson(); return; }
       if(act === 'import-json'){ document.getElementById('importFile').click(); return; }
       if(act === 'reset-all'){ resetAll(); return; }
@@ -3607,6 +3950,8 @@
       var t = e.target;
       if(!t || !t.id && !t.getAttribute) return;
       if(t.id === 'portalText'){ ui.portalText = t.value; return; }
+      if(t.id === 'deptSearch'){ ui.deptQuery = t.value; renderDeptCourseList(); return; }
+      if(t.id === 'pickSearch'){ ui.pickQuery = t.value; renderPickList(); return; }
       var pvf = t.getAttribute && t.getAttribute('data-pv-f');
       if(pvf === 'name' || pvf === 'credits'){
         var prow = t.closest('.pv-row');
@@ -3678,8 +4023,9 @@
         return;
       }
       if(t.id === 'entryYear'){ state.entryYear = Number(t.value); state.overrides = {}; renderAll(); return; }
-      if(t.id === 'mainMajor'){ state.mainId = t.value; state.overrides = {}; renderAll(); return; }
-      if(t.id === 'doubleMajor'){ state.doubleId = t.value; state.overrides = {}; state.doubleBaseChecked = false; renderAll(); return; }
+      if(t.id === 'mainMajor'){ state.mainId = t.value; state.overrides = {}; ui.deptCat = 'all'; ui.deptQuery = ''; ui.pickQuery = ''; renderAll(); return; }
+      if(t.id === 'doubleMajor'){ state.doubleId = t.value; state.overrides = {}; state.doubleBaseChecked = false; ui.deptCat = 'all'; ui.deptQuery = ''; ui.pickQuery = ''; renderAll(); return; }
+      if(t.id === 'pickSem'){ ui.pickSem = SEM_BY_ID[t.value] ? t.value : currentSemKey(); return; }
       if(t.id === 'curGrade'){ state.currentGrade = Number(t.value); ui.open[currentSemKey()] = true; renderAll(); return; }
       if(t.id === 'curTerm'){ state.currentTerm = Number(t.value); ui.open[currentSemKey()] = true; renderAll(); return; }
       if(t.id === 'status'){ state.status = t.value; renderAll(); return; }
@@ -3787,6 +4133,7 @@
     state.courses.forEach(function(c){ ui.open[c.sem] = true; });
     renderAll();
     bindEvents();
+    loadCourseDB(function(){ renderPrep(); renderQuickPick(); });
   }
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
