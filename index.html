@@ -513,6 +513,11 @@
   .dc-sumtxt{margin:5px 0 0; font-size:11.5px; color:var(--muted); line-height:1.55; word-break:keep-all}
 
   /* ---------- 직접입력: 학과 과목 빠른 담기 ---------- */
+  .gen-chips{display:flex; flex-wrap:wrap; gap:6px}
+  .gen-chip{background:var(--card); border-radius:10px; padding:7px 9px; font-size:11.5px; font-weight:800; color:var(--ink); text-align:left; line-height:1.3; word-break:keep-all}
+  .gen-chip small{color:var(--muted); font-weight:700; margin-left:3px; font-size:10.5px}
+  .gen-chip.cau{background:var(--green-soft); color:var(--green)}
+  .gen-chip:active{background:var(--blue-soft)}
   .qp{background:var(--card2); border-radius:14px; padding:11px 12px; margin:0 0 10px}
   .qp-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px}
   .qp-head b{font-size:12.5px; font-weight:800; letter-spacing:-.01em}
@@ -3303,6 +3308,30 @@
     }
     return null;
   }
+  var GEN_COURSES = [
+    {name:'글쓰기', credits:2, cat:'liberal', note:'1학년 의무 · 공통교양'},
+    {name:'Communication in English', credits:2, cat:'liberal', note:'1학년 의무 · 공통교양'},
+    {name:'앙트레프레너십시대의회계', credits:2, cat:'liberal', note:'1학년 의무 · 공통교양 (경영학부·지식경영·국제물류는 회계학원론 이수로 면제)'},
+    {name:'창의와소통', credits:2, cat:'liberal', note:'1학년 의무 · 공통교양'},
+    {name:'컴퓨팅사고와인공지능리터러시', credits:2, cat:'liberal', note:'1학년 의무 · 비공학계열 공통교양'},
+    {name:'AI시대문제해결을위한디자인사고', credits:2, cat:'liberal', note:'1학년 의무 · 공학계열(공과·창의ICT·SW·예술공학) 공통교양'},
+    {name:'ACT', credits:2, cat:'liberal', note:'2학년 의무 · 공통교양'},
+    {name:'한국사', credits:2, cat:'liberal', note:'2학년 의무 · 공통교양'},
+    {name:'CAU세미나(1)', credits:0, cat:'free', cau:true, note:'1학년 1학기 · 0학점 P/NP (제외 학과 있음)'},
+    {name:'CAU세미나(2)', credits:0, cat:'free', cau:true, note:'1학년 2학기 · 0학점 P/NP (제외 학과 있음)'}
+  ];
+  function genAddCourse(idx){
+    var g = GEN_COURSES[idx];
+    if(!g) return;
+    var sem = (ui.pickSem && SEM_BY_ID[ui.pickSem]) ? ui.pickSem : currentSemKey();
+    var dup = state.courses.some(function(x){ return x.sem === sem && normName(x.name) === normName(g.name); });
+    if(dup){ toast('이미 ' + SEM_BY_ID[sem].label + '에 같은 과목이 있어요'); return; }
+    var cau = !!g.cau || isCauSem(g.name);
+    state.courses.push({id:uid(), sem:sem, name:g.name, cat:cau ? 'free' : g.cat, credits:cau ? 0 : g.credits, grade:cau ? 'P' : 'A', retake:false});
+    ui.open[sem] = true;
+    renderAll();
+    toast('✅ ' + g.name + ' · ' + (cau ? '0학점 P/NP (자유선택)' : g.credits + '학점 교양') + ' 추가 (' + SEM_BY_ID[sem].label + ') — 등급만 바꾸세요');
+  }
   function renderQuickPick(){
     var box = document.getElementById('quickPick');
     if(!box) return;
@@ -3331,6 +3360,13 @@
         '<input type="search" id="pickSearch" value="' + esc(ui.pickQuery || '') + '" placeholder="과목명·학수번호 검색" aria-label="학과 과목 검색" autocomplete="off">' +
       '</div>' +
       '<div id="pickList" class="qp-list"></div>' +
+    '</div>' +
+    '<div class="qp gen-qp">' +
+      '<div class="qp-head"><b>📘 공통교양 빠르게 담기</b><span class="badge">2026 학사안내 · 7과목 14학점</span></div>' +
+      '<div class="gen-chips">' + GEN_COURSES.map(function(g, gi){
+        return '<button type="button" class="gen-chip' + (g.cau ? ' cau' : '') + '" data-act="gen-add" data-idx="' + gi + '" title="' + esc(g.note) + '">' + esc(g.name) + '<small>' + (g.cau ? '0학점 P' : g.credits + '학점') + '</small></button>';
+      }).join('') + '</div>' +
+      '<p class="tiny" style="margin:7px 2px 0">누르면 선택한 학기에 <b>교양</b>(CAU세미나는 0학점 P/NP)으로 바로 들어가요 — 행에서 등급만 바꾸면 돼요. 컴퓨팅사고와인공지능리터러시(비공학계열) / AI시대문제해결을위한디자인사고(공학계열) 중 본인 계열에 맞는 것만 이수하세요. <a class="linkbtn" href="http://ge.cau.ac.kr/upload/2026.pdf" target="_blank" rel="noopener">2026 수강 및 학사안내 ↗</a></p>' +
     '</div>';
     renderPickList();
   }
@@ -4227,6 +4263,7 @@
         return;
       }
       if(act === 'pick-add'){ pickAddCourse(Number(b.getAttribute('data-idx'))); return; }
+      if(act === 'gen-add'){ genAddCourse(Number(b.getAttribute('data-idx'))); return; }
       if(act === 'pick-retry'){
         loadCourseDB(function(){ renderQuickPick(); renderPrep(); });
         renderQuickPick();
