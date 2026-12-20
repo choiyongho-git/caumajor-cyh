@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://caumajor-pro-cyh.vercel.app/sitemap.xml

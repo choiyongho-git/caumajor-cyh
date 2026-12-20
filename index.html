@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F4F6">
 <script>try{if(localStorage.getItem('cau-gpa.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
-<title>중앙대 복전 학점계산기 · CAU 다전공 GPA</title>
-<meta name="description" content="중앙대학교 복수전공(복전) 전용 학점·졸업요건 계산기. 2026 다전공 이수 기준표 내장, 학기별 과목 관리, 평점(셋째 자리 버림)·백분위·재수강·교양 45학점 상한·목표 학점 시뮬레이터까지 한 번에.">
-<meta name="keywords" content="중앙대 학점계산기, 중앙대 복전, 중앙대 복수전공, CAU GPA, 다전공, 졸업요건, 학점계산기">
+<title>CAU Major Pro · 중앙대 복전·전과 학점계산기</title>
+<meta name="description" content="CAU Major Pro — 중앙대학교 복수전공(복전)·전과 전용 학점·졸업요건 계산기. 2026 다전공 이수 기준표 전수, 졸업사정 체크리스트, 복전 커트라인 비교, 맞춤 복전·전과 전략, 학기별 과목 관리, 평점(셋째 자리 버림)·백분위·재수강·교양 45학점 상한·목표 학점 시뮬레이터.">
+<meta name="keywords" content="CAU Major Pro, 중앙대 학점계산기, 중앙대 복전, 중앙대 복수전공, 중앙대 전과, CAU GPA, 다전공, 졸업요건, 학점계산기">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://caumajor-pro-cyh.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="중앙대 복전 학점계산기">
-<meta property="og:title" content="중앙대 복전 학점계산기 · CAU 다전공 GPA">
-<meta property="og:description" content="중앙대 복수전공 전용 학점·졸업요건 계산기 — 학기별 과목 관리, 평점·백분위, 재수강, 교양 상한, 목표 학점 시뮬레이터">
+<meta property="og:site_name" content="CAU Major Pro">
+<meta property="og:title" content="CAU Major Pro · 중앙대 복전·전과 학점계산기">
+<meta property="og:description" content="중앙대 복수전공·전과 전용 학점·졸업요건 계산기 — 2026 다전공 기준표 전수, 졸업사정 체크리스트, 복전 커트라인, 맞춤 전략, 학기별 과목 관리">
+<meta property="og:url" content="https://caumajor-pro-cyh.vercel.app/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CAU Major Pro · 중앙대 복전·전과 학점계산기">
+<meta name="twitter:description" content="중앙대 복수전공·전과 전용 학점·졸업요건 계산기 — 2026 다전공 기준표, 졸업사정 체크리스트, 커트라인 비교, 맞춤 전략">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"CAU Major Pro","alternateName":"CAU Major Pro · 중앙대 복전·전과 학점계산기","url":"https://caumajor-pro-cyh.vercel.app/","description":"중앙대학교 복수전공(복전)·전과 전용 학점·졸업요건 계산기","inLanguage":"ko-KR"}
+</script>
 <style>
   /* ---------- 🌗 테마 토큰: 기본 = 화이트(Toss) · [data-theme="dark"] ---------- */
   :root{
@@ -357,14 +364,22 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5L12 4l10 5.5-10 5.5z"/><path d="M6 12v4.6c1.7 1.5 3.7 2.4 6 2.4s4.3-.9 6-2.4V12"/><path d="M22 9.5V15"/></svg>
       </span>
       <div>
-        <b>중앙대 복전 학점계산기</b>
-        <span>CAU GPA · 다전공 졸업요건</span>
+        <b>CAU Major Pro</b>
+        <span>중앙대 복전 · 전과 학점계산기</span>
       </div>
     </div>
     <button type="button" class="themebtn" id="themeToggle" data-act="theme" aria-label="다크모드로 전환" title="다크모드로 전환">🌙</button>
   </header>
 
   <main id="app">
+    <!-- ===== 모드 전환: 복수전공 ↔ 전과 ===== -->
+    <section class="card" id="modeCard" style="padding:12px; margin:12px 0 0">
+      <div class="tabs" style="margin:0">
+        <button type="button" class="tab" id="modeDouble" data-act="set-mode" data-v="double" role="tab" aria-selected="true">🎓 복수전공(다전공)</button>
+        <button type="button" class="tab" id="modeTransfer" data-act="set-mode" data-v="transfer" role="tab" aria-selected="false">🔄 전과(전학과)</button>
+      </div>
+    </section>
+
     <!-- ===== 설정 ===== -->
     <section class="card" id="settingsCard">
       <div class="card-head">
@@ -493,6 +508,10 @@
       <p>· 복수전공 신청 자격: 신입학 2학기 이상(편입 1학기 이상) 이수 — 2026년 5월 신청부터 평균평점 2.00 제한 폐지, 차세대반도체학과는 3.00 이상. 의과·약학·적십자간호·건축학전공 등은 복전 신청 대상 제외</p>
       <h3>복전 커트라인 자료</h3>
       <p>· 중앙대는 전 학과의 50%·70%컷을 공식 공개하지 않아, 단과대학·학과 공지에 공개된 <b>마지막 합격자 평균평점</b> 또는 <b>선발 기준</b>만 그대로 수록했어요. (사회과학·공과·창의ICT·소프트웨어·경영경제·예술·체육대학 2026-1 등) 공개 자료가 없는 학과는 숫자를 넣지 않고 “공식 컷 비공개”로 표시합니다.</p>
+      <h3>전과 자료</h3>
+      <p>· 2027학년도 전과(부) 모집 요강 (2026.12. 중앙대학교 교무처 학사팀) — 모집학년·지원자격·제한·모집인원·전형방법·면접 유형</p>
+      <p>· 2026학년도 제1학기 수강 및 학사안내 22.라 전과 규정</p>
+      <p>· 전과는 학과별 커트라인을 공개하지 않으며(학업성적 30% + 학과면접 70%), 캠퍼스 간 전과 1단계(성적순) 합격자 커트라인만 공개됩니다.</p>
       <h3>출처</h3>
       <p>· 중앙대학교 다전공과정 안내 — 대학·학과별 복수전공 이수 기준표 (<a href="https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=2220&amp;P_TAB_NO=2&amp;TAB_NO=11" target="_blank" rel="noopener">cau.ac.kr</a>)</p>
       <p>· 2026학년도 신입생 학사가이드 · 2026학년도 제1학기 수강 및 학사안내 (교육과정 기본체계·졸업요건·복수전공·군복무 중 원격수업) · 2026-2학기 다전공 신청 안내문</p>
@@ -823,6 +842,71 @@
   // 응용통계학과는 학과 공지(2026-01-28)와 대학 공지 PDF(2026-04-21) 수치가 달라 둘 다 안내
   CUTOFFS.biz_sta = {latest:c('2026-1',3.90,'53/107','평균평점 (경영경제대학 공지 PDF 2026-04-21)','bne'), alt:c('2026-1',3.80,'51/85','평점평균 (응용통계학과 공지 2026-01-28)','stat')};
 
+  // 2027학년도 전과(부) 모집 요강 — 모집인원 [2학년, 3학년, 4학년] · 면접 유형
+  var TRANSFER = {
+    year: '2027학년도 전과(부) 모집 요강 (2026.12. 공고)',
+    url: 'https://arts.cau.ac.kr/files/2026-12/5352347F96434226A798F8E386586BBC.pdf',
+    notice: 'https://www.cau.ac.kr/cms/FR_CON/BoardView.do?BBS_SEQ=29528&BOARD_CATEGORY_NO=&BOARD_SEQ=&CONTENTS_NO=1&MENU_ID=100&P_TAB_NO=&SITE_NO=&TAB_NO=',
+    quotas: {
+      hum_kor:[8,4,3], hum_eng:[19,7,1], hum_deu:[5,2,4], hum_fra:[6,5,4], hum_rus:[5,4,5], hum_jpn:[6,5,0], hum_chn:[8,7,6], hum_phi:[7,4,0], hum_his:[7,2,3],
+      soc_pol:[9,1,0], soc_adm:[19,0,0], soc_polp:[19,0,0], soc_psy:[5,0,0], soc_lis:[7,1,3], soc_wel:[10,4,8], soc_jou:[4,0,0], soc_dmc:[4,0,0], soc_soc:[9,0,3], soc_urb:[9,0,0],
+      edu_edu:[0,0,0], edu_ece:[0,0,0], edu_eng:[0,0,0], edu_pe:[0,0,0],
+      nat_phy:[8,3,4], nat_che:[8,0,1], nat_bio:[10,0,0], nat_mat:[8,3,2],
+      eng_env:[11,9,5], eng_urb:[6,2,0], eng_arc:[0,2,0], eng_arch:[0,3,0], eng_chem:[14,0,0], eng_me:[14,6,5], eng_nuc:[0,1,3], eng_pgm:[0,1,3], eng_pge:[0,2,2], eng_mat:[8,5,1],
+      ict_ee:[20,0,0], ict_nano:[7,0,0], ict_bme:[10,0,0], ict_intel:[2,0,0], sw_sw:[15,3,0], sw_ai:[8,6,2],
+      biz_man:[30,0,0], biz_gfin:[0,0,0], biz_eco:[12,0,0], biz_sta:[7,0,0], biz_ad:[4,2,0], biz_log:[9,1,0], biz_sec:[6,3,1], nur_nur:[3,0,0],
+      art_the:[0,0,0], art_fil:[0,0,0], art_spa:[0,0,0],
+      bio_ani:[13,13,13], bio_pla:[12,12,12], bio_foo:[15,10,10], bio_nut:[10,10,10], bio_sys:[12,9,2],
+      art_wri:[4,4,4], art_pho:[5,1,0], art_dan:[3,3,3], art_kpa:[3,3,3], art_wpa:[3,3,0], art_scu:[0,0,0], art_cra:[3,2,3], art_vd:[3,2,0], art_id:[3,1,1], art_int:[3,3,0], art_fas:[5,4,3],
+      art_cmp:[1,1,1], art_voc:[1,1,1], art_pia:[1,1,1], art_orc:[3,3,0], art_trm:[5,5,5], art_trp:[4,4,4], art_tv:[2,0,0], art_pop:[0,1,1], art_gam:[0,0,1],
+      pe_lei:[4,4,4], pe_ind:[4,4,3], pe_gol:[4,4,4], ate_ate:[13,13,12]
+    },
+    interview: {
+      hum_his:'면접 — 전공(역사) 기초지식과 전과 동기·학업계획 종합 평가',
+      soc_soc:'면접 — 지원동기·사회학 전공 적합성 및 기초지식 종합 평가',
+      soc_urb:'면접 — 지원동기·도시계획·부동산학 전공적합성/기초지식 종합 평가',
+      nat_bio:'면접 — 전공 관심도·전공 기초지식·전공적합성 종합 평가',
+      eng_me:'지필시험 + 면접 — 지필: 정역학(당일), 면접: 지원동기·전공적합성',
+      ict_ee:'지필시험 + 면접 — 지필: 전공기초(수학, 물리)(당일), 면접: 지원동기·전공적합성',
+      ict_nano:'면접 — 당일 전공기초 구술 평가 + 지원동기·전공적합성·인성평가',
+      ict_bme:'면접 — 당일 전공기초 구술 평가 + 지원동기·전공적합성·인성평가',
+      ict_intel:'지필시험 + 면접 — 지필: 전공기초 평가, 면접: 지원동기·전공적합성',
+      sw_sw:'면접 — 지원동기·전공적합성·성실성·진로목표·공학인증 및 인턴십 등 졸업요건 이해 종합 평가',
+      sw_ai:'면접 — 지원동기·전공기초지식·전공적합도·학습역량 종합 평가',
+      biz_ad:'지필시험 + 면접 — 지필: 전공기초지식, 면접: 지원동기·전공적합성',
+      biz_log:'면접 — 지원동기·전공적합성 종합 평가 (영어로 진행)',
+      biz_sec:'면접 — 지원동기·전공적합성·전공 기초지식 종합 평가',
+      bio_ani:'면접 — 지원동기·전공적합성 및 전공지식 종합 평가',
+      bio_pla:'면접 — 지원동기·전공적합성 및 전공지식 종합 평가',
+      bio_foo:'면접 — 지원동기·전공적합성 및 전공지식 종합 평가',
+      bio_nut:'면접 — 지원동기·전공적합성 및 전공지식 종합 평가',
+      bio_sys:'면접 — 지원동기·전공적합성 및 전공지식 종합 평가',
+      art_wri:'지필시험 + 면접 — 지필: 전공기초지식·전공적합성(주제 글쓰기), 면접: 지원동기·전공적합성',
+      art_pho:'포트폴리오 + 면접 — 포트폴리오 30% · 면접 40% (자기소개서·포트폴리오는 면접 당일 지참)',
+      art_dan:'실기시험 + 면접 — 본인 창작작품 2분 실연 35% · 면접 35%',
+      art_kpa:'실기시험 + 면접 — 수묵담채화 35% · 면접 35% (포트폴리오 A4 지참)',
+      art_wpa:'실기시험 + 면접 — 정물소묘 50% · 면접 20% (포트폴리오 A4 지참)',
+      art_scu:'2027학년도 모집하지 않음',
+      art_cra:'실기시험 + 면접 — 연필정밀묘사 50% · 면접 20%',
+      art_vd:'실기시험 + 면접 — 연필정밀묘사 50% · 면접 20%',
+      art_id:'실기시험 + 면접 — 연필정밀묘사 50% · 면접 20%',
+      art_int:'실기시험 + 면접 — 공간스케치 50% · 구술면접 20%',
+      art_fas:'실기시험 + 면접 — 패션디자인스케치 50% · 구술면접 20%',
+      art_cmp:'실기시험 + 면접 — 작곡·화성학·피아노 실기 + 면접',
+      art_voc:'실기시험 + 면접 — 전공 실기 + 면접',
+      art_pia:'실기시험 + 면접 — 전공 실기 + 면접',
+      art_orc:'실기시험 + 면접 — 전공 실기 + 면접',
+      art_trm:'실기시험 + 면접 — 실기 50% · 면접 20%',
+      art_trp:'실기시험 + 면접 — 실기 50% · 면접 20%',
+      art_tv:'포트폴리오 + 면접 — 지원동기·전공적합성 종합 평가',
+      art_pop:'포트폴리오 + 면접 — 지원동기·전공적합성 종합 평가',
+      art_gam:'포트폴리오 + 면접 — 지원동기·전공적합성 종합 평가',
+      pe_lei:'실기시험 + 면접 — 실기 50% · 면접 20%',
+      pe_ind:'실기시험 + 면접 — 실기 50% · 면접 20%',
+      pe_gol:'실기시험 + 면접 — 실기 50% · 면접 20%'
+    }
+  };
+
   var DEMO_TEXT = [
     '2026학년도 1학기',
     '이수구분\t과목명\t학점\t등급',
@@ -850,6 +934,7 @@
   function defaultState(){
     return {
       version: 1,
+      mode: 'double',
       entryYear: 2026,
       mainId: 'biz_man',
       doubleId: 'sw_sw',
@@ -892,6 +977,7 @@
       d.overrides = (d.overrides && typeof d.overrides==='object') ? d.overrides : {};
       d.checks = Object.assign({cauSeminar:false, gradCert:false, mainThesis:false, doubleThesis:false}, d.checks||{});
       if(d.cutTab !== 'list') d.cutTab = 'diag';
+      if(d.mode !== 'transfer') d.mode = 'double';
       d.target = Object.assign({scope:'total', gpa:4.0, credits:18}, d.target||{});
       d.courses = d.courses.filter(function(c){ return c && typeof c==='object'; }).map(function(c){
         return {
@@ -920,6 +1006,7 @@
   }
 
   function criteria(){
+    if(state.mode === 'transfer') return criteriaTransfer();
     var y = state.entryYear;
     var ov = state.overrides || {};
     var main = MAJOR_BY_ID[state.mainId] || null;
@@ -949,21 +1036,105 @@
     var dblApprox = !!(dbl && dbl.approx);
     var dblNoReq = dblApprox || (d.req===0 && d.elec===0 && d.total>0);
     return {
+      mode:'double',
       y:y, main:main, dbl:dbl,
       totalNeed:totalNeed, mainMin:mainMin, deep:deep, mainBase:mainBase,
       dblBase:dblBase, dblReq:dblReq, dblElec:dblElec, dblTotal:dblTotal,
       libMin:libMin, libMax:libMax, dblApprox:dblApprox, dblNoReq:dblNoReq, curriculum:curriculum
     };
   }
+  function criteriaTransfer(){
+    var y = state.entryYear;
+    var ov = state.overrides || {};
+    var from = MAJOR_BY_ID[state.mainId] || null;   // 전적 학과
+    var to = MAJOR_BY_ID[state.doubleId] || null;   // 전입(전과 희망) 학과
+    var rule = to ? (COLLEGE_RULES[to.college] || COLLEGE_RULES['기타']) : COLLEGE_RULES['기타'];
+    var t = dblOf(to, y);
+    var totalNeed = has(ov.total) ? Number(ov.total) : (to && to.totalGrad ? to.totalGrad : rule.total);
+    var deep = (to && to.deep != null) ? to.deep : rule.deep;
+    if(to && to.id === 'sw_sw'){ deep = y>=2025 ? 72 : 84; }
+    if(to && (to.id === 'sw_ai' || to.id === 'ict_intel')) deep = 72;
+    var mainMin = has(ov.mainMin) ? Number(ov.mainMin) : deep; // 전과 후 단일전공 전공심화 이수학점
+    var mainBase = has(ov.mainBase) ? Number(ov.mainBase) : (to ? Number(valOf(to.base,y))||0 : 0);
+    var libMin = has(ov.libMin) ? Number(ov.libMin) : (rule.libMin != null ? rule.libMin : liberalMinFor(y));
+    var curriculum = !!rule.curriculum;
+    return {
+      mode:'transfer',
+      y:y, main:to, from:from, to:to, dbl:null,
+      totalNeed:totalNeed, mainMin:mainMin, deep:deep, mainBase:mainBase,
+      dblBase:0, dblReq:0, dblElec:0, dblTotal:0, dblApprox:false, dblNoReq:false,
+      libMin:libMin, libMax:45, curriculum:curriculum,
+      transferReq:t.req, transferElec:t.elec, transferTotal:t.total, transferApprox: !!(to && to.approx)
+    };
+  }
   function has(o, k){ return o && o[k]!==undefined && o[k]!==null && o[k]!==''; }
+
+  /* ============================================================
+     전과(전학과) 도우미 — 2026 학사안내 22.라 + 2027 전과 모집요강
+     ============================================================ */
+  function campusOf(m){
+    if(!m) return '서울';
+    if(m.college === '생명공학대학' || m.college === '체육대학' || m.college === '예술공학대학') return '다빈치';
+    if(m.id === 'eng_mat') return '다빈치'; // 첨단소재공학과(다빈치)
+    if(m.college === '예술대학') return /연극|영화|공간연출/.test(m.name) ? '서울' : '다빈치';
+    if(m.college === '적십자간호대학') return '서울';
+    return '서울';
+  }
+  function transferEligibility(){
+    var to = MAJOR_BY_ID[state.doubleId] || null;   // 전입
+    var from = MAJOR_BY_ID[state.mainId] || null;   // 전적
+    var msgs = [], ok = true;
+    if(!to) return {ok:false, msgs:['전과 희망 학과를 선택하세요.']};
+    if(from && from.id === to.id){ ok = false; msgs.push('지금 학과와 같은 학과로는 전과할 수 없어요.'); }
+    if(to.id === 'med_med' || to.id === 'pha_pha'){ ok = false; msgs.push('의과대학·약학대학으로의 전과는 허용되지 않아요.'); }
+    if(to.id === 'nur_nur'){ msgs.push('적십자간호대학은 2학년으로의 전과만 허용돼요.'); }
+    // 유사학과 (장립간 및 동일랬우 유사 학과)
+    var isPE = function(m){ return m && (m.id === 'edu_pe' || m.id === 'pe_lei' || m.id === 'pe_ind' || m.id === 'pe_gol'); };
+    var isFusion = function(m){ return m && (m.id === 'ict_bme' || m.id === 'ict_nano' || m.id === 'eng_mat'); };
+    if(from && to && from.id !== to.id && isPE(from) && isPE(to)){ ok = false; msgs.push('체육교육과 ↔ 스포츠과학부는 동일·유사학과로 전과가 허용되지 않아요.'); }
+    if(from && to && from.id !== to.id && isFusion(from) && isFusion(to)){ ok = false; msgs.push('융합공학부 ↔ 첨단소재공학과는 동일·유사학과로 전과가 허용되지 않아요.'); }
+    if(from && to && from.college === to.college && from.id !== to.id && from.college !== '인문대학' && from.college !== '예술대학'){
+      msgs.push('1학년 입학 당시 학부로 입학해 2학년 이상 진급 시 전공을 확정하는 경우, 같은 학부 내 전공 간 전과는 불가해요. (인문대학·예술대학 등 일부 예외)');
+    }
+    var fa = campusOf(from), ta = campusOf(to);
+    if(fa !== ta){ msgs.push('캠퍼스 간 전과('+fa+' → '+ta+')는 입학정원 10% 이내·성적순 1단계 후 면접 2단계예요.'); }
+    var q = TRANSFER.quotas[to.id];
+    if(q && q[0] + q[1] + q[2] === 0) msgs.push('2027학년도 모집요강 기준 '+to.name+'은 모집인원 0명이에요.');
+    if(to.id === 'art_scu') msgs.push('2027학년도 전과 모집요강에서 조소전공은 모집하지 않아요.');
+    if(to.approx) msgs.push('2027 전과 모집요강 모집단위 표에 없는 학과예요 — 모집 여부는 학과·교무처에 확인하세요.');
+    return {ok:ok, msgs:msgs};
+  }
+  function transferCreditReq(){
+    var from = MAJOR_BY_ID[state.mainId];
+    var rule = from ? (COLLEGE_RULES[from.college] || COLLEGE_RULES['기타']) : COLLEGE_RULES['기타'];
+    var total = (from && from.totalGrad) ? from.totalGrad : rule.total;
+    var completed = completedSemesters();
+    var per;
+    if(from && from.id === 'eng_arch') per = [0,35,70,105,140];
+    else if(total === 120) per = [0,30,60,90,120];
+    else if(total === 132) per = [0,33,66,99,132];
+    else if(total === 140) per = [0,35,70,105,140];
+    else if(total === 150) per = [0,37,75,112,150];
+    else if(total === 160) per = [0,40,80,120,160];
+    else if(total === 230) per = [0,32,70,110,150];
+    else if(total === 265) per = [0,35,70,140,210];
+    else per = [0,33,66,99,132];
+    if(completed < 2) return {completed:completed, targetGrade:2, reqSem:2, creditBase:per[1], reqCredits:Math.ceil(per[1]*0.8), tooEarly:true};
+    if(completed >= 8) return {completed:completed, targetGrade:0, reqSem:8, creditBase:per[4], reqCredits:Math.ceil(per[4]*0.8), over:true};
+    var yIdx = completed>=6 ? 3 : (completed>=4 ? 2 : 1); // 2/3/4학년 전과
+    return {completed:completed, targetGrade:yIdx+1, reqSem:(yIdx+1)*2, creditBase:per[yIdx], reqCredits:Math.ceil(per[yIdx]*0.8)};
+  }
 
   /* ============================================================
      재수강 · 성적 반영
      ============================================================ */
   function effList(){
+    var tMap = state.mode === 'transfer' ? {main_req:'free', main_elec:'free', main_base:'free', double_req:'main_req', double_elec:'main_elec', double_base:'main_base'} : null;
     var list = state.courses.map(function(c){
+      var oc = cfgCls(c.cat);
+      var mc = tMap ? (tMap[oc] || oc) : oc;
       return {
-        id:c.id, sem:c.sem, name:c.name, cat:cfgCls(c.cat), credits:Number(c.credits)||0,
+        id:c.id, sem:c.sem, name:c.name, cat:mc, _orig:oc, credits:Number(c.credits)||0,
         grade:c.grade, retake:!!c.retake,
         _grade:c.grade, _cap:false, _inc:true, _out:'', _warn:'', _pts:null, _earned:0
       };
@@ -1062,8 +1233,13 @@
 
     var gpaTotal = agg(list, function(){ return true; });
     var gpaMain = agg(list, function(c){ return c.cat.indexOf('main_')===0; });
-    var gpaDouble = agg(list, function(c){ return c.cat.indexOf('double_')===0; });
+    var gpaDouble = state.mode === 'transfer'
+      ? agg(list, function(c){ return c._orig && c._orig.indexOf('double_')===0; })
+      : agg(list, function(c){ return c.cat.indexOf('double_')===0; });
     var gpaLib = agg(list, function(c){ return c.cat==='liberal'; });
+    var gpaFrom = agg(list, function(c){ return c._orig && c._orig.indexOf('main_')===0; });
+    var oldMajorCredits = 0;
+    list.forEach(function(c){ if(c._orig && c._orig.indexOf('main_')===0) oldMajorCredits += c._earned; });
 
     var mainMajorCredits = cats.main_req + cats.main_elec;
     var doubleMajorCredits = cats.double_req + cats.double_elec;
@@ -1084,7 +1260,8 @@
 
     derived = {
       crit:crit, list:list, cats:cats, rawEarned:rawEarned, libExcess:libExcess, libGrad:libGrad,
-      gradCredit:gradCredit, gpaTotal:gpaTotal, gpaMain:gpaMain, gpaDouble:gpaDouble, gpaLib:gpaLib,
+      gradCredit:gradCredit, gpaTotal:gpaTotal, gpaMain:gpaMain, gpaDouble:gpaDouble, gpaLib:gpaLib, gpaFrom:gpaFrom,
+      oldMajorCredits:oldMajorCredits,
       mainMajorCredits:mainMajorCredits, doubleMajorCredits:doubleMajorCredits,
       freeForGrad:freeForGrad, freeTarget:freeTarget, sems:sems,
       cauList:cauList, cauDone:cauDone
@@ -1271,6 +1448,14 @@
      ============================================================ */
   function critGridHTML(){
     var c = derived.crit;
+    if(c.mode === 'transfer'){
+      var tTxt = c.to ? (c.transferApprox ? '세부 기준 학과 문의' : ('참고: 전과 모집표 전필 '+(c.transferReq||0)+' · 전선 '+(c.transferElec||0))) : '';
+      return '' +
+        '<div class="crit"><span>총 졸업학점</span><b>'+c.totalNeed+'<small>학점</small></b><em>전입 '+(c.to?esc(c.to.college):'-')+' 기준</em></div>' +
+        '<div class="crit"><span>전공심화 (전입)</span><b>'+(c.curriculum ? '교과과정' : (c.mainMin+'<small>학점</small>'))+'</b><em>'+(c.curriculum ? '학과 교과과정 기준' : '전공필수+전공선택 · 단일전공(전공심화) 기준')+'</em></div>' +
+        '<div class="crit"><span>전공기초 (전입)</span><b>'+c.mainBase+'<small>학점</small></b><em>'+(tTxt || '학과별 이수기준 확인')+'</em></div>' +
+        '<div class="crit"><span>교양</span><b>'+c.libMin+'<small>~'+c.libMax+'학점</small></b><em>입학년도 기준 유지 · 최대 '+c.libMax+'학점 인정</em></div>';
+    }
     var mainMinTxt = c.curriculum ? '교과과정' : (c.mainMin+'<small>학점</small>');
     var mainMinEm = c.curriculum ? '의과·약학·적십자간호는 학과 교과과정 기준' : ('전공필수+전공선택 기준 · 전공심화 '+c.deep+'학점');
     var dblEm = c.dblNoReq ? ('대학 기준 '+c.dblTotal+'학점 · 세부 기준 학과 문의') : ('전공필수 '+c.dblReq+' · 전공선택 '+c.dblElec);
@@ -1284,6 +1469,17 @@
   function dblNoteHTML(){
     var c = derived.crit;
     var html = '';
+    if(c.mode === 'transfer'){
+      var to = c.to, from = c.from;
+      var el = transferEligibility();
+      html += '<div class="note blue"><b>🔄 전과 모드 — 학점 재분류 안내</b><span>전과하면 <b>'+esc(from?from.name:'전적 학과')+'</b>에서 이수한 전공과목은 전과 후 <b>자유선택</b>으로 인정돼요(전적 학과 이수 교과목 학점 모두 인정, 전과 후 소속 단과대학에 이수구분변경 신청). <b>'+esc(to?to.name:'전입 학과')+'</b>의 <b>전공심화 '+c.mainMin+'학점 + 전공기초 '+c.mainBase+'학점 + 전공필수</b>를 새로 이수해야 졸업할 수 있어요. 교양·CAU세미나·졸업인정제 기준은 입학년도 기준 그대로 유지돼요.</span></div>';
+      html += '<div class="note"><span>📌 전과 지원 자격: 2학년 이상 · 재학기간 중 열람용 평균평점 2.00 이상 · 해당 학년 수료 인정학점의 80% 이상 이수 · 매년 1월 초 포탈 접수 · 재학 중 1회. 선발은 학업성적 30% + 학과면접(지필·실기 포함) 70%예요. (2027학년도 전과(부) 모집 요강)</span></div>';
+      if(to){
+        html += '<div class="note '+(el.ok?'':'warn')+'"><b>'+(el.ok?'✅ 희망 학과 지원 가능성':'⚠️ 확인 필요')+'</b><span>'+el.msgs.map(esc).join('<br>')+'</span></div>';
+      }
+      if(to && to.note) html += '<div class="note"><span>'+esc(to.note)+'</span></div>';
+      return html;
+    }
     if(c.dbl && c.dblBase > 0){
       html += '<div class="note blue"><b>💡 복수전공 전공기초 '+c.dblBase+'학점은 ‘자유선택’으로 분류돼요</b>' +
         '<span>중앙대 규정상 복수전공의 전공기초 과목은 이수구분상 자유선택으로 계산돼요. 단, '+esc(c.dbl.name)+'에서 지정한 전공기초 과목을 이수했는지는 학과 사무실에서 꼭 확인하세요.</span>' +
@@ -1301,6 +1497,13 @@
     function cell(key, label, val){
       return '<div class="field"><label>'+label+(has(ov,key)?' <i class="ovdot">수정됨</i>':'')+'</label>' +
         '<input type="number" min="0" max="200" step="1" value="'+val+'" data-ov="'+key+'" aria-label="'+label+'"></div>';
+    }
+    if(c.mode === 'transfer'){
+      return '' +
+        cell('total','총 졸업학점 (전입)', c.totalNeed) +
+        cell('libMin','교양 최소 학점', c.libMin) +
+        cell('mainMin','전입 전공심화 학점', c.mainMin) +
+        cell('mainBase','전입 전공기초 학점', c.mainBase);
     }
     return '' +
       cell('total','총 졸업학점', c.totalNeed) +
@@ -1321,11 +1524,17 @@
 
   function renderDash(){
     var d = derived;
+    var isT = d.crit.mode === 'transfer';
     var totalSub = d.gpaTotal.gpa==null
       ? '과목을 추가하면 계산돼요'
       : ('취득 '+fmtCr(d.gradCredit)+'학점 · 백분위 '+(d.gpaTotal.back==null?'—':d.gpaTotal.back.toFixed(1)));
-    var mainSub = d.gpaMain.gpa==null ? '주전공 과목 없음' : (fmtCr(d.gpaMain.den)+'학점 · 버림 전 '+d.gpaMain.raw.toFixed(3));
-    var dblSub = d.gpaDouble.gpa==null ? '복수전공 과목 없음' : (fmtCr(d.gpaDouble.den)+'학점 · 버림 전 '+d.gpaDouble.raw.toFixed(3));
+    var mainSub = d.gpaMain.gpa==null ? (isT?'전입 학과 과목 없음':'주전공 과목 없음') : (fmtCr(d.gpaMain.den)+'학점 · 버림 전 '+d.gpaMain.raw.toFixed(3));
+    var dblSub, dblCard;
+    if(isT){
+      dblCard = statCard('전적 학과 평점', d.gpaFrom, d.gpaFrom.gpa==null ? '전적 학과 과목 없음' : (fmtCr(d.gpaFrom.den)+'학점 · 버림 전 '+d.gpaFrom.raw.toFixed(3)));
+    } else {
+      dblCard = statCard('복수전공 평점', d.gpaDouble, d.gpaDouble.gpa==null ? '복수전공 과목 없음' : (fmtCr(d.gpaDouble.den)+'학점 · 버림 전 '+d.gpaDouble.raw.toFixed(3)));
+    }
     var libSub = d.gpaLib.gpa==null ? '교양 과목 없음' : (fmtCr(d.gpaLib.den)+'학점 · 버림 전 '+d.gpaLib.raw.toFixed(3));
     var foot = d.gpaTotal.gpa==null
       ? '과목을 추가하면 평점이 계산돼요. (평점 = (평점×학점) 합 ÷ 수강학점, P/NP 제외)'
@@ -1334,8 +1543,8 @@
       '<div class="card-head"><h2>📊 내 학점 대시보드</h2><span class="badge">4.5 만점</span></div>' +
       '<div class="stat-grid">' +
         statCard('전체 평점', d.gpaTotal, totalSub, true) +
-        statCard('주전공 평점', d.gpaMain, mainSub) +
-        statCard('복수전공 평점', d.gpaDouble, dblSub) +
+        statCard(isT?'전입 학과 평점':'주전공 평점', d.gpaMain, mainSub) +
+        dblCard +
         statCard('교양 평점', d.gpaLib, libSub) +
       '</div>' +
       '<p class="dash-foot">'+foot+'</p>';
@@ -1357,6 +1566,7 @@
 
   function renderProg(){
     var d = derived, c = d.crit;
+    if(c.mode === 'transfer'){ renderProgTransfer(); return; }
     var html = '<div class="card-head"><h2>✅ 졸업요건 달성률</h2><span class="badge">복수전공 기준</span></div>';
 
     // 1. 총 졸업학점
@@ -1415,10 +1625,52 @@
     document.getElementById('progCard').innerHTML = html;
   }
 
+  function renderProgTransfer(){
+    var d = derived, c = d.crit;
+    var html = '<div class="card-head"><h2>✅ 졸업요건 달성률</h2><span class="badge">전과(전입 학과) 기준</span></div>';
+    var tSub;
+    if(d.libExcess > 0){
+      tSub = '⚠️ 교양 '+fmtCr(d.cats.liberal)+'학점 중 '+c.libMax+'학점만 인정 → <b>초과 '+fmtCr(d.libExcess)+'학점은 졸업학점에서 감산</b> (취득 '+fmtCr(d.rawEarned)+' → 인정 '+fmtCr(d.gradCredit)+'학점)';
+    } else {
+      tSub = '취득 '+fmtCr(d.rawEarned)+'학점 그대로 인정 · 졸업까지 <b>'+fmtCr(Math.max(0, c.totalNeed - d.gradCredit))+'학점</b> 남음';
+    }
+    html += progRow('총 졸업학점', d.gradCredit, c.totalNeed, tSub, {warn: d.libExcess>0});
+
+    if(c.curriculum){
+      html += '<div class="prog-item">' +
+        '<div class="prog-top"><b class="t">전입 학과 전공심화</b><span class="pt-r"><b>'+fmtCr(d.mainMajorCredits)+'</b>학점</span></div>' +
+        '<div class="prog-sub">학과 교과과정 기준이에요 · 전공필수 '+fmtCr(d.cats.main_req)+' · 전공선택 '+fmtCr(d.cats.main_elec)+'학점</div></div>';
+    } else {
+      var mSub = '전공필수 '+fmtCr(d.cats.main_req)+' · 전공선택 '+fmtCr(d.cats.main_elec)+' · 전공심화(단일전공) 기준 '+c.mainMin+'학점';
+      if(c.transferReq || c.transferElec) mSub += ' · 참고 기준표 전필 '+(c.transferReq||0)+' / 전선 '+(c.transferElec||0);
+      if(d.mainMajorCredits < c.mainMin && d.mainMajorCredits > 0) mSub += ' · '+fmtCr(c.mainMin - d.mainMajorCredits)+'학점 부족';
+      html += progRow('전입 학과 전공심화 (전필+전선)', d.mainMajorCredits, c.mainMin, mSub);
+    }
+
+    var bSub = '전입 학과 전공기초 '+fmtCr(d.cats.main_base)+' / '+c.mainBase+'학점' + (c.mainBase>0 ? ' · 학과 지정 전기 과목은 학과 사무실 확인' : ' · 학과별 이수기준 확인');
+    if(c.mainBase > 0) html += progRow('전입 학과 전공기초', d.cats.main_base, c.mainBase, bSub);
+    else html += '<div class="prog-item"><div class="prog-top"><b class="t">전입 학과 전공기초</b><span class="pt-r"><b>'+fmtCr(d.cats.main_base)+'</b>학점</span></div><div class="prog-sub">'+bSub+'</div></div>';
+
+    var lSub;
+    if(d.libExcess > 0){
+      lSub = '⚠️ 교양 상한 '+c.libMax+'학점 초과! 초과 '+fmtCr(d.libExcess)+'학점은 졸업학점에서 빠져요.';
+    } else {
+      lSub = '교양 최소 '+c.libMin+'학점 · 최대 '+c.libMax+'학점까지 인정 (현재 '+fmtCr(d.cats.liberal)+'학점) · 입학년도 기준 유지';
+    }
+    html += progRow('교양', d.libGrad, c.libMin, lSub, {over: d.libExcess>0, warn: d.libExcess>0});
+
+    var fSub = '자유선택 '+fmtCr(d.cats.free)+'학점 (전적 학과 전공과목 '+fmtCr(d.oldMajorCredits)+'학점 포함) · 전과 후 이수구분변경 신청 필요';
+    if(d.freeTarget > 0) html += progRow('자유선택 (전적 학과 포함)', d.freeForGrad, d.freeTarget, fSub);
+    else html += '<div class="prog-item"><div class="prog-top"><b class="t">자유선택 (전적 학과 포함)</b><span class="pt-r"><b>'+fmtCr(d.freeForGrad)+'</b>학점</span></div><div class="prog-sub">'+fSub+'</div></div>';
+    document.getElementById('progCard').innerHTML = html;
+  }
+
   /* ============================================================
      졸업사정 체크리스트
      ============================================================ */
   function renderCheck(){
+    var d = derived;
+    if(d.crit.mode === 'transfer'){ renderCheckTransfer(); return; }
     var d = derived, c = d.crit, g = d.gpaTotal;
     var gradMin = (state.mainId === 'sw_sw') ? 2.2 : 2.0;
     var items = [];
@@ -1500,12 +1752,88 @@
     document.getElementById('checkCard').innerHTML = html;
   }
 
+  function renderCheckTransfer(){
+    var d = derived, c = d.crit, g = d.gpaTotal;
+    var to = c.to, from = c.from;
+    var gradMin = (to && to.id === 'sw_sw') ? 2.2 : 2.0;
+    var items = [];
+    var ok1 = d.gradCredit >= c.totalNeed;
+    items.push({t:'① 총 졸업학점 (전입 학과 기준)', st: ok1?'ok':(d.gradCredit>0?'warn':'bad'), label: ok1?'충족':(d.gradCredit>0?'진행 중':'미충족'),
+      sub:'졸업 인정 <em>'+fmtCr(d.gradCredit)+' / '+c.totalNeed+'학점</em>'+(d.libExcess>0?(' · 교양 초과 '+fmtCr(d.libExcess)+'학점 감산 반영'):'')+' · 남은 '+fmtCr(Math.max(0,c.totalNeed-d.gradCredit))+'학점'});
+    if(g.gpa == null){
+      items.push({t:'② 전 학년 평균평점', st:'todo', label:'과목 필요', sub:'기준 <em>'+gradMin.toFixed(2)+' 이상</em>'+(to&&to.id==='sw_sw'?' (소프트웨어학부 2.20)':'')});
+    } else {
+      var ok2 = g.gpa >= gradMin - 1e-9;
+      items.push({t:'② 전 학년 평균평점', st: ok2?'ok':'bad', label: ok2?'충족':'미충족', sub:'현재 <em>'+fmtGpa(g.gpa)+'</em> / 기준 <em>'+gradMin.toFixed(2)+' 이상</em>'+(to&&to.id==='sw_sw'?' (소프트웨어학부 2.20)':'')});
+    }
+    if(c.curriculum){
+      items.push({t:'③ 전입 학과 전공심화 (전필+전선)', st:'warn', label:'학과 확인', sub:'학과 교과과정 기준 · 전공필수 '+fmtCr(d.cats.main_req)+' · 전공선택 '+fmtCr(d.cats.main_elec)});
+    } else {
+      var ok3 = d.mainMajorCredits >= c.mainMin;
+      items.push({t:'③ 전입 학과 전공심화 (전필+전선)', st: ok3?'ok':(d.mainMajorCredits>0?'warn':'bad'), label: ok3?'충족':'부족',
+        sub:'전공필수+전공선택 <em>'+fmtCr(d.mainMajorCredits)+' / '+c.mainMin+'</em> (전과 후 단일전공 전공심화) · 전공필수 지정 과목은 전입 학과 일람 확인'});
+    }
+    var ok4 = d.cats.main_base >= c.mainBase;
+    items.push({t:'④ 전입 학과 전공기초', st: ok4?'ok':(d.cats.main_base>0?'warn':'bad'), label: ok4?'충족':'부족',
+      sub:'전공기초 <em>'+fmtCr(d.cats.main_base)+' / '+c.mainBase+'</em> · 학과 지정 전기 과목은 학과 사무실 확인'});
+    var ok5 = d.cats.liberal >= c.libMin && d.libExcess === 0;
+    var st5 = d.libExcess>0 ? 'bad' : (ok5?'ok':(d.cats.liberal>0?'warn':'bad'));
+    items.push({t:'⑤ 교양 최소 · 45학점 상한', st: st5, label: d.libExcess>0?'상한 초과':(ok5?'충족':'부족'),
+      sub:'교양 <em>'+fmtCr(d.cats.liberal)+' / 최소 '+c.libMin+'</em> · 최대 '+c.libMax+' 인정 · 입학년도 기준 유지'+(d.libExcess>0?(' · <em>초과 '+fmtCr(d.libExcess)+'학점 감산!</em>'):'')});
+    var rem = remainingSemesters();
+    var ok6 = rem === 0;
+    var early = (g.gpa != null && g.gpa >= 4.0);
+    items.push({t:'⑥ 이수 학기 (8학기 이상 등록)', st: ok6?'ok':'warn', label: ok6?'충족':'진행 중',
+      sub:'남은 학기 <em>'+rem+'학기</em> · 조기졸업: 4학년 과정 6~7학기 이수 + 7학기까지 평균평점 4.00 이상'+(early?' — <em>현재 평점 4.00 이상 충족</em>':'')});
+
+    // ⑦ 전과 지원 자격
+    var tr = transferCreditReq();
+    var el = transferEligibility();
+    var semOk = !tr.tooEarly && !tr.over;
+    var credOk = d.rawEarned >= tr.reqCredits;
+    var gpaOk = (g.gpa != null && g.gpa >= 2.0 - 1e-9);
+    var ok7 = el.ok && semOk && credOk;
+    var st7 = ok7 ? (gpaOk ? 'ok' : 'bad') : (semOk ? 'warn' : 'bad');
+    var s7sub;
+    if(tr.tooEarly) s7sub = '아직 이수 ' + tr.completed + '학기 — 2학년 전과는 2학기 또는 3학기 수료 후 지원할 수 있어요';
+    else if(tr.over) s7sub = '이수 ' + tr.completed + '학기 — 4학년 전과(6~7학기 수료)까지가 지원 기간이에요';
+    else s7sub = '이수 <em>'+tr.completed+'학기</em> → <em>'+tr.targetGrade+'학년 전과</em> 지원 시기 (매년 1월 초 포탈 접수) · '+(tr.targetGrade-1)+'학년 수료 인정학점 '+tr.creditBase+'의 80% = <em>'+tr.reqCredits+'학점</em> 필요 (현재 취득 '+fmtCr(d.rawEarned)+'학점)';
+    if(!gpaOk) s7sub += ' · 평점 2.00 이상 필요';
+    if(!el.ok) s7sub += ' · ' + esc(el.msgs.join(' '));
+    items.push({t:'⑦ 전과 지원 자격', st: st7, label: ok7 ? (gpaOk?'충족':'평점 부족') : '확인 필요', sub: s7sub});
+
+    var chk = state.checks || {};
+    var cauAuto = d.cauDone;
+    var cauOn = cauAuto || !!chk.cauSeminar;
+    items.push({t:'⑧ CAU세미나(1)·(2) 이수', st: cauOn?'ok':'todo', label: cauOn?'완료':'확인 필요',
+      sub:'2016학번부터 신입생 필수 (편입생 제외) · 0학점 P/NP로 <em>평점·졸업학점에는 산입되지 않아요</em>'+(cauAuto?' · 과목 입력에서 CAU세미나 확인됨 ✓':''), manual:'cauSeminar', checked:cauOn, manualLabel:'CAU세미나(1),(2) 이수 완료'});
+    items.push({t:'⑨ 졸업인정제 통과', st: chk.gradCert?'ok':'todo', label: chk.gradCert?'완료':'확인 필요',
+      sub:'영어·한국사·한자 등 학과 기준 졸업인정제 통과 · 입학 시 입학년도 기준 유지', manual:'gradCert', checked:!!chk.gradCert, manualLabel:'졸업인정제 통과'});
+    items.push({t:'⑩ 전입 학과 졸업논문·작품·종합시험', st: chk.mainThesis?'ok':'todo', label: chk.mainThesis?'완료':'확인 필요',
+      sub:'전입 학과(부) 기준의 졸업논문·실험실습보고·실기발표·졸업작품·졸업종합시험 통과 (졸업논문 등은 복수전공 학과 기준에 따름)', manual:'mainThesis', checked:!!chk.mainThesis, manualLabel:'전입 학과 졸업요건 통과'});
+
+    var score = 0, okCount = 0;
+    items.forEach(function(it){ score += it.st==='ok'?1:(it.st==='warn'?0.5:0); if(it.st==='ok') okCount++; });
+    var rate = Math.round(score / items.length * 100);
+    var html = '<div class="card-head"><h2>🎓 졸업사정 체크리스트</h2><span class="badge">전과 후 기준</span></div>' +
+      '<div class="rate-row"><div class="rate-ring" style="--p:'+rate+'"><b>'+rate+'%</b></div>' +
+      '<div class="rate-txt"><b>졸업 준비율 '+rate+'%</b><span>10개 항목 중 충족 '+okCount+'개 · ⑧~⑩ 직접 체크 항목은 이 기기에 저장돼요</span></div></div>';
+    items.forEach(function(it){
+      var ic = it.st==='ok' ? '✓' : (it.st==='bad' ? '!' : (it.st==='warn' ? '…' : '–'));
+      html += '<div class="chk '+it.st+'"><div class="ic">'+ic+'</div><div class="chk-body"><b>'+it.t+'</b><span>'+it.sub+'</span>';
+      if(it.manual) html += '<label class="manual"><input type="checkbox" data-check="'+it.manual+'" '+(it.checked?'checked':'')+'> '+it.manualLabel+'</label>';
+      html += '</div><span class="chk-state">'+it.label+'</span></div>';
+    });
+    document.getElementById('checkCard').innerHTML = html;
+  }
+
   /* ============================================================
      복전 커트라인 비교
      ============================================================ */
   function shortMajor(m){ return m ? m.name.replace(/\s*전공$/,'') : ''; }
   function renderCut(){
     var d = derived;
+    if(d.crit.mode === 'transfer'){ renderCutTransfer(); return; }
     var m = d.crit.dbl;
     var myG = d.gpaTotal.gpa;
     var rec = m ? CUTOFFS[m.id] : null;
@@ -1588,13 +1916,40 @@
     document.getElementById('cutCard').innerHTML = html;
   }
 
+  function renderCutTransfer(){
+    var d = derived, c = d.crit;
+    var to = c.to, from = c.from;
+    var q = to ? TRANSFER.quotas[to.id] : null;
+    var iv = to ? (TRANSFER.interview[to.id] || '면접 — 지원동기·전공적합성 종합 평가 (학과별 상세는 2027 모집요강 확인)') : '';
+    var el = transferEligibility();
+    var html = '<div class="card-head"><h2>📈 전과 모집·선발 정보</h2><span class="badge">'+(to ? esc(shortMajor(to)).slice(0,24) : '—')+'</span></div>';
+    if(!to){ document.getElementById('cutCard').innerHTML = html + '<div class="note"><span>전과 희망 학과를 선택하면 모집인원·면접 유형을 보여드려요.</span></div>'; return; }
+    html += '<div class="cut-hero'+(q?'':' none')+'">' +
+      '<div class="ch-top"><span class="ch-term">2027학년도</span><span class="ch-term">'+esc(campusOf(to))+'캠퍼스</span><span class="ch-cmp">'+esc(to.name)+'</span></div>';
+    if(q){
+      html += '<div class="cut-num"><b>'+q.reduce(function(a,b){return a+b;},0)+'</b><small>명 · 2학년 '+q[0]+' / 3학년 '+q[1]+' / 4학년 '+q[2]+'</small></div>';
+    } else {
+      html += '<div class="cut-num"><b>—</b><small>2027 모집요강 모집단위 표에 없는 학과</small></div>';
+    }
+    html += '<div class="ch-sub"><b>면접 유형</b> '+esc(iv)+'</div></div>';
+    html += '<div class="note"><b>전형 방법 (2027학년도 전과 모집요강)</b><span>· 캠퍼스 내 전과: 원서접수 → 면접 응시<br>· 캠퍼스 간 전과: 1단계 성적순(평균평점 → 취득학점 → 총점) → 2단계 면접<br>· 합격자 결정: 인문·자연계열 학업성적(평균평점 누적) 30% + 학과면접(필기 포함) 70% / 예·체능계열 학업성적 30% + 학과면접(실기 포함) 70%<br>· 결시자·과락(면접/실기 50점 미만) 불합격 · 전형료 인문·자연 40,000원 / 예·체능 70,000원<br>· 서류: 포탈에서 학업계획서(400자 이내)·전과(부) 사유(400자 이내) 작성</span></div>';
+    html += '<div class="note"><b>전과 커트라인 — 공식 컷 비공개</b><span>중앙대는 전과 학과별 커트라인(합격선)을 공개하지 않으며, 선발은 성적 30% + 면접 70%로 결정돼 면접 점수가 크게 반영돼요. 공식 공개 숫자는 <b>캠퍼스 간 전과 1단계(성적순) 합격자 커트라인</b>뿐이에요 — 캠퍼스 간 지원자는 교무처 공지에서 확인하세요.</span></div>';
+    html += '<p class="tiny">일정(2027학년도): 원서접수 2027.1.8.(금) 10:00 ~ 1.11.(월) 15:00 · 1단계 발표 1.14. · 면접·실기·지필 1.20. · 최종 발표 1.27. · 합격자 전과 취소 2.23.까지 (합격 후 취소자 재지원 불가) · 매년 1월 초 시행</p>';
+    html += '<p class="tiny">모집요강: <a class="linkbtn" href="'+TRANSFER.url+'" target="_blank" rel="noopener">'+esc(TRANSFER.year)+' (PDF)</a> · <a class="linkbtn" href="'+TRANSFER.notice+'" target="_blank" rel="noopener">캠퍼스 간 1단계 선발 결과 공지</a></p>';
+    html += '<div class="note '+(el.ok?'blue':'warn')+'"><b>'+(el.ok?'✅ 지원 가능성 체크':'⚠️ 제한·유의 사항')+'</b><span>'+(el.msgs.length?el.msgs.map(esc).join('<br>'):'현재 선택한 학과 조합에서 확인된 전과 제한은 없어요. 같은 학부 내 전공 간 전과 제한은 학부 입학 방식에 따라 달라요.')+'</span></div>';
+    html += '<p class="tiny">※ 전과는 학업성적 30% + 면접 70%로 선발되어 공개 커트라인 숫자가 없습니다. 면접 비중이 크니 학업계획서·전공 기초지식 준비가 중요해요.</p>';
+    document.getElementById('cutCard').innerHTML = html;
+  }
+
   /* ============================================================
      🧭 맞춤 복전 전략
      ============================================================ */
   function completedSemesters(){ return Math.max(0, (state.currentGrade-1)*2 + (state.currentTerm-1)); }
   function nextSemLabel(){ return state.currentGrade+'학년 '+state.currentTerm+'학기'; }
   function renderStrategy(){
-    var d = derived, c = d.crit, g = d.gpaTotal, chk = state.checks || {};
+    var d = derived;
+    if(d.crit.mode === 'transfer'){ renderStrategyTransfer(); return; }
+    var c = d.crit, g = d.gpaTotal, chk = state.checks || {};
     var m = c.dbl;
     var rec = (m && CUTOFFS[m.id]) ? CUTOFFS[m.id] : null;
     var latest = rec ? rec.latest : null;
@@ -1764,6 +2119,141 @@
     document.getElementById('strategyCard').innerHTML = html;
   }
 
+  function renderStrategyTransfer(){
+    var d = derived, c = d.crit, g = d.gpaTotal;
+    var to = c.to, from = c.from;
+    var html = '<div class="card-head"><h2>🧭 맞춤 전과 전략</h2><span class="badge">'+(state.status==='leave'?'휴학·복무 중':'이수 중')+' · '+nextSemLabel()+'</span></div>';
+
+    // 1. 전과 자격·타이밍 진단
+    var tr = transferCreditReq();
+    var el = transferEligibility();
+    var completed = completedSemesters();
+    var gpaOk = g.gpa != null && g.gpa >= 2.0 - 1e-9;
+    var credOk = d.rawEarned >= tr.reqCredits;
+    var s1 = '<div class="strat-item"><h3>1️⃣ 전과 자격 & 타이밍 진단</h3>';
+    s1 += '<p>이수 학기 <b class="hl">'+completed+'학기</b> · 취득 <b class="hl">'+fmtCr(d.rawEarned)+'학점</b> · 전체 평점 <b class="hl">'+(g.gpa==null?'—':fmtGpa(g.gpa))+'</b></p>';
+    if(tr.tooEarly){
+      s1 += '<p>⏳ 아직 전과 지원 시기 전이에요. <b>2학년 전과는 2학기 또는 3학기 수료 후</b> 매년 1월 초 포탈에서 접수해요. 지금은 '+tr.reqCredits+'학점(1학년 수료 인정학점 '+tr.creditBase+'의 80%)과 평점 2.00을 준비하면 돼요.</p>';
+    } else if(tr.over){
+      s1 += '<p>⚠️ 이수 '+completed+'학기로는 전과 지원 학기(4학년 전과: 6~7학기 수료)가 지났어요.</p>';
+    } else {
+      s1 += '<p><b class="hl">'+tr.targetGrade+'학년 전과</b> 지원 시기예요 — '+(tr.targetGrade-1)+'학년 수료 인정학점 '+tr.creditBase+'의 80% = <b class="hl">'+tr.reqCredits+'학점</b> 필요, 현재 '+fmtCr(d.rawEarned)+'학점 '+(credOk?'<b class="gr">충족 ✓</b>':'<b class="rd">'+fmtCr(tr.reqCredits-d.rawEarned)+'학점 부족</b>')+' · 평균평점 2.00 이상 '+(g.gpa==null?'(과목 입력 필요)':(gpaOk?'<b class="gr">충족 ✓</b>':'<b class="rd">미달</b>'))+'</p>';
+      s1 += '<p>전과는 <b>매년 1월 초</b> 포탈에서 접수해요 (2027학년도: 1.8~1.11 접수, 1.20 면접, 1.27 발표). 학년별로 2학년은 2·3학기, 3학년은 4·5학기, 4학년은 6·7학기 수료 후 지원 가능해요.</p>';
+    }
+    if(to){
+      s1 += '<p>희망 학과 <b class="hl">'+esc(to.name)+'</b> ('+campusOf(to)+'캠퍼스) — '+(el.ok?'<b class="gr">제한 없음</b>':'<b class="rd">확인 필요</b>')+(el.msgs.length?' · '+esc(el.msgs.join(' ')):'')+'</p>';
+      var iv = TRANSFER.interview[to.id]; if(iv) s1 += '<p class="muted">면접 유형: '+esc(iv)+'</p>';
+    }
+    s1 += '<p class="muted">학업성적 30% + 학과면접(지필·실기 포함) 70% · 과락(50점 미만)·결시 불합격 · 재학 중 1회 한정 (합격 후 취소 시 재지원 불가)</p></div>';
+
+    // 2. 학점 재분류 시뮬레이션
+    var deep = c.mainMin, base = c.mainBase;
+    var haveMain = d.mainMajorCredits;
+    var haveBase = d.cats.main_base;
+    var libRem = Math.max(0, c.libMin - d.cats.liberal);
+    var mainRem = c.curriculum ? 0 : Math.max(0, deep - haveMain);
+    var baseRem = Math.max(0, base - haveBase);
+    var totalRemain = Math.max(0, c.totalNeed - d.gradCredit);
+    var s2 = '<div class="strat-item"><h3>2️⃣ 전과 시 학점 재분류 시뮬레이션</h3>';
+    s2 += '<p>전과하면 <b class="hl">'+esc(from?from.name:'전적 학과')+'</b> 전공과목 <b class="hl">'+fmtCr(d.oldMajorCredits)+'학점</b>은 <b>자유선택</b>으로 재분류돼요(모든 학점 인정, 이수구분변경 신청 필요). 교양 '+fmtCr(d.cats.liberal)+'학점·CAU세미나는 그대로 유지돼요.</p>';
+    s2 += '<table class="plan-tbl"><tr><th>전과 후 졸업요건 ('+esc(to?to.name:'전입 학과')+')</th><th>이미 이수</th><th>남은 학점</th></tr>';
+    s2 += '<tr><td>전공심화 (전공필수+전공선택)<em>단일전공 기준 · 참고 기준표 전필 '+(c.transferReq||0)+' / 전선 '+(c.transferElec||0)+'</em></td><td>'+fmtCr(haveMain)+' / '+deep+'</td><td><b>'+fmtCr(mainRem)+'</b></td></tr>';
+    s2 += '<tr><td>전공기초<em>전입 학과 지정 전기 확인</em></td><td>'+fmtCr(haveBase)+' / '+base+'</td><td><b>'+fmtCr(baseRem)+'</b></td></tr>';
+    s2 += '<tr><td>교양 최소<em>최대 45학점 상한 · 입학년도 기준</em></td><td>'+fmtCr(d.cats.liberal)+' / '+c.libMin+'</td><td><b>'+fmtCr(libRem)+'</b></td></tr>';
+    s2 += '<tr><td>자유선택·남는 학점<em>전적 학과 '+fmtCr(d.oldMajorCredits)+'학점 포함</em></td><td>'+fmtCr(d.cats.free)+'</td><td>—</td></tr>';
+    s2 += '<tr><td><b>총 졸업학점</b></td><td><b>'+fmtCr(d.gradCredit)+' / '+c.totalNeed+'</b></td><td><b>'+fmtCr(totalRemain)+'</b></td></tr></table>';
+    s2 += '<p class="muted">전공 이수 기준은 전과를 허가받은 학년도의 동일 학년 교과과정을 따르고, 교양·졸업인정제 기준은 입학 시 입학년도 기준을 따라요. (2027 전과 모집요강·2026 수강 및 학사안내 22.라)</p></div>';
+
+    // 3. 남은 학기 로드맵
+    var R = remainingSemesters();
+    var buckets = [];
+    if(baseRem>0) buckets.push({name:'전입 전공기초', rem:baseRem});
+    if(libRem>0) buckets.push({name:'교양', rem:libRem});
+    if(mainRem>0) buckets.push({name:'전입 전공심화(전필·전선)', rem:mainRem});
+    var bucketSum = 0; buckets.forEach(function(b){ bucketSum += b.rem; });
+    var extraRem = Math.max(0, totalRemain - bucketSum);
+    if(extraRem>0) buckets.push({name:'자유선택·남는 학점', rem:extraRem});
+    var scheduleTotal = bucketSum + extraRem;
+    var maxLoad = c.totalNeed >= 140 ? 20 : 19;
+    var maxLoadBonus = c.totalNeed >= 140 ? 23 : 22;
+    var s3 = '<div class="strat-item"><h3>3️⃣ 남은 학기 학점 배분 로드맵 (전과 후 기준)</h3>';
+    if(R<=0){ s3 += '<p class="muted">남은 학기가 없어요.</p>'; }
+    else {
+      var avg = scheduleTotal / R;
+      s3 += '<p>남은 <b class="hl">'+R+'학기</b>('+nextSemLabel()+' ~ 4학년 2학기) · 총 <b class="hl">'+fmtCr(scheduleTotal)+'학점</b> → 학기당 평균 <b class="hl">'+(Math.round(avg*10)/10)+'학점</b>. <small>(학기당 최대 수강신청 '+maxLoad+'학점, 직전 학기 평점 4.00 이상 & 15학점 이상 이수 시 '+maxLoadBonus+'학점)</small></p>';
+      if(avg > maxLoadBonus + 0.01) s3 += '<p style="color:var(--red);font-weight:700">⚠️ 학기당 평균이 최대 수강학점('+maxLoadBonus+')을 넘어 계절학기·초과 학기(5학년)를 고려해야 해요.</p>';
+      else if(avg > maxLoad + 0.01) s3 += '<p style="color:var(--amber);font-weight:700">⚠️ 학기당 평균이 기본 최대('+maxLoad+'학점)를 넘어요 — 매 학기 직전 평점 4.00 이상 유지 필요.</p>';
+      s3 += '<table class="plan-tbl"><tr><th>항목</th><th>남은 학점</th><th>학기당</th></tr>';
+      buckets.forEach(function(b){ s3 += '<tr><td>'+b.name+(b.name==='교양'?'<em>최대 45학점 상한 주의</em>':'')+'</td><td>'+fmtCr(b.rem)+'</td><td>'+(Math.round(b.rem/R*10)/10)+'</td></tr>'; });
+      s3 += '</table>';
+      var bcopy = buckets.map(function(b){ return {name:b.name, rem:b.rem}; });
+      var semList = [];
+      var startIdx = (state.currentGrade-1)*2 + (state.currentTerm-1);
+      for(var i=startIdx;i<8;i++) semList.push({grade:Math.floor(i/2)+1, term:(i%2)+1});
+      var leftTotal = scheduleTotal;
+      s3 += '<div style="margin-top:8px">';
+      for(var k=0;k<R;k++){
+        var leftSems = R - k;
+        var tgt = (leftSems===1) ? Math.round(leftTotal*2)/2 : Math.round((leftTotal/leftSems)*2)/2;
+        if(tgt > leftTotal) tgt = leftTotal;
+        var takeLeft = tgt, items = [];
+        for(var bi=0; bi<bcopy.length && takeLeft>0; bi++){
+          var b = bcopy[bi]; if(b.rem<=0) continue;
+          var take = Math.min(b.rem, takeLeft); take = Math.round(take*2)/2;
+          if(take<=0) continue; if(take > b.rem) take = b.rem;
+          b.rem -= take; takeLeft -= take;
+          items.push(b.name.replace('· 남는 학점','')+' '+fmtCr(take));
+        }
+        leftTotal -= (tgt - takeLeft);
+        s3 += '<div class="sem-plan"><span class="sp-name">'+semList[k].grade+'학년 '+semList[k].term+'학기</span><span class="sp-items">'+(items.length?esc(items.join(' · ')):'—')+'</span><span class="sp-cr">'+fmtCr(tgt - takeLeft)+'학점</span></div>';
+      }
+      s3 += '</div>';
+      s3 += '<p class="muted" style="margin-top:8px">전공심화(단일전공) 기준으로 계산했어요. 전과 후 다시 복수전공을 이수하면 최소전공 기준(45 등)으로 낮아질 수 있지만, 이 앱은 단일전공 전공심화 기준으로 계산합니다.</p>';
+    }
+    s3 += '</div>';
+
+    // 4. 재수강 ROI
+    var roi = [];
+    if(g.den > 0){
+      d.list.forEach(function(x){
+        if(!x._inc || x._pts == null || x._cau) return;
+        if(x._pts <= 2.5 && x.credits > 0){
+          var ns2 = g.s2 + (8 - Math.round(x._pts*2)) * x.credits;
+          var denom = Math.round(2*g.den);
+          var newGpa = Math.floor(ns2*100/denom)/100;
+          roi.push({name:x.name||'(과목명 없음)', grade:x._grade, credits:x.credits, sem:x.sem, newGpa:newGpa, gain:(ns2/2)/g.den - g.raw});
+        }
+      });
+      roi.sort(function(a,b){ return b.gain - a.gain; });
+    }
+    var s4 = '<div class="strat-item"><h3>4️⃣ 재수강 ROI 우선순위 (C+ 이하 → 최고 A)</h3>';
+    if(g.gpa == null) s4 += '<p class="muted">과목을 입력하면 C+ 이하 과목 중 평점을 가장 많이 올리는 재수강 TOP 3를 알려드려요.</p>';
+    else if(!roi.length) s4 += '<p class="muted">현재 입력된 과목 중 C+ 이하 재수강 가능 과목이 없어요.</p>';
+    else {
+      s4 += '<p class="muted">재수강으로 최고 A(4.0)를 받는다고 가정한 전체 평점 상승폭 순서예요 (전과 학업성적 30%에도 반영).</p>';
+      roi.slice(0,3).forEach(function(x,i){
+        s4 += '<div class="roi"><span class="rk">'+(i+1)+'</span><div class="rb">'+esc(x.name)+'<small>'+esc((SEM_BY_ID[x.sem]||{}).label||'')+' · '+esc(x.grade)+' · '+fmtCr(x.credits)+'학점 → A(4.0)</small></div><div class="rg">'+fmtGpa(g.gpa)+' → '+fmtGpa(x.newGpa)+'<small>+'+x.gain.toFixed(3)+'</small></div></div>';
+      });
+      s4 += '<p class="muted">재수강 전·후 성적 모두 전과 캠퍼스 간 1단계 성적 산정에 포함돼요(모집요강).</p>';
+    }
+    s4 += '</div>';
+
+    // 5. 전과 합격 전략 팁
+    var s5 = '<div class="strat-item"><h3>5️⃣ 전과 합격 전략 · 유의사항</h3><ul class="tip">' +
+      '<li><b>면접이 70%</b>: 학업성적 30% + 학과면접(지필·실기 포함) 70%. 과락은 면접/실기 50점 미만, 결시는 불합격이에요. 지원동기·전공적합성·학업계획을 포탈 400자 이내로 미리 정리해 두세요.</li>' +
+      '<li><b>학과별 면접 유형 확인</b>: 기계·전자전기·지능형반도체·광고홍보는 지필시험 + 면접, SW·AI·경영경제 일부는 면접, 예체능은 실기·포트폴리오 + 면접이에요. 위 “전과 모집·선발 정보”에서 희망 학과 유형을 확인하세요.</li>' +
+      '<li><b>학년별 지원 자격</b>: 2학년 전과는 2·3학기 수료 후(1학년 수료 인정학점 80%), 3학년은 4·5학기(2학년 80%), 4학년은 6·7학기(3학년 80%). 수료 인정학점은 졸업학점에 따라 달라요(132 → 1학년 33 / 2학년 66 / 3학년 99).</li>' +
+      '<li><b>1회 한정</b>: 전과는 재학 중 1회만 허가(불합격은 횟수 미반영). 합격 후 취소하면 재학 중 다시 전과에 지원할 수 없어요.</li>' +
+      '<li><b>전적 학과 학점 모두 인정</b>: 전적 학과(부)·계열에서 이수한 교과목 학점은 모두 인정되지만, 전공 변경에 따른 <b>이수구분변경 신청</b>을 전과 후 소속 단과대학에 해야 해요. 전공 이수 기준은 전과 허가 학년도 동일 학년 교과과정, 교양·졸업인정제는 입학년도 기준이에요.</li>' +
+      '<li><b>제한 학과</b>: 의과대학·약학대학 불허, 적십자간호대학은 2학년 전과만 허용. 캠퍼스 간 동일·유사학과(체육교육과↔스포츠과학부, 융합공학부↔첨단소재공학과) 불가. 재입학자·편입학자·특기형 입학자 등은 전과 불가.</li>' +
+      '<li><b>공학교육인증</b>: 공과대학·창의ICT·소프트웨어대학 6개 학부(전공) 전과생은 공학교육인증 프로그램을 이수해야 해요.</li>' +
+      '<li><b>복학·군 복무</b>: 전과 접수는 매년 1월 초, 면접은 1월 하순 대면으로 진행돼요. 복무 중이라면 복학 학년도 1월 일정을 미리 확인하세요.</li>' +
+      '</ul></div>';
+
+    html += s1 + s2 + s3 + s4 + s5;
+    document.getElementById('strategyCard').innerHTML = html;
+  }
+
   function semMetaHTML(sm){
     if(!sm || !sm.count) return '<span class="sm-cr">0학점</span><span class="sm-gpa">평점 —</span>';
     return '<span class="sm-cr">'+fmtCr(sm.credits)+'학점</span><span class="sm-gpa">평점 '+fmtGpa(sm.gpa)+'</span>';
@@ -1774,19 +2264,28 @@
     for(var i=0;i<derived.list.length;i++){ if(derived.list[i].id===c.id){ e = derived.list[i]; break; } }
     if(!e) e = {_grade:c.grade, _inc:true, _cap:false, _warn:'', _out:''};
     var notes = [];
+    var isT = state.mode === 'transfer';
+    var oc = cfgCls(c.cat);
+    if(isT){
+      if(oc.indexOf('main_')===0 && e._inc) notes.push('전적 학과 과목 → 전과 후 자유선택으로 인정');
+      else if(oc.indexOf('double_')===0) notes.push('전입(전과 희망) 학과 과목');
+    }
     if(e._warn) notes.push(e._warn);
     if(!e._inc && e._out) notes.push(e._out);
     var cau = isCauSem(c.name) || !!e._cau;
     if(cau) notes.push('🎓 CAU세미나 = 0학점 P/NP · 평점·졸업학점에 산입되지 않아요 (이수 여부는 졸업사정 체크리스트에서 확인)');
+    var T_SHORT = {main_req:'전적필', main_elec:'전적선', main_base:'전적기', double_req:'전입필', double_elec:'전입선', double_base:'전입기'};
     var catOpts = CAT_KEYS.map(function(k){
-      return '<option value="'+k+'"'+(cfgCls(c.cat)===k?' selected':'')+'>'+CATS[k].short+'</option>';
+      var lb = isT ? (T_SHORT[k] || CATS[k].short) : CATS[k].short;
+      return '<option value="'+k+'"'+(cfgCls(c.cat)===k?' selected':'')+'>'+lb+'</option>';
     }).join('');
+    var catTitle = isT ? (T_SHORT[oc] ? ((oc.indexOf('main_')===0?'전적 학과 ':'전입 학과 ')+CATS[oc].label) : CATS[oc].label) : CATS[oc].label;
     var gradeOpts = GRADE_LIST.map(function(g){
       return '<option value="'+g+'"'+(e._grade===g?' selected':'')+'>'+g+'</option>';
     }).join('');
     return '<div class="course'+(e._inc?'':' replaced')+'" data-id="'+c.id+'">' +
       '<input class="c-name" type="text" data-field="name" value="'+esc(c.name)+'" placeholder="과목명" aria-label="과목명">' +
-      '<select class="c-cat" data-field="cat" aria-label="이수구분" title="'+esc(CATS[cfgCls(c.cat)].label)+'">'+catOpts+'</select>' +
+      '<select class="c-cat" data-field="cat" aria-label="이수구분" title="'+esc(catTitle)+'">'+catOpts+'</select>' +
       '<input class="c-cr" type="number" data-field="credits" inputmode="decimal" step="0.5" min="0" max="12" value="'+(cau?0:c.credits)+'"'+(cau?' readonly tabindex="-1"':'')+' aria-label="학점">' +
       '<select class="c-grade" data-field="grade" aria-label="성적"'+(cau?' disabled':'')+'>'+gradeOpts+'</select>' +
       '<button type="button" class="c-retake" data-act="toggle-retake" aria-pressed="'+(c.retake?'true':'false')+'" title="재수강 과목 (최고 A 인정)"'+(cau?' disabled style="opacity:.4"':'')+'>재수강</button>' +
@@ -1838,10 +2337,17 @@
   function simAgg(scope){
     var list = derived.list;
     var pred;
-    if(scope==='main') pred = function(c){ return c.cat.indexOf('main_')===0; };
-    else if(scope==='double') pred = function(c){ return c.cat.indexOf('double_')===0; };
-    else if(scope==='liberal') pred = function(c){ return c.cat==='liberal'; };
-    else pred = function(){ return true; };
+    if(state.mode === 'transfer'){
+      if(scope==='main') pred = function(c){ return c._orig && c._orig.indexOf('main_')===0; };       // 전적 학과
+      else if(scope==='double') pred = function(c){ return c._orig && c._orig.indexOf('double_')===0; }; // 전입 학과
+      else if(scope==='liberal') pred = function(c){ return c.cat==='liberal'; };
+      else pred = function(){ return true; };
+    } else {
+      if(scope==='main') pred = function(c){ return c.cat.indexOf('main_')===0; };
+      else if(scope==='double') pred = function(c){ return c.cat.indexOf('double_')===0; };
+      else if(scope==='liberal') pred = function(c){ return c.cat==='liberal'; };
+      else pred = function(){ return true; };
+    }
     return agg(list, pred);
   }
   function finalGpaWith(a, x, N){
@@ -1914,7 +2420,25 @@
   }
 
   function renderSettings(){
+    var isT = state.mode === 'transfer';
+    if(ui.doubleMode !== state.mode){ fillDoubleSelect(); }
     document.getElementById('entryBadge').textContent = state.entryYear + '학번 기준';
+    document.getElementById('modeDouble').className = 'tab' + (!isT ? ' on' : '');
+    document.getElementById('modeTransfer').className = 'tab' + (isT ? ' on' : '');
+    document.getElementById('modeDouble').setAttribute('aria-selected', String(!isT));
+    document.getElementById('modeTransfer').setAttribute('aria-selected', String(isT));
+    var h2 = document.querySelector('#settingsCard .card-head h2');
+    if(h2) h2.textContent = isT ? '전과 설정' : '내 학과 설정';
+    var lm = document.querySelector('label[for="mainMajor"]');
+    if(lm) lm.textContent = isT ? '현재(전적) 학과' : '주전공 (1전공)';
+    var ld = document.querySelector('label[for="doubleMajor"]');
+    if(ld) ld.textContent = isT ? '전과 희망 학과 (전입 학과)' : '복수전공 (2전공 · 복전)';
+    // 목표 시뮬레이터 기준 이름
+    var so = document.getElementById('simScope');
+    if(so && so.options.length >= 4){
+      so.options[1].textContent = isT ? '전입 학과 평점' : '주전공 평점';
+      so.options[2].textContent = isT ? '전적 학과 평점' : '복수전공 평점';
+    }
     document.getElementById('entryYear').value = String(state.entryYear);
     document.getElementById('mainMajor').value = state.mainId;
     document.getElementById('doubleMajor').value = state.doubleId;
@@ -2002,37 +2526,58 @@
     }
     var order = {};
     COLLEGE_ORDER.forEach(function(c,i){ order[c]=i; });
-    var sorted = MAJORS.slice().sort(function(a,b){
+    SORTED_MAJORS = MAJORS.slice().sort(function(a,b){
       var ca = order[a.college]!=null?order[a.college]:99, cb = order[b.college]!=null?order[b.college]:99;
       if(ca !== cb) return ca - cb;
       return 0;
     });
 
-    function fillMajorSelect(sel, excludeNoDouble){
-      sel.innerHTML = '';
-      var curGroup = null, og = null;
-      sorted.forEach(function(m){
-        if(excludeNoDouble && m.noDouble) return;
-        if(m.college !== curGroup){
-          curGroup = m.college;
-          og = document.createElement('optgroup');
-          og.label = COLLEGE_LABEL[curGroup] || curGroup;
-          sel.appendChild(og);
-        }
-        var o = document.createElement('option');
-        o.value = m.id;
-        o.textContent = m.name + (m.approx ? (' · 대학 기준 '+m.total+'학점') : '');
-        og.appendChild(o);
-      });
-    }
-    fillMajorSelect(document.getElementById('mainMajor'), false);
-    fillMajorSelect(document.getElementById('doubleMajor'), true);
+    fillMainSelect();
+    fillDoubleSelect();
 
     var cg = document.getElementById('curGrade');
     cg.innerHTML = '';
     for(var g=1; g<=4; g++){ var og2 = document.createElement('option'); og2.value=String(g); og2.textContent=g+'학년'; cg.appendChild(og2); }
     var ct = document.getElementById('curTerm');
     ct.innerHTML = '<option value="1">1학기</option><option value="2">2학기</option>';
+  }
+  var SORTED_MAJORS = null;
+  function fillMainSelect(){
+    var sel = document.getElementById('mainMajor');
+    sel.innerHTML = '';
+    var curGroup = null, og = null;
+    SORTED_MAJORS.forEach(function(m){
+      if(m.college !== curGroup){
+        curGroup = m.college;
+        og = document.createElement('optgroup');
+        og.label = COLLEGE_LABEL[curGroup] || curGroup;
+        sel.appendChild(og);
+      }
+      var o = document.createElement('option');
+      o.value = m.id;
+      o.textContent = m.name + (m.approx ? (' · 대학 기준 '+m.total+'학점') : '');
+      og.appendChild(o);
+    });
+  }
+  function fillDoubleSelect(){
+    var sel = document.getElementById('doubleMajor');
+    var exclude = state.mode !== 'transfer'; // 복전 모드선 복전 불가 학과 제외, 전과 모드선 모든 학과
+    sel.innerHTML = '';
+    var curGroup = null, og = null;
+    SORTED_MAJORS.forEach(function(m){
+      if(exclude && m.noDouble) return;
+      if(m.college !== curGroup){
+        curGroup = m.college;
+        og = document.createElement('optgroup');
+        og.label = COLLEGE_LABEL[curGroup] || curGroup;
+        sel.appendChild(og);
+      }
+      var o = document.createElement('option');
+      o.value = m.id;
+      o.textContent = m.name + (m.approx ? (' · 대학 기준 '+m.total+'학점') : '');
+      og.appendChild(o);
+    });
+    ui.doubleMode = state.mode;
   }
 
   /* ============================================================
@@ -2149,6 +2694,7 @@
         d.overrides = (d.overrides && typeof d.overrides==='object') ? d.overrides : {};
         d.checks = Object.assign({cauSeminar:false, gradCert:false, mainThesis:false, doubleThesis:false}, d.checks||{});
         if(d.cutTab !== 'list') d.cutTab = 'diag';
+        if(d.mode !== 'transfer') d.mode = 'double';
         d.target = Object.assign({scope:'total', gpa:4.0, credits:18}, d.target||{});
         state = d;
         syncStaticInputs();
@@ -2216,6 +2762,11 @@
       if(act === 'import-json'){ document.getElementById('importFile').click(); return; }
       if(act === 'reset-all'){ resetAll(); return; }
       if(act === 'reset-ov'){ state.overrides = {}; renderAll(); toast('학과 기준값으로 되돌렸어요'); return; }
+      if(act === 'set-mode'){
+        var md = b.getAttribute('data-v') === 'transfer' ? 'transfer' : 'double';
+        if(state.mode !== md){ state.mode = md; state.overrides = {}; renderAll(); toast(md==='transfer' ? '🔄 전과 모드로 바꿨어요' : '🎓 복수전공 모드로 바꿨어요'); }
+        return;
+      }
       if(act === 'cut-tab'){ state.cutTab = (b.getAttribute('data-v') === 'list') ? 'list' : 'diag'; renderCut(); save(); return; }
       if(act === 'target-preset'){
         var v = Number(b.getAttribute('data-v'));
