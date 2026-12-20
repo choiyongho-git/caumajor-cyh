@@ -4733,7 +4733,7 @@
       if(t.id === 'curTerm'){ state.currentTerm = Number(t.value); ui.open[currentSemKey()] = true; renderAll(); return; }
       if(t.id === 'status'){ state.status = t.value; renderAll(); return; }
       if(t.id === 'retakeCap'){ state.retakeCap = !!t.checked; renderAll(); return; }
-      if(t.getAttribute('data-retake-flag')){
+      if(t.hasAttribute && t.hasAttribute('data-retake-flag')){
         state.hasRetake = !!t.checked;
         renderAll();
         toast(state.hasRetake ? '재수강 예정 과목 있음 — 준비·전략에 재수강 ROI 카드를 표시했어요' : '재수강 예정 과목 없음 — 재수강 카드를 접었어요');
