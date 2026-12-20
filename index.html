@@ -1539,11 +1539,12 @@
     if(u==='D+') return 'D+';
     if(u==='D'||u==='D0') return 'D';
     if(u==='F') return 'F';
-    if(u==='P'||u==='PASS'||u==='P/NP') return 'P';
+    if(u==='F'||u==='FF') return 'F';
+    if(u==='P'||u==='PP'||u==='PASS'||u==='P/NP') return 'P';
     if(u==='NP'||u==='NONPASS'||u==='FAIL') return 'NP';
     return null;
   }
-  var GRADE_TOKEN_RE = /^(A\+|A0?|AO|B\+|B0?|BO|C\+|C0?|CO|D\+|D0?|DO|F|NP|N\/P|P|P\/NP)$/i;
+  var GRADE_TOKEN_RE = /^(A\+|A0?|AO|B\+|B0?|BO|C\+|C0?|CO|D\+|D0?|DO|F|FF|NP|N\/P|P|PP|P\/NP)$/i;
 
   /* OCR 결과 줄 보정: 전각→반각, 'A +'→'A+', 'AO/BO/CO/DO'→'A0/B0/C0/D0' */
   function fixOcrLine(line){
@@ -1602,7 +1603,8 @@
       }
     }
     if(gi<0) return null;
-    var cauFlag = isCauSem(line);
+    var semM = line.match(/\(\s*([12])\s*\)/);
+    var cauFlag = isCauSem(line) || (/세\s*미\s*나/.test(line) && !!semM);
 
     var ci=-1, cr=null;
     for(i=gi-1;i>=0;i--){
@@ -1656,7 +1658,8 @@
     if(!/[가-힣]{2,}|[A-Za-z]{3,}/.test(name)) return null;
 
     if(cauFlag){
-      return {name:name, cat:'free', credits:0, grade:'P', sem:semKey, cau:true};
+      var cauName = (/세\s*미\s*나/.test(line) && semM) ? ('CAU세미나(' + semM[1] + ')') : name;
+      return {name:cauName, cat:'free', credits:0, grade:'P', sem:semKey, cau:true};
     }
     return {name:name, cat: cat || 'free', credits: cr, grade: g, sem: semKey};
   }
@@ -1997,6 +2000,8 @@
     var pick = 'y1s1';
     for(var i=0;i<SEMESTERS.length;i++){ if(!used[SEMESTERS[i].id]){ pick = SEMESTERS[i].id; break; } }
     state.quickSems.push({id:uid(), sem:pick, credits:0, gpa:0, major:0});
+    if(ui.settingsOpen === null) ui.settingsOpen = false;
+    renderSettings();
     renderQuick(); refreshCalc();
     toast('학기 한 줄을 추가했어요 — 학점·평점을 넣어 보세요');
   }
