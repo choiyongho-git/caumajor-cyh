@@ -1372,7 +1372,7 @@
           name: String(c.name||''),
           cat: normCatStored(c.cat),
           credits: isFinite(Number(c.credits)) ? Number(c.credits) : 3,
-          grade: GRADE_LIST.indexOf(c.grade)>=0 ? c.grade : 'A',
+          grade: normGrade(c.grade) || 'A',  // C0·B0·A0 등 0 표기도 정상 등급으로 정규화
           retake: !!c.retake
         };
       });
@@ -4975,7 +4975,7 @@
           var nm = String(c.name||'');
           var cau = isCauSem(nm);
           return {id:c.id||uid(), sem:SEM_BY_ID[c.sem]?c.sem:'y1s1', name:nm, cat:cau?'free':cfgCls(c.cat),
-            credits:cau?0:(Number(c.credits)||0), grade:cau?'P':(GRADE_LIST.indexOf(c.grade)>=0?c.grade:'A'), retake:cau?false:!!c.retake};
+            credits:cau?0:(Number(c.credits)||0), grade:cau?'P':(normGrade(c.grade)||'A'), retake:cau?false:!!c.retake};
         });
         if(['grades','prep','grad','cut','ai'].indexOf(d.tab)<0) d.tab = 'grades';
         d.inputTab = d.inputTab === 'capture' ? 'capture' : 'direct';
