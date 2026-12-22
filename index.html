@@ -291,6 +291,31 @@
   .ai-inputbar input{flex:1; min-width:0}
   .ai-send{flex:none; width:44px; height:44px; border-radius:14px; background:var(--blue); color:#fff; font-size:19px; font-weight:800; display:grid; place-items:center}
   .ai-send:active{transform:translateY(1px)}
+  .ai-prov{display:inline-block; margin-right:6px; padding:1px 6px; border-radius:999px; background:var(--blue-soft); color:var(--blue-ink); font-weight:800; font-size:10px}
+
+  /* ---------- 🏳️ 취득학점 포기제도 시뮬레이션 ---------- */
+  .aban-sum{display:flex; align-items:center; gap:10px; margin:8px 0 6px; padding:11px 12px; border-radius:14px; background:var(--card2)}
+  .aban-sum>div{flex:1; min-width:0}
+  .aban-sum>div span{display:block; font-size:11px; color:var(--muted); font-weight:700}
+  .aban-sum>div b{display:block; font-size:21px; font-weight:800; letter-spacing:-.02em}
+  .aban-sum>div small{display:block; font-size:10.5px; color:var(--muted); font-weight:600}
+  .aban-sum>div.up b{color:var(--green)}
+  .aban-sum .arrow{flex:none; font-size:16px; color:var(--muted); font-weight:800}
+  .aban-line{font-size:12px; margin:4px 2px 10px; color:var(--ink); line-height:1.55}
+  .aban-list{display:flex; flex-direction:column; gap:5px; margin:6px 0 8px}
+  .aban-row{display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px; background:var(--card2); border:1px solid var(--line)}
+  .aban-row.ok{cursor:pointer}
+  .aban-row.ok.on{border-color:var(--blue); background:var(--blue-soft)}
+  .aban-row.no{opacity:.78}
+  .aban-row input{width:18px; height:18px; min-height:0; margin:0; padding:0; accent-color:var(--blue); flex:none}
+  .aban-nm{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .aban-nm b{font-size:12.5px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .aban-nm small{font-size:10.5px; color:var(--muted); font-weight:600}
+  .aban-tag{flex:none; font-size:10px; font-weight:800; padding:3px 7px; border-radius:999px; white-space:nowrap}
+  .aban-tag.ok{background:var(--green-soft); color:var(--green)}
+  .aban-tag.no{background:var(--red-soft); color:var(--red)}
+  .aban-note{font-size:10.5px; color:var(--muted); margin:-2px 4px 2px; line-height:1.45}
+  .aban-fold summary{font-size:12.5px}
 
   /* ---------- mobile 390 ---------- */
   @media (max-width:600px){
@@ -939,8 +964,8 @@
     <!-- ========== TAB 5: ✨ AI ========== -->
     <div class="tabpanel" id="panel-ai" data-panel="ai" hidden>
       <section class="card" id="aiCard">
-        <div class="card-head"><h2>✨ AI에게 물어보기</h2><span class="badge">내 성적 실시간 분석</span></div>
-        <p class="ai-disc">※ 외부 유료 LLM 호출이 아니라, 중앙대 공식 데이터 + 내 성적 기반 실시간 분석 엔진이 답해요 (무료 · 설치 없음).</p>
+        <div class="card-head"><h2>✨ AI에게 물어보기</h2><span class="badge" id="aiBadge">내장 분석</span></div>
+        <p class="ai-disc">※ 기본은 중앙대 공식 데이터 + 내 성적 기반 <b>내장 분석 엔진</b>이 즉시 답해요 (무료 · 설치 없음). 서버에 외부 AI(OpenAI·Gemini·Claude 등)가 환경변수로 설정되면 같은 화면에서 맞춤 답변으로 다듬어 답해요.</p>
         <div class="aichips" id="aiChips" aria-label="추천 질문"></div>
         <div class="aichat" id="aiChat"></div>
         <div class="ai-inputbar">
@@ -961,6 +986,7 @@
           <p>· 복수전공의 전공기초 과목은 이수구분상 ‘자유선택’으로 분류 (학과 지정 전기 이수 여부는 별도 확인)</p>
           <p>· 교필·핵심교양·선택교양을 합친 교양은 최대 45학점까지만 졸업학점으로 인정하며, 초과분은 졸업학점에서 감산</p>
           <p>· <b>CAU세미나(1)·(2)는 0학점 P/NP 필수과목</b> — 이수 여부는 졸업사정 체크리스트에서 확인하고, 평점·졸업학점에는 산입하지 않음 (2016학번부터 신입생 필수, 편입생 제외)</p>
+          <p>· <b>취득학점 포기제도(학사운영규정 제20조의2, 2026.9.16 신설)</b>: 정규학기 7회(편입생 3회) 이상 등록한 학부 재학생(약학대학 11회 이상, 휴학생·수료생·학사학위취득유예생·의과·적십자간호대학 불가)이 재학 중 1회 최대 6학점 이하만 신청 가능(3+3 분할 불가, 철회·복구 불가). 포기 과목은 평균평점·졸업학점에서 제외, 성적증명서에 과목명은 남고 학점·성적란에 W 표기, 석차·학사경고·장학 이력 유지, 재수강 불가. 공통교양(교필)·전공기초·전공필수·교직과목·A+·P·F·재수강 과목·이수 중 과목·CAU세미나·학문단위별 졸업 필수 이수 과목은 포기 불가(전공필수 초과 이수분은 소속 대학 승인 후 이수구분 변경 시 예외 가능).</p>
           <p>· 졸업학점: 전 학과 132 / 창의ICT공과대학·소프트웨어대학 140 / 건축학전공 160 / 의과대학 265 / 약학대학 230 / 외국인 전담 120</p>
           <p>· 졸업 평점 기준: 전 학년 평균평점 2.00 이상 (컴퓨터공학부·소프트웨어학부 재학생 2.20 이상) · 이수 학기: 8학기 이상 등록, 조기졸업은 4학년 전 과정을 6~7학기 이수 + 7학기까지 열람용 평균평점 4.00 이상</p>
           <p>· 복수전공 신청 자격: 신입학 2학기 이상(편입 1학기 이상) 이수 — 2026년 5월 신청부터 평균평점 2.00 제한 폐지, 차세대반도체학과는 3.00 이상. 의과·약학·적십자간호·건축학전공 등은 복전 신청 대상 제외</p>
@@ -1311,6 +1337,9 @@
       version: 1,
       mode: 'double',
       entryYear: 2026,
+      abandonSel: [],
+      abandonOpen: false,
+      abandonUsed: false,
       mainId: 'biz_man',
       doubleId: 'sw_sw',
       overrides: {},
@@ -1365,6 +1394,9 @@
       if(d.cutTab !== 'list') d.cutTab = 'diag';
       if(d.mode !== 'transfer') d.mode = 'double';
       d.target = Object.assign({scope:'total', gpa:4.0, credits:18}, d.target||{});
+      d.abandonSel = Array.isArray(d.abandonSel) ? d.abandonSel.filter(function(x){ return typeof x === 'string'; }) : [];
+      d.abandonOpen = !!d.abandonOpen;
+      d.abandonUsed = !!d.abandonUsed;
       d.courses = d.courses.filter(function(c){ return c && typeof c==='object'; }).map(function(c){
         return {
           id: c.id || uid(),
@@ -3349,7 +3381,7 @@
       '<li><b>복수전공 포기 시</b>: 그동안 이수한 복수전공 학점은 자유선택으로 인정돼요. 단, 복수전공을 취소한 학과에는 재신청할 수 없어요.</li>' +
       '</ul></details></div>';
 
-    html += s1 + s2h + s3 + s4;
+    html += s1 + s2h + abandonFoldHTML() + s3 + s4;
     document.getElementById('strategyCard').innerHTML = html;
   }
 
@@ -3470,7 +3502,7 @@
       '<li><b>복학·군 복무</b>: 전과 접수는 매년 1월 초, 면접은 1월 하순 대면으로 진행돼요. 복무 중이라면 복학 학년도 1월 일정을 미리 확인하세요.</li>' +
       '</ul></details></div>';
 
-    html += s1 + s2 + s3 + s4 + s5;
+    html += s1 + s2 + abandonFoldHTML() + s3 + s4 + s5;
     document.getElementById('strategyCard').innerHTML = html;
   }
 
@@ -3938,6 +3970,177 @@
   /* ============================================================
      재수강 필요량 · 복전 학점 플랜
      ============================================================ */
+  /* ============================================================
+     🏳️ 취득학점 포기제도 (2026.9.16 신설 · 학사운영규정 제20조의2)
+     - 정규학기 7회(편입생 3회) 이상 등록한 학부 재학생 (약학대학 11회 이상)
+       휴학생·수료생·학사학위취득유예생·의과대학·적십자간호대학 불가
+     - 재학 중 1회 · 최대 6학점 이하 (3+3 분할 불가, 기간 종료 후 철회·복구 불가)
+     - 포기 과목은 평균평점·졸업학점에서 제외, 성적증명서에 과목명은 남고 학점·성적란에 W 표기
+       석차·학사경고·장학 이력은 유지, 포기한 과목은 재수강 불가
+     - 불가: 공통교양(교필), 전공기초·전공필수(초과 이수분은 소속 대학 승인 후 이수구분 변경 시 예외 가능),
+       교직과목, A+·P·F, 재수강 과목(재수강 중 포함), 신청 시점 이수 중인 과목, CAU세미나,
+       학문단위별 졸업 필수 이수 과목
+     ============================================================ */
+  var ABANDON_MAX_CR = 6;
+  var ABANDON_MIN_SEM = 7;
+  function abandonNormName(s){ return String(s||'').replace(/\s+/g,'').toLowerCase().replace(/[()\[\]\-_·.,:]/g,''); }
+  function abandonIsCommonReqName(name){
+    var n = abandonNormName(name);
+    if(!n) return false;
+    if(/글쓰기|communicationinenglish|앙트레프레너십시대의회계|창의와소통|컴퓨팅사고와|디자인사고|^한국사$|^act$/.test(n)) return true;
+    for(var i=0;i<GEN_COURSES.length;i++){
+      var g = GEN_COURSES[i];
+      if(g.cat === 'liberal' && abandonNormName(g.name) === n) return true;
+    }
+    return false;
+  }
+  function abandonIsTeaching(name){ return /교직|교과교육|교육봉사|학교현장실습|교육실습|교직소양/.test(String(name||'')); }
+  function abandonPlan(){
+    var d = derived;
+    var list = (d && d.list) ? d.list : [];
+    var retakeNames = {};
+    list.forEach(function(c){ if(c.retake) retakeNames[normName(c.name)] = 1; });
+    var isMedNur = state.mainId === 'med_med' || state.mainId === 'nur_nur';
+    var isPharm = state.mainId === 'pha_pha';
+    var semNeed = isPharm ? 11 : ABANDON_MIN_SEM;
+    var completed = completedSemesters();
+    var regSem = completed + (state.status === 'active' ? 1 : 0);
+    var isLeave = state.status === 'leave';
+    var used = !!state.abandonUsed;
+    var eligReasons = [];
+    if(isMedNur) eligReasons.push('의과대학·적십자간호대학은 신청 불가');
+    if(isLeave) eligReasons.push('휴학생은 신청 불가(재학 중에만 신청)');
+    if(used) eligReasons.push('재학 중 1회 한도 이미 사용');
+    if(regSem < semNeed) eligReasons.push('정규학기 ' + semNeed + '회 이상 등록 필요(현재 ' + regSem + '회)');
+    var eligible = eligReasons.length === 0;
+    var rows = [];
+    list.forEach(function(c, idx){
+      var orig = c._orig || c.cat;
+      var nm = String(c.name || '');
+      var grade = c._grade;
+      var cr = Number(c.credits) || 0;
+      var catKey = (CATS[orig] ? orig : cfgCls(orig));
+      var row = { id:c.id, idx:idx, name:nm || '(과목명 없음)', credits:cr, grade:grade, sem:c.sem,
+        cat:orig, catLabel:(CATS[catKey]||{}).short || catKey, semLabel:(SEM_BY_ID[c.sem]||{}).label || '',
+        ok:false, code:'', label:'', note:'' };
+      if(c._cau || isCauSem(nm)){ row.code='cau'; row.label='불가: CAU세미나'; row.note='CAU세미나(0학점 P/NP)는 포기 불가'; }
+      else if(!(cr > 0)){ row.code='zero'; row.label='불가: 0학점 과목'; }
+      else if(grade === 'A+' || grade === 'P' || grade === 'NP' || grade === 'F'){
+        row.code='grade'; row.label='불가: A+·P·F';
+        row.note=(grade === 'A+' ? 'A+ 성적 과목은 포기 불가' : (grade === 'F' ? 'F 성적 과목은 포기 불가' : 'P/NP 성적 과목은 포기 불가'));
+      }
+      else if(c.retake || retakeNames[normName(nm)]){ row.code='retake'; row.label='불가: 재수강'; row.note='재수강 과목(재수강 중인 과목 포함)은 포기 불가 · 포기 과목은 재수강 불가'; }
+      else if(orig === 'main_req' || orig === 'double_req' || orig === 'main_base' || orig === 'double_base'){
+        row.code='major_req'; row.label='불가: 전필·전기';
+        row.note='전공필수·전공기초는 포기 불가 — 졸업요건 초과 이수분은 소속 대학 승인 후 이수구분 변경 시 예외 가능';
+      }
+      else if(orig === 'liberal'){
+        if(abandonIsCommonReqName(nm)){ row.code='common'; row.label='불가: 교필(공통교양)'; row.note='공통교양(교필)은 포기 불가'; }
+        else { row.ok = true; row.code='liberal'; row.label='포기 가능(교양)'; row.note='핵심교양·선택교양만 가능 — 영역별 1과목 최소 충족(24학번+ 선택교양 2학점 최소 충족) 유지 필요. 공통교양(교필)이면 불가'; }
+      }
+      else if(abandonIsTeaching(nm)){ row.code='teaching'; row.label='불가: 교직과목'; row.note='교직과목은 포기 불가'; }
+      else if(orig === 'main_elec' || orig === 'double_elec'){ row.ok = true; row.code='major_elec'; row.label='포기 가능'; row.note='전공선택 — 학과가 졸업 필수 이수로 지정한 과목은 제외'; }
+      else if(orig === 'free'){ row.ok = true; row.code='free'; row.label='포기 가능'; row.note='자유선택 — 학문단위별 졸업 필수 이수 과목은 제외'; }
+      else { row.ok = true; row.code='etc'; row.label='포기 가능(확인 필요)'; }
+      rows.push(row);
+    });
+    var okRows = rows.filter(function(r){ return r.ok; });
+    var badRows = rows.filter(function(r){ return !r.ok; });
+    var byId = {}; rows.forEach(function(r){ byId[r.id] = r; });
+    /* 선택 검증: 포기 가능 과목만 · 합계 최대 6학점 (초과분은 무시) */
+    var selValid = [], usedCr = 0, dropped = 0;
+    (Array.isArray(state.abandonSel) ? state.abandonSel : []).forEach(function(id){
+      var r = byId[id];
+      if(!r || !r.ok){ dropped++; return; }
+      if(selValid.indexOf(id) >= 0) return;
+      if(usedCr + r.credits > ABANDON_MAX_CR + 1e-9){ dropped++; return; }
+      selValid.push(id); usedCr += r.credits;
+    });
+    var selectedRows = selValid.map(function(id){ return byId[id]; });
+    var before = d.gpaTotal || {gpa:null, den:0, s2:0};
+    var remS2 = 0, remDen = 0, remEarned = 0, remLib = 0;
+    selectedRows.forEach(function(r){
+      var cc = list[r.idx];
+      if(!cc) return;
+      if(cc._inc && cc._pts != null){
+        remS2 += Math.round(cc._pts * 2) * cc.credits;
+        remDen += cc.credits;
+      }
+      remEarned += (cc._earned || 0);
+      if((cc._orig || cc.cat) === 'liberal') remLib += (cc._earned || 0);
+    });
+    var afterDen = Math.max(0, (before.den || 0) - remDen);
+    var afterGpaObj = (before.gpa != null && afterDen > 0) ? gpaInfo(before.s2 - remS2, afterDen) : {gpa:null, raw:null, s2:0, den:0};
+    var afterEarned = Math.max(0, (d.rawEarned || 0) - remEarned);
+    var libAfter = Math.max(0, (d.cats.liberal || 0) - remLib);
+    var libMax = d.crit.libMax || 45;
+    var afterGradCredit = Math.max(0, afterEarned - Math.max(0, libAfter - libMax));
+    var delta = (before.gpa != null && afterGpaObj.gpa != null) ? Math.round((afterGpaObj.gpa - before.gpa) * 100) / 100 : null;
+    return {
+      eligible: eligible, eligReasons: eligReasons, semNeed: semNeed, regSem: regSem, isLeave: isLeave, isMedNur: isMedNur, used: used,
+      rows: rows, okRows: okRows, badRows: badRows, byId: byId,
+      selIds: selValid, selectedRows: selectedRows, usedCr: usedCr, maxCr: ABANDON_MAX_CR, remainCr: Math.max(0, ABANDON_MAX_CR - usedCr),
+      dropped: dropped, hasList: list.length > 0,
+      before: { gpa: before.gpa, den: before.den || 0, earned: d.rawEarned || 0, gradCredit: d.gradCredit || 0 },
+      after: { gpa: afterGpaObj.gpa, den: afterDen, earned: afterEarned, gradCredit: afterGradCredit, delta: delta },
+      quickUsed: !list.length && !!(before.den > 0)
+    };
+  }
+  function abandonRulesHTML(){
+    return '<p class="muted rc-rules">📘 <b>공식 규정(학사운영규정 제20조의2 · 2026.9.16 신설)</b>: 정규학기 <b>7회(편입생 3회) 이상 등록</b>한 학부 재학생(약학대학 11회 이상 · 휴학생·수료생·학사학위취득유예생·의과·적십자간호대학 불가) · 재학 중 <b>1회</b> · 최대 <b>6학점 이하</b>(3+3 분할 신청 불가, 신청 기간 종료 후 철회·복구 불가) · 포기 과목은 평균평점·졸업학점 계산에서 제외되고 성적증명서에 과목명은 남고 학점·성적란에 <b>W</b> 표기 · 석차·학사경고·장학 이력은 유지 · 포기한 과목은 <b>재수강 불가</b></p>';
+  }
+  function abandonCardHTML(pl){
+    if(!pl) return '';
+    var h = '';
+    if(!pl.eligible){
+      h += '<div class="note warn aban-warn"><b>⚠️ 정규학기 7회 이상 재학생만 신청 가능 — 복전·전과 지원 전에는 사용 불가(대신 C+ 이하 재수강 활용)</b><span>현재 등록 기준 <b>' + pl.regSem + '회</b> / 필요 ' + pl.semNeed + '회' + (pl.eligReasons.length ? ' · ' + esc(pl.eligReasons.join(' · ')) : '') + '. 아래 시뮬레이션은 4학년 졸업·취업용 <b>미리 보기</b>로 자유롭게 돌려볼 수 있어요.</span></div>';
+    } else {
+      h += '<div class="note blue aban-ok"><b>✓ 신청 자격 충족</b><span>정규학기 ' + pl.regSem + '회 등록(필요 ' + pl.semNeed + '회) · 재학 중 1회 · 최대 6학점 이하 · 철회·복구 불가 · 성적증명서 W 표기</span></div>';
+    }
+    if(pl.quickUsed && !pl.hasList){
+      h += '<p class="muted">과목별로 입력된 과목이 있어야 포기 과목을 고를 수 있어요. (3초 입력·학기 간편입력만으로는 과목명·등급이 없어 제외) ✏️ 과목별 추가에서 성적을 입력해 주세요.</p>';
+    }
+    if(!pl.hasList){ h += abandonRulesHTML(); return h; }
+    var b = pl.before, a = pl.after;
+    var earnedDrop = Math.max(0, b.earned - a.earned);
+    h += '<div class="aban-sum"><div><span>포기 전 평점</span><b>' + fmtGpa(b.gpa) + '</b><small>' + fmtCr(b.den) + '학점 기준</small></div>' +
+      '<div class="arrow">→</div>' +
+      '<div class="' + (a.gpa != null && b.gpa != null && a.gpa > b.gpa ? 'up' : '') + '"><span>포기 후 평점</span><b>' + fmtGpa(a.gpa) + '</b><small>' + (a.delta != null ? ((a.delta >= 0 ? '+' : '') + a.delta.toFixed(2) + ' · ') : '') + fmtCr(a.den) + '학점 기준</small></div></div>';
+    h += '<p class="aban-line">선택 <b>' + pl.selectedRows.length + '과목 / ' + fmtCr(pl.usedCr) + '학점</b> <small>(최대 ' + pl.maxCr + '학점)</small> · 총 취득학점 <b>' + fmtCr(b.earned) + ' → ' + fmtCr(a.earned) + '학점</b>(-' + fmtCr(earnedDrop) + ') · 졸업 인정학점 <b>' + fmtCr(b.gradCredit) + ' → ' + fmtCr(a.gradCredit) + '학점</b></p>';
+    if(pl.okRows.length){
+      h += '<div class="aban-list">';
+      pl.okRows.forEach(function(r){
+        var checked = pl.selIds.indexOf(r.id) >= 0;
+        h += '<label class="aban-row ok' + (checked ? ' on' : '') + '"><input type="checkbox" data-abandon-id="' + esc(r.id) + '"' + (checked ? ' checked' : '') + ' aria-label="' + esc(r.name) + ' 포기 선택"><span class="aban-nm"><b>' + esc(r.name) + '</b><small>' + esc(r.semLabel) + ' · ' + esc(r.catLabel) + ' · ' + esc(r.grade) + ' · ' + fmtCr(r.credits) + '학점</small></span><span class="aban-tag ok">포기 가능</span></label>';
+        if(r.note) h += '<p class="aban-note">' + esc(r.note) + '</p>';
+      });
+      h += '</div>';
+    } else {
+      h += '<p class="muted">입력된 과목 중 포기 가능한 과목이 없어요.</p>';
+    }
+    if(pl.badRows.length){
+      h += '<p class="muted" style="margin:8px 2px 4px">포기 불가 <b>' + pl.badRows.length + '과목</b> — 자동 제외</p><div class="aban-list">';
+      pl.badRows.forEach(function(r){
+        h += '<div class="aban-row no"><span class="aban-nm"><b>' + esc(r.name) + '</b><small>' + esc(r.semLabel) + ' · ' + esc(r.catLabel) + ' · ' + esc(r.grade) + ' · ' + fmtCr(r.credits) + '학점</small></span><span class="aban-tag no">' + esc(r.label) + '</span></div>';
+      });
+      h += '</div>';
+    }
+    h += '<p class="muted" style="margin:6px 2px 0">포기 불가: 공통교양(교필) · 전공기초·전공필수(졸업요건 초과 이수분은 소속 대학 승인 후 이수구분 변경 시 예외 가능) · 교직과목 · A+·P·F · 재수강 과목(재수강 중 포함) · 신청 시점 이수 중인 과목 · CAU세미나 · 학문단위별 졸업 필수 이수 과목.</p>';
+    h += abandonRulesHTML();
+    return h;
+  }
+  function abandonFoldHTML(){
+    var pl = abandonPlan();
+    var open = !!state.abandonOpen;
+    return '<details class="strat-fold aban-fold"' + (open ? ' open' : '') + '>' +
+      '<summary data-act="abandon-fold">🏳️ 취득학점 포기제도(최대 6학점) 시뮬레이션 — ' + (pl.eligible ? '신청 가능' : '미리 보기') + ' (펼쳐서 보기)</summary>' +
+      '<div class="strat-item">' +
+        abandonCardHTML(pl) +
+        '<label class="inline-check"><input type="checkbox" id="abandonUsed"' + (state.abandonUsed ? ' checked' : '') + '> 이미 취득학점 포기제도를 사용했어요 (재학 중 1회 한도)</label>' +
+        (pl.selectedRows.length ? '<div style="margin-top:8px"><button type="button" class="btn-soft btn-xs" data-act="abandon-clear">선택 초기화</button></div>' : '') +
+      '</div></details>';
+  }
+
   function gpaFloorOf(s2, den){
     var denom = Math.round(2*den);
     if(denom <= 0) return null;
@@ -5062,6 +5265,8 @@
         return;
       }
       if(act === 'ai-ask'){ aiSend(b.getAttribute('data-q')); return; }
+      if(act === 'abandon-fold'){ state.abandonOpen = !state.abandonOpen; save(); return; }
+      if(act === 'abandon-clear'){ state.abandonSel = []; state.abandonOpen = true; refreshCalc(); toast('취득학점 포기 선택을 초기화했어요'); return; }
       if(act === 'retake-flag-on'){ state.hasRetake = true; renderAll(); toast('재수강 예정 과목 있음 — 재수강 필요량 계산을 펼쳤어요'); return; }
       if(act === 'ai-send'){ var aiInp = document.getElementById('aiInput'); if(aiInp) aiSend(aiInp.value); return; }
       if(act === 'ai-clear'){ AI.msgs = []; AI.anchor = null; renderAI(); return; }
@@ -5331,6 +5536,31 @@
       if(t.id === 'curTerm'){ state.currentTerm = Number(t.value); ui.open[currentSemKey()] = true; renderAll(); return; }
       if(t.id === 'status'){ state.status = t.value; renderAll(); return; }
       if(t.id === 'retakeCap'){ state.retakeCap = !!t.checked; renderAll(); return; }
+      if(t.hasAttribute && t.hasAttribute('data-abandon-id')){
+        var aid = t.getAttribute('data-abandon-id');
+        var plNow = abandonPlan();
+        var sel = Array.isArray(state.abandonSel) ? state.abandonSel.slice() : [];
+        var rowAb = plNow.byId[aid];
+        if(t.checked){
+          if(rowAb && rowAb.ok){
+            var curCr = 0;
+            sel.forEach(function(id){ var rr = plNow.byId[id]; if(rr && rr.ok) curCr += rr.credits; });
+            if(sel.indexOf(aid) < 0 && curCr + rowAb.credits > ABANDON_MAX_CR + 1e-9){
+              t.checked = false;
+              toast('취득학점 포기는 최대 6학점 이하만 선택할 수 있어요');
+              return;
+            }
+            if(sel.indexOf(aid) < 0) sel.push(aid);
+          } else { t.checked = false; }
+        } else {
+          sel = sel.filter(function(x){ return x !== aid; });
+        }
+        state.abandonSel = sel;
+        state.abandonOpen = true;
+        refreshCalc();
+        return;
+      }
+      if(t.id === 'abandonUsed'){ state.abandonUsed = !!t.checked; state.abandonOpen = true; refreshCalc(); return; }
       if(t.hasAttribute && t.hasAttribute('data-retake-flag')){
         state.hasRetake = !!t.checked;
         renderAll();
@@ -5461,7 +5691,7 @@
     '재수강 제한 있어?',
     '복전하면 몇 학점 들어야 해?'
   ];
-  var AI = { msgs: [], anchor: null };
+  var AI = { msgs: [], anchor: null, remote: null, remoteChecked: false, remoteLoading: false, seq: 0 };
   var AI_ALIAS = {
     '컴퓨터공학':'sw_sw', '컴퓨터공학부':'sw_sw', '컴공':'sw_sw', '소율':'sw_sw', '소프트웨어':'sw_sw',
     '경영학':'biz_man', '경영학부':'biz_man', '경제학':'biz_eco', '응통':'biz_sta', '통계':'biz_sta', '심리':'soc_psy',
@@ -5530,8 +5760,11 @@
     var found = findMajorInText(q);
     var qT = /전과/.test(qc), qD = /복전|복수전공|이중전공/.test(qc);
     var qMode = (qT && !qD) ? 'transfer' : ((qD && !qT) ? 'double' : (state.mode === 'transfer' ? 'transfer' : 'double'));
+    var qAb = /학점\s*포기|취득학점\s*포기|포기제도|제\s*20조의\s*2|w\s*표기|과목\s*포기|포기\s*가능|포기\s*불가|포기\s*하면|포기\s*할\s*수|포기\s*후|포기\s*전/.test(qc) ||
+      (/포기/.test(qc) && /학점|성적|과목|평점|w표기/.test(qc) && !/복수전공\s*포기|복전\s*포기|전과\s*포기/.test(qc));
     var intent = 'summary';
     if(qT && qD) intent = 'compare';
+    else if(qAb) intent = 'abandon';
     else if(/언제|신청|일정|접수|시기|몇월|복학|휴학|마감|날짜/.test(qc)) intent = 'schedule';
     else if(/재수강|다시들|다시듣|올려|올리|roi/.test(qc)) intent = 'retake';
     else if(qD && /학점|몇과목|몇개|얼마나|이수해야|필요|총|플랜/.test(qc)) intent = 'dblplan';
@@ -5604,6 +5837,50 @@
       }
       lines2.push('• 📅 ' + applyScheduleInfo('double').head);
       return {text: lines2.join('\n'), meta: '근거: 내 성적 입력값 · ' + (rec && rec.latest && SRC[rec.latest.src] ? SRC[rec.latest.src].name + ' · ' : '') + '2026 다전공 이수 기준표'};
+    }
+
+    /* ---------- 1-b) 취득학점 포기제도 (학사운영규정 제20조의2 · 2026.9.16 신설) ---------- */
+    if(intent === 'abandon'){
+      var ap = abandonPlan();
+      var linesA = [];
+      if(ap.eligible){
+        linesA.push('**🏳️ 취득학점 포기제도 — 신청 자격 충족** (정규학기 ' + ap.regSem + '회 등록 · 기준 ' + ap.semNeed + '회)');
+      } else {
+        linesA.push('**⚠️ 지금은 취득학점 포기제도 사용 불가 — 정규학기 7회 이상 재학생만 신청 가능**');
+        linesA.push('• 현재 등록 기준 **' + ap.regSem + '회** / 필요 **' + ap.semNeed + '회**' + (ap.isPharm ? ' (약학대학 11회 이상)' : ' (편입생은 3회 이상)') + (ap.eligReasons.length ? ' — ' + ap.eligReasons.join(' · ') : ''));
+        linesA.push('• 복전·전과 지원 전에는 사용할 수 없고, 대신 **C+ 이하 과목 재수강**으로 평점을 올리는 게 유리해요. (4학년 졸업·취업용 미리 보기는 🎯 준비·전략 탭 시뮬레이션에서 가능)');
+      }
+      if(myG != null){
+        if(ap.selectedRows.length){
+          linesA.push('• 선택 ' + ap.selectedRows.length + '과목(' + fmtCr(ap.usedCr) + '학점) 포기 시: 평점 **' + fmtGpa(ap.before.gpa) + ' → ' + fmtGpa(ap.after.gpa) + '**' + (ap.after.delta != null ? ' (' + (ap.after.delta >= 0 ? '+' : '') + ap.after.delta.toFixed(2) + ')' : '') + ' · 총 취득학점 **' + fmtCr(ap.before.earned) + ' → ' + fmtCr(ap.after.earned) + '학점**');
+          linesA.push('• 선택 과목: ' + ap.selectedRows.map(function(r){ return r.name + '(' + r.grade + '·' + fmtCr(r.credits) + '학점)'; }).join(', '));
+        } else if(ap.okRows.length){
+          linesA.push('• 지금 성적 기준 평점 **' + fmtGpa(ap.before.gpa) + '**(' + fmtCr(ap.before.den) + '학점) · 총 취득 **' + fmtCr(ap.before.earned) + '학점**');
+          linesA.push('• 포기 가능 **' + ap.okRows.length + '과목**: ' + ap.okRows.slice(0, 6).map(function(r){ return r.name + '(' + r.grade + '·' + fmtCr(r.credits) + '학점)'; }).join(', ') + (ap.okRows.length > 6 ? ' 외 ' + (ap.okRows.length - 6) + '과목' : ''));
+          linesA.push('• 총 **최대 6학점 이하**만 선택할 수 있어요 → 🎯 준비·전략 탭의 “🏳️ 취득학점 포기제도(최대 6학점) 시뮬레이션”에서 과목을 체크하면 포기 후 평점이 즉시 계산돼요.');
+        } else if(ap.hasList){
+          linesA.push('• 입력된 과목 중 포기 가능한 과목이 없어요.');
+        } else {
+          linesA.push('• 과목별 성적이 입력돼야 포기 가능 여부를 판정할 수 있어요 (3초 입력·학기 간편입력만으로는 과목명·등급이 없어 제외).');
+        }
+        if(ap.badRows.length){
+          var byLabel = {};
+          ap.badRows.forEach(function(r){ var k = r.label.replace(/^불가:\s*/,''); byLabel[k] = (byLabel[k]||0) + 1; });
+          linesA.push('• 포기 불가 **' + ap.badRows.length + '과목**: ' + Object.keys(byLabel).map(function(k){ return k + ' ' + byLabel[k] + '과목'; }).join(' · '));
+          var blockedNames = ap.badRows.filter(function(r){ return r.code === 'common' || r.code === 'retake' || r.code === 'major_req'; }).slice(0, 4).map(function(r){ return r.name + '(' + r.label.replace(/^불가:\s*/,'') + ')'; });
+          if(blockedNames.length) linesA.push('  예: ' + blockedNames.join(', '));
+        }
+      } else {
+        linesA.push('• 성적을 먼저 입력하면 포기 가능 과목과 포기 후 평점 변화를 계산해 드려요.');
+      }
+      linesA.push('');
+      linesA.push('**공식 규정 요약 (학사운영규정 제20조의2 · 2026.9.16 신설)**');
+      linesA.push('• 대상: 정규학기 **7회(편입생 3회) 이상** 등록한 학부 재학생 (약학대학 11회 이상 · 휴학생·수료생·학사학위취득유예생·의과대학·적십자간호대학 불가)');
+      linesA.push('• 한도: 재학 중 **1회**, **최대 6학점 이하** — 3+3 분할 신청 불가, 신청 기간 종료 후 철회·복구 불가');
+      linesA.push('• 처리: 포기 과목은 평균평점·졸업학점 계산에서 제외, 성적증명서에 과목명은 남고 학점·성적란에 **W** 표기 · 석차·학사경고·장학 이력은 유지 · 포기한 과목은 **재수강 불가**');
+      linesA.push('• 포기 불가: **공통교양(교필)**(글쓰기·Communication in English·앙트레프레너십시대의회계·창의와소통·컴퓨팅사고와인공지능리터러시·AI시대문제해결을위한디자인사고·ACT·한국사 등) · **전공기초·전공필수**(졸업요건 초과 이수분은 소속 대학 승인 후 이수구분 변경 시 예외 가능) · 교직과목 · **A+·P·F** · **재수강 과목**(재수강 중 포함) · 신청 시점 이수 중 과목 · CAU세미나 · 학문단위별 졸업 필수 이수 과목');
+      linesA.push('• 포기 가능 예시: 핵심교양(영역별 1과목 최소 충족 유지) · 선택교양(24학번+ 2학점 최소 충족 유지) · 전공선택(졸업필수 지정 제외) · 자유선택 · 타대학 학점교류(불가 과목 제외)');
+      return {text: linesA.join('\n'), meta: '근거: 학사운영규정 제20조의2(2026.9.16 신설) · 2026-2 취득학점 포기제도 시행 안내 · 내 성적 입력값'};
     }
 
     /* ---------- 2) 언제 포탈 신청해야 해? ---------- */
@@ -5866,30 +6143,162 @@
     if(q && q.length >= 2 && !found) lines0.push('(질문 의도를 못 찾아 요약으로 답했어요 — “평점”, “신청 일정”, “전필”, “재수강”, “전과·복전 비교” 같은 단어가 들어가면 바로 찾아요.)');
     return {text: lines0.join('\n'), meta: '근거: 내 성적 입력값 · 2026 다전공 이수 기준표 · 2026 수강 및 학사안내 · 2027 전과 모집요강'};
   }
+  function aiProviderName(p){ return { openai:'OpenAI', gemini:'Gemini', anthropic:'Claude', custom:'커스텀 AI' }[p] || (p || ''); }
+  function updateAiBadge(){
+    var b = document.getElementById('aiBadge');
+    if(!b) return;
+    if(AI.remote && AI.remote.provider){
+      b.textContent = 'AI: ' + aiProviderName(AI.remote.provider) + (AI.remote.model ? ' · ' + AI.remote.model : '');
+      b.title = 'Vercel 환경변수(AI_PROVIDER·키)로 연결된 외부 AI가 맞춤 답변을 다듬어요 (내장 분석 결과는 즉시 표시)';
+    } else {
+      b.textContent = '내장 분석';
+      b.title = '서버(Vercel)에 외부 AI 키를 설정하면 자동으로 맞춤 답변으로 다듬어요';
+    }
+  }
+  function aiRemoteStatusCheck(){
+    if(AI.remoteChecked || AI.remoteLoading) return;
+    AI.remoteLoading = true;
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, 4000);
+    var p;
+    try {
+      p = fetch('/api/ai', { method:'GET', headers:{'Accept':'application/json'}, signal: ctrl ? ctrl.signal : undefined })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(d){
+          clearTimeout(timer);
+          AI.remoteLoading = false; AI.remoteChecked = true;
+          AI.remote = (d && d.ok && d.configured && d.provider && d.provider !== 'local') ? { provider:d.provider, model:d.model || null } : null;
+          updateAiBadge();
+          renderAI();
+        })
+        .catch(function(){ clearTimeout(timer); AI.remoteLoading = false; AI.remoteChecked = true; AI.remote = null; updateAiBadge(); });
+    } catch(e){ clearTimeout(timer); AI.remoteLoading = false; AI.remoteChecked = true; AI.remote = null; }
+  }
+  function aiRemoteContext(q, localAns){
+    var d = derived, c = d.crit;
+    var ctx = {
+      app: 'CAU Major Pro',
+      mode: c.mode === 'transfer' ? '전과' : '복수전공',
+      entryYear: state.entryYear,
+      currentGrade: state.currentGrade,
+      currentTerm: state.currentTerm,
+      status: state.status === 'leave' ? '휴학·복무 중' : '이수 중',
+      registeredSemesters: completedSemesters() + (state.status === 'active' ? 1 : 0),
+      mainMajor: shortMajor(c.main) || '',
+      targetMajor: shortMajor(c.mode === 'transfer' ? c.to : c.dbl) || '',
+      wishMajors: wishIds().map(function(id){ var mm = MAJOR_BY_ID[id]; return mm ? shortMajor(mm) : null; }).filter(Boolean).slice(0, 3),
+      gpa: d.gpaTotal.gpa,
+      gpaCredits: d.gpaTotal.den,
+      earnedCredits: d.rawEarned,
+      gradCredits: d.gradCredit,
+      graduationTotal: c.totalNeed,
+      liberalMin: c.libMin,
+      liberalMax: c.libMax,
+      doubleTotal: c.dblTotal,
+      currentSemester: nextSemLabel(),
+      courseCount: (d.list || []).length,
+      localAnswer: String((localAns && localAns.text) || '').slice(0, 2600),
+      localMeta: String((localAns && localAns.meta) || '').slice(0, 300)
+    };
+    try {
+      var rec = (c.mode !== 'transfer' && c.dbl && CUTOFFS[c.dbl.id]) ? CUTOFFS[c.dbl.id] : null;
+      if(rec && rec.latest) ctx.cutoffLatest = { term: rec.latest.term, gpa: rec.latest.gpa, kind: rec.latest.kind, sel: rec.latest.sel || '' };
+    } catch(e){}
+    try {
+      if(/포기|w\s*표기|제\s*20조/i.test(String(q || ''))){
+        var ap = abandonPlan();
+        ctx.creditAbandon = {
+          eligible: ap.eligible, reasons: ap.eligReasons, registeredSemesters: ap.regSem, requiredSemesters: ap.semNeed,
+          maxCredits: ap.maxCr, beforeGpa: ap.before.gpa, afterGpa: ap.after.gpa,
+          selected: ap.selectedRows.slice(0, 8).map(function(r){ return r.name + '(' + r.grade + ',' + r.credits + '학점)'; }),
+          abandonable: ap.okRows.slice(0, 15).map(function(r){ return r.name + '(' + r.grade + ',' + r.credits + '학점,' + r.catLabel + ')'; }),
+          blocked: ap.badRows.slice(0, 15).map(function(r){ return r.name + ' → ' + r.label; })
+        };
+      }
+    } catch(e){}
+    return ctx;
+  }
+  function aiAskRemote(q, msg, localAns){
+    if(!AI.remote || !msg) return;
+    var seq = ++AI.seq;
+    msg.remoteSeq = seq;
+    msg.remotePending = true;
+    renderAI();
+    var ctx = aiRemoteContext(q, localAns || { text: msg.localText || msg.text, meta: msg.localMeta || msg.meta });
+    var idxMsg = AI.msgs.indexOf(msg);
+    var hist = [];
+    AI.msgs.slice(0, Math.max(0, idxMsg - 1)).forEach(function(m){
+      if(!m) return;
+      if(m.role === 'user') hist.push({ role:'user', content: String(m.text || '').slice(0, 400) });
+      else if(m.role === 'assistant' && m.text) hist.push({ role:'assistant', content: String(m.text || '').slice(0, 400) });
+    });
+    hist = hist.slice(-6);
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl){ try{ ctrl.abort(); }catch(e){} } }, 10000);
+    var p;
+    try {
+      p = fetch('/api/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ question: q, context: ctx, history: hist }),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(r){ return r.json().catch(function(){ return null; }).then(function(j){ return { ok:r.ok, data:j }; }); },
+        function(){ return { ok:false, data:null }; });
+    } catch(e){ p = Promise.resolve({ ok:false, data:null }); }
+    p.then(function(res){
+      clearTimeout(timer);
+      if(msg.remoteSeq !== seq || AI.msgs.indexOf(msg) < 0) return;
+      msg.remotePending = false;
+      var d = res && res.data;
+      if(res && res.ok && d && d.ok && d.answer){
+        msg.remoteText = true;
+        msg.text = String(d.answer);
+        msg.provider = d.provider || 'custom';
+        msg.model = d.model || null;
+        msg.fallback = false;
+        msg.meta = msg.localMeta || msg.meta || '';
+      } else {
+        msg.provider = 'local'; msg.fallback = true; msg.remoteText = false;
+      }
+      renderAI();
+    }).catch(function(){
+      clearTimeout(timer);
+      if(msg.remoteSeq !== seq || AI.msgs.indexOf(msg) < 0) return;
+      msg.remotePending = false; msg.provider = 'local'; msg.fallback = true;
+      renderAI();
+    });
+  }
   function aiSend(qRaw){
     var q = String(qRaw || '').trim();
     if(!q) return;
+    if(q.length > 500) q = q.slice(0, 500);
     var inp = document.getElementById('aiInput');
     if(inp) inp.value = '';
     AI.msgs.push({ role:'user', text:q });
     var ans = aiAnswer(q);
     if(ans && ans.pendingDB){
-      var ph = { role:'assistant', text:'📚 과목 DB를 불러오는 중이에요…', meta:'', q:q };
+      var ph = { role:'assistant', text:'📚 과목 DB를 불러오는 중이에요…', meta:'', q:q, provider:'local', fallback:true };
       AI.msgs.push(ph);
       renderAI();
       loadCourseDB(function(){
         var r2 = aiAnswer(q);
-        ph.text = r2 && r2.text ? r2.text : '과목 DB를 불러오지 못했어요.';
-        ph.meta = (r2 && r2.meta) || '';
+        ph.localText = r2 && r2.text ? r2.text : '과목 DB를 불러오지 못했어요.';
+        ph.localMeta = (r2 && r2.meta) || '';
+        ph.text = ph.localText; ph.meta = ph.localMeta;
         renderAI();
+        if(AI.remote) aiAskRemote(q, ph, { text: ph.localText, meta: ph.localMeta });
       });
     } else {
-      AI.msgs.push({ role:'assistant', text: ans.text, meta: ans.meta || '', q:q });
+      var msg = { role:'assistant', text: ans.text, meta: ans.meta || '', q:q, provider:'local', fallback:true, localText: ans.text, localMeta: ans.meta || '' };
+      AI.msgs.push(msg);
       renderAI();
+      if(AI.remote) aiAskRemote(q, msg, ans);
     }
     if(AI.msgs.length > 40) AI.msgs = AI.msgs.slice(-40);
   }
   function renderAI(){
+    updateAiBadge();
+    if(state.tab === 'ai' && !AI.remoteChecked && !AI.remoteLoading) aiRemoteStatusCheck();
     var chips = document.getElementById('aiChips');
     if(chips && !chips.getAttribute('data-built')){
       chips.innerHTML = AI_CHIPS.map(function(q){ return '<button type="button" class="aichip" data-act="ai-ask" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
@@ -5897,10 +6306,16 @@
     }
     var chat = document.getElementById('aiChat');
     if(!chat) return;
-    // 성적·과목이 바뀌면 이전 AI 답변도 최신 데이터로 다시 계산
+    // 성적·과목이 바뀌면 이전 AI 답변도 최신 데이터로 다시 계산 (외부 AI가 다듬은 답변은 유지)
     AI.msgs.forEach(function(m){
       if(m.role === 'assistant' && m.q){
-        try{ var rr = aiAnswer(m.q); if(rr && rr.text){ m.text = rr.text; m.meta = rr.meta || ''; } }catch(e){}
+        try{
+          var rr = aiAnswer(m.q);
+          if(rr && rr.text){
+            m.localText = rr.text; m.localMeta = rr.meta || '';
+            if(!m.remoteText){ m.text = rr.text; m.meta = rr.meta || ''; }
+          }
+        }catch(e){}
       }
     });
     var html = '';
@@ -5912,7 +6327,12 @@
     }
     AI.msgs.forEach(function(m){
       if(m.role === 'user') html += '<div class="aimsg user">' + esc(m.text) + '</div>';
-      else html += '<div class="aimsg bot">' + aiFmt(m.text) + (m.meta ? '<span class="ai-meta">' + esc(m.meta) + '</span>' : '') + '</div>';
+      else {
+        var isRemote = !!(m.remoteText && m.provider && m.provider !== 'local');
+        var provLabel = isRemote ? ('AI: ' + aiProviderName(m.provider) + (m.model ? ' · ' + m.model : '')) : '내장 분석';
+        var pendingTxt = m.remotePending ? ' · 외부 AI로 다듬는 중…' : '';
+        html += '<div class="aimsg bot">' + aiFmt(m.text) + '<span class="ai-meta"><span class="ai-prov">' + esc(provLabel + pendingTxt) + '</span>' + (m.meta ? esc(m.meta) : '') + '</span></div>';
+      }
     });
     chat.innerHTML = html;
     if(state.tab === 'ai' && AI.msgs.length){
