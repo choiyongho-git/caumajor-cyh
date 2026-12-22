@@ -407,6 +407,47 @@
   .sem-plan .sp-name{flex:none; width:82px; font-weight:800}
   .sem-plan .sp-items{flex:1; min-width:0; color:var(--muted); line-height:1.5; word-break:keep-all}
   .sem-plan .sp-cr{flex:none; font-weight:800; white-space:nowrap}
+  /* ---------- 재수강 필요량 · 복전 학점 플랜 ---------- */
+  .rc-target{margin:0 0 5px; font-size:11.5px; color:var(--muted); font-weight:700; line-height:1.5; word-break:keep-all}
+  .rc-target b{font-size:13px}
+  .rc-target small{font-weight:600}
+  .rc-target i.mini{font-style:normal; font-size:9px; font-weight:800; padding:1px 4px; border-radius:5px; margin-left:2px}
+  .rc-headline{font-size:12.5px; line-height:1.6; background:var(--card); border-radius:12px; padding:9px 11px; margin:6px 0 8px; word-break:keep-all}
+  .rc-cum{background:var(--card); border-radius:12px; padding:8px 10px; margin:6px 0}
+  .rc-cap{font-size:10.5px; font-weight:800; color:var(--muted); margin-bottom:4px}
+  .rc-row{display:flex; gap:8px; align-items:center; padding:6px 0; border-top:1px solid var(--line)}
+  .rc-row:first-of-type{border-top:0}
+  .rc-row.hit{background:var(--green-soft); border-radius:10px; padding:6px 7px; margin:2px -3px}
+  .rc-k{flex:none; width:46px; font-size:11px; font-weight:800; line-height:1.25; color:var(--blue-ink)}
+  .rc-k small{display:block; font-size:10px; color:var(--muted); font-weight:600}
+  .rc-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .rc-names{font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rc-g{font-size:11.5px; font-weight:700; white-space:nowrap}
+  .rc-g b{font-size:13px; color:var(--blue-ink)}
+  .rc-g small{font-weight:600; color:var(--muted)}
+  .rc-badge{flex:none; font-size:10px; font-weight:800; padding:3px 6px; border-radius:999px; background:var(--green); color:#fff; white-space:nowrap}
+  .rc-badge.alt{background:var(--blue)}
+  .rc-more{font-size:10.5px; color:var(--muted); padding-top:5px; border-top:1px solid var(--line)}
+  .rc-assume{margin-top:6px}
+  .rc-assume td:last-child em{color:var(--muted)}
+  .rc-assume .rd{color:var(--red); font-weight:800; font-style:normal}
+  .rc-assume-fold{margin-top:8px}
+  .rc-rules{margin-top:9px !important; padding-top:7px; border-top:1px solid var(--line); line-height:1.55}
+  .ks-box{border-radius:16px; background:var(--blue-soft); padding:12px 13px; margin:0 0 11px}
+  .ks-box h3{font-size:13.5px; font-weight:800; margin:0 0 6px; color:var(--blue-ink); letter-spacing:-.01em}
+  .ks-item{display:flex; gap:8px; padding:7px 0; border-top:1px solid var(--line)}
+  .ks-item:first-of-type{border-top:0}
+  .ks-ic{flex:none; font-size:15px; line-height:1.3}
+  .ks-body{flex:1; min-width:0}
+  .ks-body .ks-t{display:block; font-size:11.5px; font-weight:800; color:var(--blue-ink); margin-bottom:2px}
+  .ks-body p{margin:0; font-size:12px; line-height:1.62; color:var(--ink); word-break:keep-all}
+  .ks-body p + p{margin-top:4px}
+  .ks-body b.hl{color:var(--blue-ink)}
+  .ks-body b.rd{color:var(--red)}
+  .ks-body b.gr{color:var(--green)}
+  .ks-body p.ks-tip{font-size:11.5px; color:var(--muted)}
+  .btn-xs{display:inline-block; padding:4px 8px; font-size:11px; border-radius:8px; margin-left:3px}
+  .dplan-warn{font-size:11.5px; line-height:1.5; margin:5px 0 0; font-weight:700; word-break:keep-all}
   .tip{margin:6px 0 0; padding-left:16px; font-size:12px; line-height:1.6; color:var(--ink)}
   .tip li{margin-bottom:5px; word-break:keep-all}
   .tip small{color:var(--muted)}
@@ -768,7 +809,7 @@
           <div class="q2-f"><label for="q2cr">총 이수학점</label><input type="number" id="q2cr" inputmode="decimal" min="0" max="200" step="0.5" placeholder="예: 36" aria-label="총 이수학점"></div>
         </div>
         <p class="q2-meta" id="q2meta"></p>
-        <label class="check q2-retake"><input type="checkbox" id="hasRetake" data-retake-flag> 재수강 예정 과목 있음 (C+ 이하) — 켜면 준비·전략에 재수강 ROI 카드가 나타나요</label>
+        <label class="check q2-retake"><input type="checkbox" id="hasRetake" data-retake-flag> 재수강 예정 과목 있음 (C+ 이하) — 켜면 준비·전략에 재수강 필요량·ROI 카드가 나타나요</label>
         <p class="tiny">숫자를 넣는 순간 대시보드·합격 진단·준비·전략이 바로 갱신돼요. 전필 과목 대조·재수강까지 넣고 싶으면 맨 아래 <b>과목별로 자세히 넣기</b>를 펼쳐 주세요.</p>
       </section>
 
@@ -915,7 +956,8 @@
           <h3>계산 기준</h3>
           <p>· 평균평점 = {(과목별 평점 × 학점)의 합} ÷ 총 수강신청 학점(P/NP 제외), <b>소수 셋째 자리에서 버림</b> (예: 3.849 → 3.84) — 중앙대 학사운영규정 I 제40조</p>
           <p>· 백분위 환산 = 55 + 평균평점 × 10 — 2023.9.19. 개정 환산식</p>
-          <p>· 재수강: 성적 C+ 이하 과목, 과목별 1회, 최고 A(4.0)까지 인정. 이전·이후 성적 중 높은 성적만 반영 — 학사운영규정 I 제20조</p>
+          <p>· 재수강: 성적 <b>C+ 이하</b> 과목(C+~F), <b>과목별 1회</b>, 매 학기 기본 신청학점 범위 내 신청. 재수강 성적은 <b>최고 A(4.0)</b>까지(2022.3.14. 개정, 입학년도 구분 없음). 기존·재수강 중 높은 성적만 인정(동일하면 기존), 낮은 성적은 졸업학점 계산 시 제외·성적증명서 미기재(학적부에는 남음), 2015학번부터 ‘R’ 표기. 재학 중 총 재수강 횟수·학점 상한 규정은 없음. 계절학기 개설과목도 가능(보관성적 이관 전 과목 불가), 필수과목 연속 F는 사유서로 1회 추가 허용 — 학사운영규정 I 제20조 · 2026 수강 및 학사안내 14·35.재수강</p>
+          <p>· 재수강 필요량 계산: C+ 이하 과목을 A(4.0)로 재수강했을 때의 누적 평점(소수 셋째 자리 버림)을 최신 공개컷 또는 수기 추정컷과 비교한 참고 시뮬레이션. 3초 입력만 한 경우에는 C+/C0/D+/D/F 3학점 과목을 A로 바꾼다고 가정해요.</p>
           <p>· 복수전공의 전공기초 과목은 이수구분상 ‘자유선택’으로 분류 (학과 지정 전기 이수 여부는 별도 확인)</p>
           <p>· 교양은 최대 45학점까지만 졸업학점으로 인정하며, 초과분은 졸업학점에서 감산</p>
           <p>· <b>CAU세미나(1)·(2)는 0학점 P/NP 필수과목</b> — 이수 여부는 졸업사정 체크리스트에서 확인하고, 평점·졸업학점에는 산입하지 않음 (2016학번부터 신입생 필수, 편입생 제외)</p>
@@ -926,12 +968,14 @@
           <p>· 중앙대는 전 학과의 50%·70%컷을 공식 공개하지 않아, 단과대학·학과 공지에 공개된 <b>마지막 합격자 평균평점</b> 또는 <b>선발 기준</b>만 그대로 수록했어요. (사회과학·공과·창의ICT·소프트웨어·경영경제·예술·체육대학 2026-1 등) 공개 자료가 없는 학과는 숫자를 넣지 않고 “공식 컷 비공개”로 표시합니다.</p>
           <h3>전과 자료</h3>
           <p>· 2027학년도 전과(부) 모집 요강 (2026.12. 중앙대학교 교무처 학사팀) — 모집학년·지원자격·제한·모집인원·전형방법·면접 유형</p>
+          <p>· 전과 반영: 학업성적(평균평점-누적) 30% + 학과면접 70% · 캠퍼스 간 전과 1단계는 열람용 평균평점 순(<b>재수강 전·후 성적 모두 포함</b>) · 학업성적은 지원 당시 취득 성적만 반영(2026-2 학기 학점교류·2026 동계 계절학기 제외) — 2027 전과 모집요강 III.3.가·V.1·V.3.라</p>
           <p>· 2026학년도 제1학기 수강 및 학사안내 22.라 전과 규정</p>
           <p>· 전과는 학과별 커트라인을 공개하지 않으며(학업성적 30% + 학과면접 70%), 캠퍼스 간 전과 1단계(성적순) 합격자 커트라인만 공개됩니다.</p>
           <h3>출처</h3>
           <p>· 중앙대학교 다전공과정 안내 — 대학·학과별 복수전공 이수 기준표 (<a href="https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=2220&amp;P_TAB_NO=2&amp;TAB_NO=11" target="_blank" rel="noopener">cau.ac.kr</a>)</p>
           <p>· 2026학년도 신입생 학사가이드 · 2026학년도 제1학기 수강 및 학사안내 (교육과정 기본체계·졸업요건·복수전공·군복무 중 원격수업) · 2026-2학기 다전공 신청 안내문</p>
-          <p>· 중앙대학교 학사운영규정 I 제20조(재수강)·제39조(성적평가)·제40조(평균평점)</p>
+          <p>· <a href="https://arts.cau.ac.kr/files/2026-06/D3F55C40D1F74D8391B317EF23FCDF88.pdf" target="_blank" rel="noopener">중앙대학교 학사운영규정 I (2026.3.27. 개정)</a> 제20조(재수강)·제39조(성적평가)·제40조(평균평점)</p>
+          <p>· <a href="https://arts.cau.ac.kr/files/2026-12/5352347F96434226A798F8E386586BBC.pdf" target="_blank" rel="noopener">2027학년도 전과(부) 모집 요강</a> (2026.12. 중앙대학교 교무처 학사팀)</p>
           <p>· 전 학과 실제 과목 DB — 96개 학과 1,178과목(전필 624 · 전선 460 · 전기 94): 2026학년도 제1학기 수강 및 학사안내 「대학·학과별 전공필수 교과목 일람」 · 각 학과 공식 홈페이지 교과과정표. 학과별 수록 범위(coverage)를 화면에 그대로 표시하며, 강의평가 별점 등 비공개 정보는 넣지 않았어요.</p>
           <p>· 단과대학·학과 다전공 선발 결과 공지 (사회과학대학·인문대학·공과대학·창의ICT공과대학·소프트웨어대학·AI학과·경영경제대학·응용통계학과·예술대학·체육대학)</p>
           <p style="margin-top:8px">※ 이수기준은 매년 변경될 수 있어요. 졸업사정 전에 학과 사무실·중앙대 포털에서 꼭 확인하세요. 이 계산기는 참고용이에요.</p>
@@ -3082,37 +3126,14 @@
     }
     s1 += '</div>';
 
-    // --- 2. 재수강 ROI ---
-    var roi = [];
-    if(g.den > 0){
-      d.list.forEach(function(x){
-        if(!x._inc || x._pts == null || x._cau) return;
-        if(x._pts <= 2.5 && x.credits > 0){
-          var ns2 = g.s2 + (8 - Math.round(x._pts*2)) * x.credits;
-          var denom = Math.round(2*g.den);
-          var newGpa = Math.floor(ns2*100/denom)/100;
-          roi.push({name:x.name||'(과목명 없음)', grade:x._grade, credits:x.credits, sem:x.sem, newGpa:newGpa, gain:(ns2/2)/g.den - g.raw});
-        }
-      });
-      roi.sort(function(a,b){ return b.gain - a.gain; });
-    }
-    var roiBody = '';
-    if(g.gpa == null){
-      roiBody += '<p class="muted">과목을 입력하면 C+ 이하 과목 중 어떤 재수강이 평점을 가장 많이 올리는지 TOP 3로 알려드려요.</p>';
-    } else if(!roi.length){
-      roiBody += '<p class="muted">아직 C+ 이하(재수강 가능) 과목이 입력되지 않았어요. 과목별로 자세히 넣기에서 C+ 이하 과목을 추가하면 우선순위가 자동으로 계산돼요.</p>';
-    } else {
-      roiBody += '<p class="muted">재수강으로 최고 A(4.0)를 받는다고 가정했을 때 전체 평점 상승폭이 큰 순서예요. 재수강은 C+ 이하 과목, 과목별 1회, 기존 성적 대체.</p>';
-      roi.slice(0,3).forEach(function(x,i){
-        roiBody += '<div class="roi"><span class="rk">'+(i+1)+'</span><div class="rb">'+esc(x.name)+'<small>'+esc((SEM_BY_ID[x.sem]||{}).label||'')+' · '+esc(x.grade)+' · '+fmtCr(x.credits)+'학점 → A(4.0)</small></div><div class="rg">'+fmtGpa(g.gpa)+' → '+fmtGpa(x.newGpa)+'<small>+'+x.gain.toFixed(3)+'</small></div></div>';
-      });
-    }
+    // --- 2. 재수강 필요량 · ROI ---
+    var pl = retakePlan(c.dbl);
     var s2h = '';
-    if(roi.length > 0 || state.hasRetake){
-      s2h = '<div class="strat-item"><h3>2️⃣ 재수강 ROI 우선순위 (C+ 이하 → 최고 A)</h3>' + roiBody + '</div>';
+    if(pl.candidates.length > 0 || state.hasRetake){
+      s2h = '<div class="strat-item"><h3>2️⃣ 재수강 필요량 · ROI 우선순위 (C+ 이하 → 최고 A)</h3>' + retakeCardHTML(pl, {mode:'double'}) + '</div>';
     } else {
-      s2h = '<details class="strat-fold"><summary>2️⃣ 재수강 ROI 우선순위 — 재수강 예정 과목 없음 (펼쳐서 켜기)</summary>' +
-        '<div class="strat-item"><p class="muted">C+ 이하 과목이 입력되면 자동으로 우선순위가 표시돼요. 재수강 예정 과목이 있으면 아래를 켜 주세요.</p>' +
+      s2h = '<details class="strat-fold"><summary>2️⃣ 재수강 필요량 · ROI — 재수강 예정 과목 없음 (펼쳐서 켜기)</summary>' +
+        '<div class="strat-item"><p class="muted">C+ 이하 과목이 입력되면 몇 과목을 A로 재수강해야 목표 커트라인에 도달하는지 자동으로 계산돼요. 재수강 예정 과목이 있으면 아래를 켜 주세요.</p>' +
         '<label class="inline-check"><input type="checkbox" data-retake-flag' + (state.hasRetake ? ' checked' : '') + '> 재수강 예정 과목 있음 (C+ 이하)</label></div></details>';
     }
 
@@ -3297,36 +3318,15 @@
     }
     s3 += '</div>';
 
-    // 4. 재수강 ROI
-    var roi = [];
-    if(g.den > 0){
-      d.list.forEach(function(x){
-        if(!x._inc || x._pts == null || x._cau) return;
-        if(x._pts <= 2.5 && x.credits > 0){
-          var ns2 = g.s2 + (8 - Math.round(x._pts*2)) * x.credits;
-          var denom = Math.round(2*g.den);
-          var newGpa = Math.floor(ns2*100/denom)/100;
-          roi.push({name:x.name||'(과목명 없음)', grade:x._grade, credits:x.credits, sem:x.sem, newGpa:newGpa, gain:(ns2/2)/g.den - g.raw});
-        }
-      });
-      roi.sort(function(a,b){ return b.gain - a.gain; });
-    }
-    var roiBodyT = '';
-    if(g.gpa == null) roiBodyT += '<p class="muted">과목을 입력하면 C+ 이하 과목 중 평점을 가장 많이 올리는 재수강 TOP 3를 알려드려요.</p>';
-    else if(!roi.length) roiBodyT += '<p class="muted">아직 C+ 이하 재수강 가능 과목이 입력되지 않았어요. 과목별로 자세히 넣기에서 C+ 이하 과목을 추가하면 우선순위가 자동으로 계산돼요.</p>';
-    else {
-      roiBodyT += '<p class="muted">재수강으로 최고 A(4.0)를 받는다고 가정한 전체 평점 상승폭 순서예요 (전과 학업성적 30%에도 반영).</p>';
-      roi.slice(0,3).forEach(function(x,i){
-        roiBodyT += '<div class="roi"><span class="rk">'+(i+1)+'</span><div class="rb">'+esc(x.name)+'<small>'+esc((SEM_BY_ID[x.sem]||{}).label||'')+' · '+esc(x.grade)+' · '+fmtCr(x.credits)+'학점 → A(4.0)</small></div><div class="rg">'+fmtGpa(g.gpa)+' → '+fmtGpa(x.newGpa)+'<small>+'+x.gain.toFixed(3)+'</small></div></div>';
-      });
-      roiBodyT += '<p class="muted">재수강 전·후 성적 모두 전과 캠퍼스 간 1단계 성적 산정에 포함돼요(모집요강).</p>';
-    }
+    // 4. 재수강 필요량 · ROI
+    var plT = retakePlan(null);
     var s4 = '';
-    if(roi.length > 0 || state.hasRetake){
-      s4 = '<div class="strat-item"><h3>4️⃣ 재수강 ROI 우선순위 (C+ 이하 → 최고 A)</h3>' + roiBodyT + '</div>';
+    if(plT.candidates.length > 0 || state.hasRetake){
+      s4 = '<div class="strat-item"><h3>4️⃣ 재수강 필요량 · ROI 우선순위 (C+ 이하 → 최고 A)</h3>' + retakeCardHTML(plT, {mode:'transfer'}) +
+        '<p class="muted">재수강 후 높은 성적은 누적 평균평점에 반영되고, 캠퍼스 간 전과 1단계는 열람용 평균평점 순 선발(재수강 전·후 성적 모두 포함) — 2027 전과 모집요강 III.3.가</p></div>';
     } else {
-      s4 = '<details class="strat-fold"><summary>4️⃣ 재수강 ROI 우선순위 — 재수강 예정 과목 없음 (펼쳐서 켜기)</summary>' +
-        '<div class="strat-item"><p class="muted">C+ 이하 과목이 입력되면 자동으로 우선순위가 표시돼요. 재수강 예정 과목이 있으면 아래를 켜 주세요.</p>' +
+      s4 = '<details class="strat-fold"><summary>4️⃣ 재수강 필요량 · ROI — 재수강 예정 과목 없음 (펼쳐서 켜기)</summary>' +
+        '<div class="strat-item"><p class="muted">C+ 이하 과목이 입력되면 재수강으로 평점이 얼마나 오르는지 자동으로 계산돼요. 재수강 예정 과목이 있으면 아래를 켜 주세요.</p>' +
         '<label class="inline-check"><input type="checkbox" data-retake-flag' + (state.hasRetake ? ' checked' : '') + '> 재수강 예정 과목 있음 (C+ 이하)</label></div></details>';
     }
 
@@ -3726,6 +3726,7 @@
   }
   function afterLoadInfo(){
     var d = derived, c = d.crit;
+    var R = remainingSemesters();
     if(c.mode === 'transfer'){
       var deep = c.curriculum ? 0 : c.mainMin;
       var base = c.mainBase || 0;
@@ -3733,9 +3734,10 @@
       var remDeep = c.curriculum ? 0 : Math.max(0, deep - d.mainMajorCredits);
       var remBase = Math.max(0, base - d.cats.main_base);
       var rem = remDeep + remBase;
+      var perT = R > 0 ? rem / R : rem;
       return {
         head: '전입 학과 전공심화 ' + fmtCr(deep) + ' + 전공기초 ' + fmtCr(base) + ' = 총 ' + fmtCr(total) + '학점',
-        sub: c.curriculum ? '학과 교과과정 기준' : ('3학점 과목 기준 약 ' + Math.ceil(total/3) + '과목'),
+        sub: c.curriculum ? '학과 교과과정 기준' : ('3학점 과목 기준 약 ' + Math.ceil(total/3) + '과목' + (R > 0 ? ' · 남은 ' + R + '학기 기준 학기당 약 ' + (Math.round(perT*10)/10) + '학점' : '')),
         rem: rem > 0 ? ('이미 이수 ' + fmtCr(Math.max(0, total - rem)) + '학점 → 남은 ' + fmtCr(rem) + '학점') : '',
         note: '전적 학과(' + (c.from ? shortMajor(c.from) : '전적 학과') + ') 전공 ' + fmtCr(d.oldMajorCredits) + '학점은 자유선택으로 전환돼요'
       };
@@ -3745,12 +3747,336 @@
     var have = d.doubleMajorCredits;
     var rem2 = Math.max(0, total2 - have);
     var sems = Math.max(1, Math.ceil(total2 / 7.5));
+    var perSem = R > 0 ? rem2 / R : rem2;
     var head = c.dblNoReq
       ? ('복수전공 총 ' + fmtCr(total2) + '학점 (대학 기준)')
       : ('전필 ' + fmtCr(req) + ' + 전선 ' + fmtCr(elec) + ' = 총 ' + fmtCr(total2) + '학점');
-    var sub = '3학점 과목 기준 약 ' + Math.ceil(total2/3) + '과목' + (c.dblNoReq ? '' : (' · 학기당 2~3과목씩 약 ' + sems + '학기'));
+    var sub = '3학점 과목 기준 약 ' + Math.ceil(total2/3) + '과목'
+      + (R > 0 && rem2 > 0 ? (' · 남은 ' + R + '학기 기준 학기당 복전 약 ' + (Math.round(perSem*10)/10) + '학점(3학점 과목 약 ' + (Math.round(perSem/3*10)/10) + '과목)') : '')
+      + (c.dblNoReq ? '' : (' · 2~3과목씩 약 ' + sems + '학기'));
     var note = c.dblBase > 0 ? ('복전 전공기초 ' + fmtCr(c.dblBase) + '학점은 자유선택으로 분류 · 지정 전기 이수 ' + (state.doubleBaseChecked ? '확인됨' : '미확인') + (c.dbl ? ' (' + esc(c.dbl.name) + ')' : '')) : '';
     return {head: head, sub: sub, rem: have > 0 ? ('이미 이수 ' + fmtCr(have) + '학점 → 남은 ' + fmtCr(rem2) + '학점') : '', note: note};
+  }
+
+  /* ============================================================
+     재수강 필요량 · 복전 학점 플랜
+     ============================================================ */
+  function gpaFloorOf(s2, den){
+    var denom = Math.round(2*den);
+    if(denom <= 0) return null;
+    return Math.floor((s2*100)/denom)/100;
+  }
+  function bestCutFor(m){
+    if(!m) return null;
+    var rec = CUTOFFS[m.id] || null;
+    if(!rec) return null;
+    var arr = cutTerms(rec);
+    for(var i=0;i<arr.length;i++){
+      if(arr[i] && arr[i].gpa != null){
+        return {gpa:Number(arr[i].gpa), term:arr[i].term, kind:arr[i].kind||'official', sel:arr[i].sel||'', ratio:arr[i].ratio||'',
+          src:SRC[arr[i].src]?SRC[arr[i].src].name:(arr[i].src||''), srcUrl:SRC[arr[i].src]?SRC[arr[i].src].url:'', isLatest:arr[i]===rec.latest};
+      }
+    }
+    if(rec.est && rec.est.length){
+      var e0 = rec.est[0];
+      var tg = e0.hi != null ? e0.hi : (e0.gpa != null ? e0.gpa : e0.lo);
+      if(tg != null){
+        return {gpa:Number(tg), kind:'est', label:e0.label, year:e0.year, hi:e0.hi, lo:e0.lo, note:e0.note||'',
+          src:(e0.src && e0.src.name) || '', srcUrl:(e0.src && e0.src.url) || ''};
+      }
+    }
+    return null;
+  }
+  function retakePlan(m){
+    var d = derived, g = d.gpaTotal;
+    var isT = d.crit.mode === 'transfer';
+    var mm = m || (isT ? null : d.crit.dbl) || null;
+    var target = null;
+    if(!isT && mm && !mm.approx){
+      var bc = bestCutFor(mm);
+      if(bc){
+        if(bc.kind === 'est'){
+          target = {gpa:bc.gpa, kind:'est', major:mm, src:bc.src, srcUrl:bc.srcUrl,
+            label:(bc.year ? bc.year + ' ' : '') + '수기 추정 컷 ' + bc.label + (bc.hi != null ? ' (상한 기준)' : '')};
+        } else {
+          target = {gpa:bc.gpa, kind:'official', major:mm, src:bc.src, srcUrl:bc.srcUrl, term:bc.term,
+            label:bc.term + ' ' + (bc.kind === 'standard' ? '선발 기준' : '마지막 합격자') + (bc.ratio ? ' · 선발/지원 ' + bc.ratio : '')};
+        }
+      }
+    }
+    var res = {gpa:null, den:0, s2:0, target:target, major:mm, empty:true, steps:[], candidates:[], assump:[], isT:isT, already:false, reachK:0, nCourses3:0};
+    if(g.gpa == null || g.den <= 0) return res;
+    res.empty = false; res.gpa = g.gpa; res.den = g.den; res.s2 = g.s2;
+    var cand = [];
+    d.list.forEach(function(x){
+      if(!x._inc || x._pts == null || x._cau) return;
+      if(x._pts <= 2.5 && x.credits > 0){
+        cand.push({name:x.name||'(과목명 없음)', grade:x._grade, credits:x.credits, sem:x.sem, pts:x._pts, gainS2:(8 - Math.round(x._pts*2)) * x.credits});
+      }
+    });
+    cand.sort(function(a,b){ return b.gainS2 - a.gainS2 || b.credits - a.credits; });
+    res.candidates = cand;
+    var totalCr = 0; cand.forEach(function(x){ totalCr += x.credits; });
+    res.totalCr = totalCr;
+    res.already = !!(target && g.gpa + 1e-9 >= target.gpa);
+    var steps = [], cumS2 = 0, cumCr = 0, names = [];
+    for(var i=0;i<cand.length;i++){
+      var x = cand[i];
+      cumS2 += x.gainS2; cumCr += x.credits; names.push(x.name + ' ' + x.grade);
+      var gp = gpaFloorOf(g.s2 + cumS2, g.den);
+      var delta = Math.round((gp - g.gpa)*100)/100;
+      var hit = !!(target && !res.reachK && !res.already && gp + 1e-9 >= target.gpa);
+      if(hit){ res.reachK = i+1; res.reachCr = cumCr; res.reachGpa = gp; res.reachDelta = delta; }
+      steps.push({k:i+1, cr:cumCr, gpa:gp, delta:delta, hit:hit, added:x, names:names.slice()});
+    }
+    res.steps = steps;
+    if(steps.length){
+      res.maxGpa = steps[steps.length-1].gpa;
+      res.maxDelta = steps[steps.length-1].delta;
+    }
+    if(target && !res.already && !res.reachK && steps.length){
+      res.shortGap = Math.round((target.gpa - res.maxGpa)*100)/100;
+      for(var n=1;n<=200;n++){
+        var ng = gpaFloorOf(g.s2 + cumS2 + 8*n, g.den + n);
+        if(ng + 1e-9 >= target.gpa){ res.needNewCr = n; break; }
+      }
+      if(res.needNewCr != null) res.needNewCourses = Math.ceil(res.needNewCr/3);
+      else {
+        for(var n2=1;n2<=200;n2++){
+          var ng2 = gpaFloorOf(g.s2 + cumS2 + 9*n2, g.den + n2);
+          if(ng2 + 1e-9 >= target.gpa){ res.needNewCrAPlus = n2; res.needNewCoursesAPlus = Math.ceil(n2/3); break; }
+        }
+      }
+    }
+    var nMax = Math.floor(g.den/3);
+    res.nCourses3 = nMax;
+    [['C+',2.5],['C',2.0],['D+',1.5],['D',1.0],['F',0.0]].forEach(function(gr){
+      var perS2 = (8 - Math.round(gr[1]*2)) * 3;
+      var perGain = perS2 / (2 * g.den);
+      var maxG = nMax > 0 ? gpaFloorOf(g.s2 + nMax*perS2, g.den) : g.gpa;
+      var needK = null, needGpa = null, needS2 = 0;
+      if(target){
+        for(var k=1;k<=nMax;k++){
+          var gg = gpaFloorOf(g.s2 + k*perS2, g.den);
+          if(gg + 1e-9 >= target.gpa){ needK = k; needGpa = gg; needS2 = k*perS2; break; }
+        }
+      }
+      res.assump.push({grade:gr[0], gp:gr[1], perGain:perGain, perGainFloor:Math.round((gpaFloorOf(g.s2 + perS2, g.den) - g.gpa)*100)/100, needK:needK, needCr:needK?needK*3:null, needGpa:needGpa, maxGpa:maxG, maxN:nMax});
+    });
+    return res;
+  }
+  function needNewText(pl){
+    if(pl.needNewCr != null) return '새 과목 A(4.0) 기준 약 ' + fmtCr(pl.needNewCr) + '학점(약 ' + pl.needNewCourses + '과목)을 더 채워야 해요';
+    if(pl.needNewCrAPlus != null) return '새 과목을 A+(4.5)로 받는다면 약 ' + fmtCr(pl.needNewCrAPlus) + '학점(약 ' + pl.needNewCoursesAPlus + '과목)이 더 필요해요';
+    return '새 과목으로는 부족할 수 있어 계절학기·추가 학기로 남은 학점을 늘려야 해요';
+  }
+  function retakeRulesHTML(){
+    return '<p class="muted rc-rules">📘 <b>중앙대 규정</b>: <b>C+ 이하</b> 과목 · <b>과목별 1회</b> · 매 학기 기본 신청학점 범위 내 신청 · 재수강 성적은 <b>최고 A(4.0)</b> · 기존·재수강 중 <b>높은 성적만 인정</b>(동일하면 기존, 낮은 성적은 졸업학점 계산 시 제외·성적증명서 미기재, 2015학번부터 ‘R’ 표기) · 재학 중 총 재수강 횟수·학점 상한 규정은 없음 · 계절학기 개설과목도 가능(보관성적 이관 전 과목 불가) — 학사운영규정 I 제20조 · 2026 수강 및 학사안내 14.재수강</p>';
+  }
+  function retakeAssumpHTML(pl){
+    if(!pl || pl.empty) return '';
+    var t = pl.target, h = '';
+    if(!pl.steps.length){
+      var a0 = pl.assump[0];
+      if(t && a0){
+        h += '<p class="rc-headline">입력된 C+ 이하 과목은 없어서 평균 가정으로 계산했어요. 현재 평점 <b>' + fmtGpa(pl.gpa) + '</b>(' + fmtCr(pl.den) + '학점) 기준 <b>C+ 3학점을 A로</b> 바꾸면 과목당 <b>+' + a0.perGain.toFixed(3) + '</b>' +
+          (a0.needK != null ? (' — 목표 ' + fmtGpa(t.gpa) + '까지 <b class="hl">약 ' + a0.needK + '과목(' + fmtCr(a0.needK*3) + '학점)</b> 필요해요.') : (' — 전부 재수강해도 최대 ' + fmtGpa(a0.maxGpa) + '로 목표에 못 미쳐요(새 과목 필요).')) + '</p>';
+      } else if(a0){
+        h += '<p class="rc-headline">입력된 C+ 이하 과목이 없어요. 평균 C+ 3학점을 A로 가정하면 과목당 <b>+' + a0.perGain.toFixed(3) + '</b> 상승해요.</p>';
+      }
+    }
+    h += '<table class="plan-tbl rc-assume"><tr><th>평균 가정 (3학점 → A)</th><th>과목당 상승</th><th>' + (t ? ('목표 ' + fmtGpa(t.gpa) + '까지') : '최대') + '</th></tr>';
+    pl.assump.forEach(function(a){
+      var last;
+      if(t){
+        if(a.needK != null) last = '<b>' + a.needK + '과목 (' + fmtCr(a.needK*3) + '학점)</b>';
+        else last = '<span class="rd">불가</span><em>전부 재수강해도 최대 ' + fmtGpa(a.maxGpa) + '</em>';
+      } else {
+        last = '최대 ' + fmtGpa(a.maxGpa);
+      }
+      h += '<tr><td><b>' + a.grade + '</b> <em>평점 ' + a.gp.toFixed(1) + '</em></td><td>+' + a.perGain.toFixed(3) + '</td><td>' + last + '</td></tr>';
+    });
+    h += '</table>';
+    h += '<p class="muted">현재 평점 ' + fmtGpa(pl.gpa) + ' · 총 ' + fmtCr(pl.den) + '학점(3학점 과목 최대 ' + pl.nCourses3 + '과목 가정) 기준' + (t && t.kind === 'est' ? ' · 목표는 수기 추정 컷 기준' : '') + '. 과목별 자세히 넣기에서 C+ 이하 과목을 추가하면 실제 과목으로 정확히 계산해요.</p>';
+    return h;
+  }
+  function retakeCardHTML(pl, opts){
+    opts = opts || {};
+    var html = '', t = pl.target;
+    if(t){
+      html += '<p class="rc-target"><span>목표</span> <b class="hl">' + esc(shortMajor(t.major)) + ' ' + fmtGpa(t.gpa) + '</b> <small>' + esc(t.label) + '</small> <i class="mini ' + (t.kind === 'est' ? 'est">수기추정' : 'off">공식') + '</i></p>';
+    } else if(opts.mode === 'transfer'){
+      html += '<p class="rc-target">전과는 학과별 커트라인이 공개되지 않아요 — 누적 상승폭만 보여드려요. (학업성적은 열람용 평균평점 누적 기준)</p>';
+    } else if(opts.mode === 'double' && pl.major){
+      html += '<p class="rc-target">' + esc(shortMajor(pl.major)) + '은 공개된 커트라인이 없어요 — 아래 누적 상승폭과 평균 가정표로 참고해 주세요.</p>';
+    }
+    if(pl.empty){
+      html += '<p class="muted">내 현재 평점·총 이수학점(3초 입력) 또는 과목별 성적을 입력하면 재수강으로 몇 과목(몇 학점)을 올려야 목표에 도달하는지 계산해 드려요.</p>';
+      html += retakeRulesHTML();
+      return html;
+    }
+    if(pl.steps.length){
+      var hl;
+      if(t){
+        if(pl.already){
+          hl = '✅ 현재 평점 <b class="hl">' + fmtGpa(pl.gpa) + '</b>은 이미 목표 <b class="hl">' + fmtGpa(t.gpa) + '</b> 이상이에요. 여유를 더 벌리려면 상위 1과목(' + fmtCr(pl.steps[0].cr) + '학점)을 A로 재수강 → <b class="gr">' + fmtGpa(pl.steps[0].gpa) + '</b> (+' + pl.steps[0].delta.toFixed(2) + ').';
+        } else if(pl.reachK){
+          hl = '✔ <b class="hl">최소 ' + pl.reachK + '과목(' + fmtCr(pl.reachCr) + '학점)</b>을 A로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.reachGpa) + '</b> (+' + pl.reachDelta.toFixed(2) + ') — <b class="gr">목표 ' + fmtGpa(t.gpa) + ' 도달!</b>';
+        } else {
+          hl = 'C+ 이하 <b>' + pl.candidates.length + '과목(' + fmtCr(pl.totalCr) + '학점)</b>을 전부 A로 재수강해도 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.maxGpa) + '</b> (+' + pl.maxDelta.toFixed(2) + ') — 목표 ' + fmtGpa(t.gpa) + '까지 <b class="rd">' + pl.shortGap.toFixed(2) + ' 부족</b>. ' + needNewText(pl) + '.';
+        }
+      } else {
+        hl = '재수강 가능한 <b>C+ 이하 ' + pl.candidates.length + '과목(' + fmtCr(pl.totalCr) + '학점)</b>이 있어요. 최고 A(4.0)를 받는다고 가정한 누적 상승폭 순서예요.';
+      }
+      html += '<p class="rc-headline">' + hl + '</p>';
+      html += '<div class="rc-cum"><div class="rc-cap">누적 재수강 시뮬레이션 · A(4.0) 기준 · 상승폭 큰 순</div>';
+      var showN = pl.steps.length > 8 ? Math.min(pl.steps.length, Math.max(pl.reachK ? pl.reachK + 1 : 6, 6)) : pl.steps.length;
+      for(var i=0;i<showN;i++){
+        var st = pl.steps[i];
+        var nm = st.names.slice(-3).join(' · ') + (st.names.length > 3 ? (' 외 ' + (st.names.length - 3)) : '');
+        html += '<div class="rc-row' + (st.hit ? ' hit' : '') + '">' +
+          '<span class="rc-k">' + st.k + '과목<small>' + fmtCr(st.cr) + '학점</small></span>' +
+          '<div class="rc-body"><span class="rc-names">' + esc(nm) + '</span>' +
+          '<span class="rc-g">' + fmtGpa(pl.gpa) + ' → <b>' + fmtGpa(st.gpa) + '</b> <small>(+' + st.delta.toFixed(2) + ')</small></span></div>' +
+          (st.hit ? '<span class="rc-badge">도달 ✓</span>' : (pl.already && i === 0 ? '<span class="rc-badge alt">여유 +</span>' : '')) +
+          '</div>';
+      }
+      if(showN < pl.steps.length) html += '<div class="rc-more">… 외 ' + (pl.steps.length - showN) + '과목 더 (누적하면 더 올라가요)</div>';
+      html += '</div>';
+      html += '<p class="muted" style="margin-top:8px">과목별 상승폭 TOP 3 — 기존·재수강 중 높은 성적만 반영돼요.</p>';
+      for(var j=0;j<Math.min(3, pl.steps.length);j++){
+        var sj = pl.steps[j], x = sj.added;
+        var singleGpa = gpaFloorOf(pl.s2 + x.gainS2, pl.den);
+        var gain = x.gainS2 / (2 * pl.den);
+        html += '<div class="roi"><span class="rk">' + (j+1) + '</span><div class="rb">' + esc(x.name) + '<small>' + esc((SEM_BY_ID[x.sem]||{}).label||'') + ' · ' + esc(x.grade) + ' · ' + fmtCr(x.credits) + '학점 → A(4.0)</small></div><div class="rg">' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(singleGpa) + '<small>+' + gain.toFixed(3) + '</small></div></div>';
+      }
+      html += '<details class="adv rc-assume-fold"><summary>📊 평균 C+/C0/D+ 가정표 보기 (3초 입력용)</summary>' + retakeAssumpHTML(pl) + '</details>';
+    } else {
+      html += retakeAssumpHTML(pl);
+    }
+    html += retakeRulesHTML();
+    return html;
+  }
+  function dblPlanInfo(m){
+    if(!derived) return null;
+    var d = derived, cr = d.crit;
+    if(cr.mode !== 'double') return null;
+    m = m || cr.dbl || null;
+    if(!m) return null;
+    var y = state.entryYear;
+    var dt = dblOf(m, y);
+    var noReq = !!m.approx || (dt.req === 0 && dt.elec === 0 && dt.total > 0);
+    var req = noReq ? 0 : dt.req, elec = noReq ? 0 : dt.elec;
+    var total = noReq ? dt.total : (req + elec);
+    var base = dt.base || 0;
+    var isSel = m.id === state.doubleId;
+    var haveReq = isSel ? d.cats.double_req : 0;
+    var haveElec = isSel ? d.cats.double_elec : 0;
+    var haveBase = isSel ? d.cats.double_base : 0;
+    var have = isSel ? d.doubleMajorCredits : 0;
+    var rem = Math.max(0, total - have);
+    var remReq = noReq ? 0 : Math.max(0, req - haveReq);
+    var remElec = noReq ? 0 : Math.max(0, elec - haveElec);
+    var remBase = Math.max(0, base - haveBase);
+    var R = remainingSemesters();
+    var perDbl = R > 0 ? rem / R : rem;
+    var perCourses = Math.round(perDbl / 3 * 10) / 10;
+    var mainRem = isSel ? (cr.curriculum ? 0 : Math.max(0, cr.mainMin - d.mainMajorCredits)) : 0;
+    var mainBaseRem = isSel ? Math.max(0, cr.mainBase - d.cats.main_base) : 0;
+    var libRem = isSel ? Math.max(0, cr.libMin - d.cats.liberal) : 0;
+    var totalRemain = isSel ? Math.max(0, cr.totalNeed - d.gradCredit) : null;
+    var perTotal = (isSel && R > 0 && totalRemain != null) ? totalRemain / R : null;
+    var perOther = (perTotal != null) ? Math.max(0, perTotal - perDbl) : null;
+    var maxLoad = cr.totalNeed >= 140 ? 20 : 19;
+    var maxLoadBonus = cr.totalNeed >= 140 ? 23 : 22;
+    return {m:m, noReq:noReq, base:base, req:req, elec:elec, total:total, isSel:isSel, have:have, haveReq:haveReq, haveElec:haveElec, haveBase:haveBase,
+      rem:rem, remReq:remReq, remElec:remElec, remBase:remBase, R:R, perDbl:perDbl, perCourses:perCourses, mainRem:mainRem, mainBaseRem:mainBaseRem, libRem:libRem,
+      totalRemain:totalRemain, perTotal:perTotal, perOther:perOther, maxLoad:maxLoad, maxLoadBonus:maxLoadBonus};
+  }
+  function keyStratHTML(p){
+    var d = p.d, c = p.c, isT = p.isT, m = p.m, myG = p.myG;
+    var html = '<div class="ks-box"><h3>🎯 핵심 전략 — 목표 도달 한눈에</h3>';
+    var tline = '';
+    if(isT){
+      var tr = transferCreditReq();
+      tline = '전과는 학과별 커트라인이 공개되지 않아요 — <b>학업성적 30% + 면접 70%</b>, 평균평점 2.00 이상·수료 인정학점 80%(' + tr.reqCredits + '학점)이 기본 조건이에요.';
+    } else if(m){
+      var bc = bestCutFor(m);
+      if(bc && bc.kind !== 'est'){
+        var diff = myG == null ? null : (myG - bc.gpa);
+        tline = '<b>' + esc(shortMajor(m)) + '</b> 커트라인 <b class="hl">' + bc.gpa.toFixed(2) + '</b> (' + esc(bc.term) + ' ' + (bc.kind === 'standard' ? '선발 기준' : '마지막 합격자') + ')' +
+          (diff == null ? ' — 성적을 입력하면 지금 위치를 바로 알려드려요.' : (diff >= 0 ? ' vs 내 평점 <b>' + fmtGpa(myG) + '</b> → <b class="gr">+' + diff.toFixed(2) + ' 여유</b>.' : ' vs 내 평점 <b>' + fmtGpa(myG) + '</b> → <b class="rd">' + Math.abs(diff).toFixed(2) + ' 부족</b>.'));
+      } else if(bc && bc.kind === 'est'){
+        var diffE = myG == null ? null : (myG - bc.gpa);
+        tline = '<b>' + esc(shortMajor(m)) + '</b> 공식 컷은 없고 <b>수기 추정 컷 ' + esc(bc.label) + '</b>(' + esc(bc.year) + ')만 있어요' + (diffE == null ? '.' : (diffE >= 0 ? ' — 내 평점 ' + fmtGpa(myG) + '은 추정 상한 이상.' : ' — 내 평점 ' + fmtGpa(myG) + '은 추정 상한보다 ' + Math.abs(diffE).toFixed(2) + ' 낮아요.'));
+      } else {
+        tline = '<b>' + esc(shortMajor(m)) + '</b>은 공식 커트라인이 공개되지 않았어요(50%·70%컷 비공개).';
+      }
+    } else {
+      tline = '복수전공 학과를 고르면 목표와 전략을 정리해 드려요.';
+    }
+    html += '<div class="ks-item"><span class="ks-ic">🎯</span><div class="ks-body"><b class="ks-t">목표 도달 전략</b><p>' + tline + '</p>';
+    var pl = retakePlan(isT ? null : m);
+    var rtxt = '';
+    if(!pl.empty){
+      if(pl.steps.length){
+        if(pl.target){
+          if(pl.already){
+            rtxt = '<b class="hl">재수강 전략</b>: 현재 평점이 이미 목표 이상이라 재수강은 필수가 아니에요. 여유를 더 벌리려면 상위 1과목(' + fmtCr(pl.steps[0].cr) + '학점)을 A로 재수강 → ' + fmtGpa(pl.steps[0].gpa) + ' (+' + pl.steps[0].delta.toFixed(2) + ').';
+          } else if(pl.reachK){
+            rtxt = '<b class="hl">재수강 전략</b>: C+ 이하 ' + pl.candidates.length + '과목 중 <b>상위 ' + pl.reachK + '과목(' + fmtCr(pl.reachCr) + '학점)을 A로 재수강</b>하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.reachGpa) + '</b> (+' + pl.reachDelta.toFixed(2) + ') — <b class="gr">목표 ' + fmtGpa(pl.target.gpa) + ' 도달!</b>';
+          } else {
+            rtxt = '<b class="hl">재수강 전략</b>: C+ 이하 ' + pl.candidates.length + '과목(' + fmtCr(pl.totalCr) + '학점)을 전부 A로 재수강해도 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.maxGpa) + '</b> (+' + pl.maxDelta.toFixed(2) + '), 목표 ' + fmtGpa(pl.target.gpa) + '까지 ' + pl.shortGap.toFixed(2) + ' 부족 — ' + needNewText(pl) + '.';
+          }
+        } else {
+          var k3 = Math.min(3, pl.steps.length);
+          rtxt = '<b class="hl">재수강 전략</b>: C+ 이하 ' + pl.candidates.length + '과목(' + fmtCr(pl.totalCr) + '학점)이 있어요. 상위 ' + k3 + '과목을 A로 재수강하면 ' + fmtGpa(pl.steps[k3-1].gpa) + ' (+' + pl.steps[k3-1].delta.toFixed(2) + ').';
+        }
+      } else if(pl.target){
+        var aC = pl.assump[0];
+        if(aC && aC.needK != null){
+          rtxt = '<b class="hl">재수강 전략</b>: 지금 C+ 이하 과목 입력은 없어요. 현재 평점·이수학점 기준 <b>C+ 3학점을 A로</b> 바꾸면 과목당 <b>+' + aC.perGain.toFixed(3) + '</b> / 목표 ' + fmtGpa(pl.target.gpa) + '까지 <b>약 ' + aC.needK + '과목(' + fmtCr(aC.needK*3) + '학점)</b> 필요해요.';
+        } else if(aC){
+          rtxt = '<b class="hl">재수강 전략</b>: 지금 C+ 이하 과목 입력은 없어요. C+ 3학점을 A로 바꾸면 과목당 +' + aC.perGain.toFixed(3) + '이지만, 전부 재수강해도 최대 ' + fmtGpa(aC.maxGpa) + '로 목표 ' + fmtGpa(pl.target.gpa) + '에는 못 미쳐요 — 새 과목으로 채워야 해요.';
+        }
+      } else if(myG != null && pl.assump[0]){
+        rtxt = '<b class="hl">재수강 전략</b>: C+ 이하 과목이 입력되지 않았어요. 평균 C+ 3학점을 A로 가정하면 과목당 +' + pl.assump[0].perGain.toFixed(3) + ' 상승해요.';
+      }
+    }
+    if(rtxt) html += '<p>' + rtxt + '</p>';
+    if(!isT && pl.target && !pl.already && !pl.steps.length && !state.hasRetake && myG != null){
+      html += '<p class="ks-tip">💡 목표까지 ' + (pl.target.gpa - pl.gpa).toFixed(2) + ' 부족해요. C+ 이하 과목이 있다면 재수강으로 채울 수 있어요. <button type="button" class="btn-soft btn-xs" data-act="retake-flag-on">재수강 예정 과목 있음으로 계산하기</button></p>';
+    }
+    if(!isT && myG == null){
+      html += '<p class="ks-tip">성적을 입력하면 재수강으로 몇 과목·몇 학점을 올려야 하는지 계산해 드려요.</p>';
+    }
+    html += '</div></div>';
+    if(!isT && m){
+      var dp = dblPlanInfo(m);
+      if(dp){
+        var planTxt = '';
+        if(dp.noReq){
+          planTxt = '<b>' + esc(shortMajor(m)) + '</b> 복수전공 이수 기준 <b class="hl">총 ' + fmtCr(dp.total) + '학점</b>(대학 기준 — 전공필수·전공선택 세부 기준은 학과 확인)';
+        } else {
+          planTxt = '<b>' + esc(shortMajor(m)) + '</b> 복수전공 이수 <b class="hl">전공필수 ' + fmtCr(dp.req) + ' + 전공선택 ' + fmtCr(dp.elec) + ' = 총 ' + fmtCr(dp.total) + '학점</b>' + (dp.base > 0 ? (' · 전공기초 ' + fmtCr(dp.base) + '학점 별도(자유선택 분류)') : '');
+        }
+        if(dp.have > 0) planTxt += ' · 이미 이수 <b>' + fmtCr(dp.have) + '학점</b> → <b class="hl">남은 ' + fmtCr(dp.rem) + '학점</b>';
+        planTxt += '.';
+        if(dp.R > 0 && dp.rem > 0){
+          var perTxt = '남은 <b>' + dp.R + '학기</b> 기준 <b class="hl">학기당 복전 약 ' + (Math.round(dp.perDbl*10)/10) + '학점(3학점 과목 약 ' + dp.perCourses + '과목)</b>';
+          var otherPer = dp.perOther != null ? Math.round(dp.perOther * 10) / 10 : 0;
+          if(otherPer > 0) perTxt += ' + 주전공·교양 약 ' + otherPer + '학점';
+          if(dp.perTotal != null) perTxt += ' = 학기당 약 <b>' + (Math.round(dp.perTotal*10)/10) + '학점</b>';
+          perTxt += ' (기본 최대 ' + dp.maxLoad + '학점 ' + (dp.perTotal != null && dp.perTotal > dp.maxLoad + 0.01 ? '<b class="rd">초과 ⚠️</b>' : '이내 ✓') + ').';
+          planTxt += ' ' + perTxt;
+        } else if(dp.R > 0 && dp.rem <= 0){
+          planTxt += ' 남은 복전 학점 0 — 복전 이수 기준은 이미 채웠어요 ✓';
+        }
+        html += '<div class="ks-item"><span class="ks-ic">🎓</span><div class="ks-body"><b class="ks-t">복전 학점 플랜</b><p>' + planTxt + '</p></div></div>';
+      }
+    }
+    html += '</div>';
+    return html;
   }
   function renderVerdict(){
     var box = document.getElementById('verdictCard');
@@ -3787,7 +4113,7 @@
         '<div class="vh-nextline">' + (diff != null ? esc(needSemText(myG, p.rawG, latest.gpa)) : (cutTxt ? '성적을 입력하면 컷 대비 몇 점 부족한지 바로 계산돼요' : '공개 자료가 없어 숫자를 추측하지 않아요')) + '</div>' +
       '</div>';
       html += schedBlockHTML(applyScheduleInfo());
-      html += '<div class="verdict-next"><b>📚 합격 후 이수:</b> ' + esc(after.head) + ' <span>' + esc(after.sub) + '</span></div>';
+      html += '<div class="verdict-next"><b>📚 합격 후 이수:</b> ' + esc(after.head) + ' <span>' + esc(after.sub) + (after.rem ? ' · ' + esc(after.rem) : '') + '</span></div>';
     }
     html += '<div class="verdict-cta"><button type="button" class="btn" data-act="go-prep" style="width:100%">준비사항 · 맞춤 전략 보기 →</button></div>';
     box.innerHTML = html;
@@ -3803,6 +4129,7 @@
     var d = p.d, c = p.c, isT = p.isT, m = p.m, rec = p.rec, latest = p.latest, myG = p.myG;
     var after = afterLoadInfo();
     var html = '<div class="card-head"><h2>' + (isT ? '🔄 전과 합격 준비' : '🎯 복전 합격 준비') + '</h2><span class="badge">' + (m ? esc(shortMajor(m)).slice(0,22) : '학과 선택') + '</span></div>';
+    html += keyStratHTML(p);
     /* ① 합격에 필요한 평점 */
     if(isT){
       var tr = transferCreditReq(), el = transferEligibility();
@@ -3863,10 +4190,45 @@
         '<p class="dept-sub">내가 입력한 성적표와 자동 대조해 이수한 과목을 표시해요.</p>' +
         (ui.deptOpen ? '<div id="deptCoursesBox" class="dept-box">' + deptBoxHTML(courseDB.status === 'ready' ? courseDB.byId[m.id] : null) + '</div>' : '');
     }
-    html += '<div class="prep-block after"><h3>③ 합격 후 이수해야 할 수업</h3>' +
+    var afterDetail = '';
+    if(!isT && m){
+      var dp = dblPlanInfo(m);
+      if(dp){
+        afterDetail += '<table class="plan-tbl rc-dplan"><tr><th>복수전공 이수 기준 (' + esc(shortMajor(m)) + ')</th><th>기준</th><th>이미 이수</th><th>남은</th></tr>';
+        if(dp.base > 0) afterDetail += '<tr><td>전공기초<em>이수구분상 자유선택 분류 · 지정 전기 여부는 학과 확인</em></td><td>' + fmtCr(dp.base) + '</td><td>' + fmtCr(Math.min(dp.haveBase, dp.base)) + '</td><td><b>' + fmtCr(dp.remBase) + '</b></td></tr>';
+        if(dp.noReq){
+          afterDetail += '<tr><td>대학 기준 총 학점<em>전공필수·전공선택 세부 기준은 학과 사무실 확인</em></td><td>' + fmtCr(dp.total) + '</td><td>' + fmtCr(Math.min(dp.have, dp.total)) + '</td><td><b>' + fmtCr(dp.rem) + '</b></td></tr>';
+        } else {
+          afterDetail += '<tr><td>전공필수</td><td>' + fmtCr(dp.req) + '</td><td>' + fmtCr(Math.min(dp.haveReq, dp.req)) + '</td><td><b>' + fmtCr(dp.remReq) + '</b></td></tr>';
+          afterDetail += '<tr><td>전공선택</td><td>' + fmtCr(dp.elec) + '</td><td>' + fmtCr(Math.min(dp.haveElec, dp.elec)) + '</td><td><b>' + fmtCr(dp.remElec) + '</b></td></tr>';
+          afterDetail += '<tr><td><b>전필 + 전선 합계</b></td><td><b>' + fmtCr(dp.total) + '</b></td><td>' + fmtCr(Math.min(dp.have, dp.total)) + '</td><td><b>' + fmtCr(dp.rem) + '</b></td></tr>';
+        }
+        afterDetail += '</table>';
+        if(dp.R > 0){
+          var perDbl2 = Math.round(dp.perDbl*10)/10;
+          var otherPer2 = dp.perOther != null ? Math.round(dp.perOther*10)/10 : 0;
+          var totalPer2 = dp.perTotal != null ? Math.round(dp.perTotal*10)/10 : null;
+          if(dp.rem > 0){
+            afterDetail += '<p class="after-rem">남은 <b>' + dp.R + '학기</b> 기준 <b>학기당 복전 약 ' + perDbl2 + '학점(3학점 과목 약 ' + dp.perCourses + '과목)</b>' +
+              (otherPer2 > 0 ? (' + 주전공·교양 약 ' + otherPer2 + '학점') : '') +
+              (totalPer2 != null ? (' = 학기당 약 <b>' + totalPer2 + '학점</b>') : '') +
+              ' <small>(기본 최대 ' + dp.maxLoad + '학점 · 직전 평점 4.00 이상 & 15학점 이상 이수 시 ' + dp.maxLoadBonus + '학점)</small></p>';
+            if(totalPer2 != null && totalPer2 > dp.maxLoadBonus + 0.01) afterDetail += '<p class="dplan-warn" style="color:var(--red)">⚠️ 학기당 필요 학점이 최대(' + dp.maxLoadBonus + ')를 넘어요 — 계절학기나 초과 학기(5학년)를 고려해야 해요.</p>';
+            else if(totalPer2 != null && totalPer2 > dp.maxLoad + 0.01) afterDetail += '<p class="dplan-warn" style="color:var(--amber)">⚠️ 학기당 필요 학점이 기본 최대(' + dp.maxLoad + ')를 넘어요 — 매 학기 직전 평점 4.00 이상을 유지해 ' + dp.maxLoadBonus + '학점까지 들어야 해요.</p>';
+            else afterDetail += '<p class="dplan-warn" style="color:var(--green)">✓ 학기당 부담은 기본 최대 ' + dp.maxLoad + '학점 이내로 짤 수 있어요.</p>';
+          } else {
+            afterDetail += '<p class="after-rem"><b>남은 복전 학점 0</b> — 복전 이수 기준은 이미 채웠어요 ✓ (남은 ' + dp.R + '학기)</p>';
+          }
+        } else {
+          afterDetail += '<p class="after-rem">남은 학기가 없어요 — 졸업사정 체크리스트를 확인하세요.</p>';
+        }
+      }
+    }
+    html += '<div class="prep-block after"><h3>' + (isT ? '③ 합격 후 이수해야 할 수업' : '③ 복전 학점 플랜 · 합격 후 이수해야 할 수업') + '</h3>' +
       '<div class="after-head">' + esc(after.head) + '</div>' +
       '<p class="after-sub">' + esc(after.sub) + '</p>' +
       (after.rem ? '<p class="after-rem">' + esc(after.rem) + '</p>' : '') +
+      afterDetail +
       (after.note ? '<p class="after-note">' + (isT ? esc(after.note) : after.note) + '</p>' : '') +
       deptExtra +
       '</div>';
@@ -4468,6 +4830,7 @@
         return;
       }
       if(act === 'ai-ask'){ aiSend(b.getAttribute('data-q')); return; }
+      if(act === 'retake-flag-on'){ state.hasRetake = true; renderAll(); toast('재수강 예정 과목 있음 — 재수강 필요량 계산을 펼쳤어요'); return; }
       if(act === 'ai-send'){ var aiInp = document.getElementById('aiInput'); if(aiInp) aiSend(aiInp.value); return; }
       if(act === 'ai-clear'){ AI.msgs = []; AI.anchor = null; renderAI(); return; }
       if(act === 'go-prep'){ state.tab = 'prep'; renderTabs(); save(); try{ window.scrollTo(0, 0); }catch(e3){} return; }
@@ -4739,7 +5102,7 @@
       if(t.hasAttribute && t.hasAttribute('data-retake-flag')){
         state.hasRetake = !!t.checked;
         renderAll();
-        toast(state.hasRetake ? '재수강 예정 과목 있음 — 준비·전략에 재수강 ROI 카드를 표시했어요' : '재수강 예정 과목 없음 — 재수강 카드를 접었어요');
+        toast(state.hasRetake ? '재수강 예정 과목 있음 — 준비·전략에 재수강 필요량·ROI 카드를 표시했어요' : '재수강 예정 과목 없음 — 재수강 카드를 접었어요');
         return;
       }
       if(t.id === 'dblBaseChecked'){ state.doubleBaseChecked = !!t.checked; refreshCalc(); return; }
@@ -4862,7 +5225,9 @@
     '언제 포탈 신청해야 해?',
     '남은 전필 뭐 들어야 해?',
     '전과 vs 복전 뭐가 유리해?',
-    '재수강 뭐부터 할까?'
+    '재수강 몇 과목 해야 해?',
+    '재수강 제한 있어?',
+    '복전하면 몇 학점 들어야 해?'
   ];
   var AI = { msgs: [], anchor: null };
   var AI_ALIAS = {
@@ -4937,6 +5302,7 @@
     if(qT && qD) intent = 'compare';
     else if(/언제|신청|일정|접수|시기|몇월|복학|휴학|마감|날짜/.test(qc)) intent = 'schedule';
     else if(/재수강|다시들|다시듣|올려|올리|roi/.test(qc)) intent = 'retake';
+    else if(qD && /학점|몇과목|몇개|얼마나|이수해야|필요|총|플랜/.test(qc)) intent = 'dblplan';
     else if(/전필|뭐들어|들어야|남은과목|이수해야|과목추천|수업뭐|전선|전공기초/.test(qc)) intent = 'courses';
     else if(/가능|합격|커트|컷|될까|부족|여유|몇점|목표|평점으로/.test(qc)) intent = 'feasible';
     else if(/지망|희망학과|비교|어디가나아/.test(qc)) intent = 'wish';
@@ -5111,25 +5477,103 @@
       return {text: linesX.join('\n'), meta: '근거: 2026 수강 및 학사안내 · 2027 전과 모집요강 · 공개 커트라인 공지 · 2026 다전공 이수 기준표'};
     }
 
-    /* ---------- 5) 재수강 뭐부터 할까? ---------- */
+    /* ---------- 5) 재수강 몇 과목 해야 해? · 재수강 제한 있어? ---------- */
     if(intent === 'retake'){
-      var roi = aiRetakeRoi();
+      var mR = found || (state.mode === 'transfer' ? null : c.dbl) || null;
+      var plR = retakePlan(mR);
       var linesR = [];
-      if(!roi.length){
-        linesR.push('**지금은 C+ 이하 재수강 가능 과목이 없어요.**');
-        if(myG == null) linesR.push('• 성적을 입력하면 C+ 이하 과목 중 어떤 재수강이 평점을 가장 많이 올리는지 계산해 드려요.');
-        else linesR.push('• 재수강은 C+ 이하 과목만, 과목별 1회, 최고 A(4.0)까지 인정돼요. 과목별로 자세히 넣기에서 C+ 이하 과목을 추가해 주세요.');
-        linesR.push('• 🎯 준비·전략 탭에서 “재수강 예정 과목 있음”을 켜면 재수강 ROI 카드가 나타나요.');
-      } else {
-        linesR.push('**재수강 ROI 우선순위 — 지금 성적 ' + fmtGpa(myG) + ' 기준**');
-        linesR.push('재수강으로 최고 A(4.0)를 받는다고 가정했을 때 전체 평점 상승폭이 큰 순서예요.');
-        roi.slice(0,3).forEach(function(x,i){
-          linesR.push((i+1) + '. **' + x.name + '** (' + x.grade + ' · ' + fmtCr(x.credits) + '학점 → A) : 전체 평점 ' + fmtGpa(myG) + ' → **' + fmtGpa(x.newGpa) + '** (+' + x.gain.toFixed(3) + ')');
-        });
-        linesR.push('• 규정: C+ 이하 과목, 과목별 1회, 최고 A(4.0) 인정(기존 성적 대체). 성적 목록의 “재수강” 버튼으로도 반영할 수 있어요.');
-        linesR.push('• 자세한 카드는 🎯 준비·전략 탭 2️⃣ 재수강 ROI 우선순위에 있어요.');
+      linesR.push('**재수강 필요량 · 규정 — ' + (myG == null ? '성적 미입력' : ('지금 성적 ' + fmtGpa(myG) + ' · ' + fmtCr(plR.den) + '학점 기준')) + '**');
+      if(plR.target){
+        linesR.push('• 목표: **' + shortMajor(plR.target.major) + ' ' + fmtGpa(plR.target.gpa) + '** (' + plR.target.label + ')');
       }
-      return {text: linesR.join('\n'), meta: '근거: 내 성적 입력값 · 학사운영규정 I 제20조(재수강)'};
+      if(plR.empty){
+        linesR.push('• 성적을 먼저 입력해 주세요 — 📝 학점·성적 탭의 3초 입력(내 현재 평점·총 이수학점) 또는 성적표 사진·과목별 입력.');
+      } else if(plR.steps.length){
+        if(plR.target){
+          if(plR.already){
+            linesR.push('• 현재 평점이 이미 목표 이상이에요. 여유를 더 벌리려면 상위 1과목(' + fmtCr(plR.steps[0].cr) + '학점)을 A로 재수강 → ' + fmtGpa(plR.steps[0].gpa) + ' (+' + plR.steps[0].delta.toFixed(2) + ').');
+          } else if(plR.reachK){
+            linesR.push('• **최소 ' + plR.reachK + '과목(' + fmtCr(plR.reachCr) + '학점)을 A로 재수강하면 ' + fmtGpa(plR.gpa) + ' → ' + fmtGpa(plR.reachGpa) + ' (+' + plR.reachDelta.toFixed(2) + ') — 목표 ' + fmtGpa(plR.target.gpa) + ' 도달!**');
+          } else {
+            linesR.push('• C+ 이하 ' + plR.candidates.length + '과목(' + fmtCr(plR.totalCr) + '학점)을 전부 A로 재수강해도 ' + fmtGpa(plR.gpa) + ' → ' + fmtGpa(plR.maxGpa) + ' (+' + plR.maxDelta.toFixed(2) + ') — 목표 ' + fmtGpa(plR.target.gpa) + '까지 ' + plR.shortGap.toFixed(2) + ' 부족. ' + needNewText(plR) + '.');
+          }
+        } else {
+          linesR.push('• C+ 이하 **' + plR.candidates.length + '과목(' + fmtCr(plR.totalCr) + '학점)**이 있어요. 상승폭 큰 순서:');
+        }
+        var showM = Math.min(plR.steps.length, 4);
+        for(var ri=0; ri<showM; ri++){
+          var rs = plR.steps[ri];
+          linesR.push('  ' + rs.k + '. ' + (rs.k===1 ? (rs.added.name + ' (' + rs.added.grade + ' · ' + fmtCr(rs.added.credits) + '학점 → A)') : ('+ ' + rs.added.name + ' (' + rs.added.grade + ' · ' + fmtCr(rs.added.credits) + '학점)')) + ' → 누적 ' + fmtCr(rs.cr) + '학점, 평점 ' + fmtGpa(rs.gpa) + ' (+' + rs.delta.toFixed(2) + ')' + (rs.hit ? ' ✓ 목표 도달' : ''));
+        }
+        if(plR.steps.length > showM) linesR.push('  … 전체 누적표는 🎯 준비·전략 탭에서 볼 수 있어요');
+      } else if(plR.target){
+        linesR.push('• 입력된 C+ 이하 과목이 없어 평균 가정으로 계산했어요 (3학점 과목 → A 기준):');
+        plR.assump.forEach(function(a){
+          linesR.push('  – ' + a.grade + ' 3학점 → 과목당 +' + a.perGain.toFixed(3) + (a.needK != null ? (' · 목표까지 ' + a.needK + '과목(' + fmtCr(a.needK*3) + '학점) 필요') : (' · 전부 재수강해도 최대 ' + fmtGpa(a.maxGpa) + ' (부족)')));
+        });
+        linesR.push('• 과목별로 자세히 넣기에서 C+ 이하 과목을 추가하면 실제 과목으로 정확히 계산해요.');
+      } else {
+        linesR.push('• 입력된 C+ 이하 과목이 없고, 선택한 학과의 커트라인도 없어서 목표까지 필요 과목 수는 계산할 수 없어요. 커트라인이 공개된 학과를 선택하거나 과목별 성적을 넣어 주세요.');
+      }
+      linesR.push('');
+      linesR.push('**중앙대 공식 재수강 규정**');
+      linesR.push('• 대상·횟수: 기 취득 성적이 **C+ 이하**인 과목, **과목별 1회**에 한해 **매 학기 기본 신청학점 범위 내** 신청 — 학사운영규정 I 제20조②');
+      linesR.push('• 성적 상한: 재수강 성적은 **최고 A(4.0)**까지 부여 (2022.3.14. 개정, 입학년도 구분 없음) — 제20조⑤');
+      linesR.push('• 반영: 기존·재수강 중 **높은 성적만 인정**(동일하면 기존). 낮은 성적은 졸업학점 계산 시 전체 취득학점에서 제외·성적증명서 미기재, 학적부에는 남음. 2015학번부터 높아진 과목은 ‘R’ 표기 — 제20조①④⑥');
+      linesR.push('• 횟수·학점 제한: **재학 중 총 재수강 횟수·학점 상한 규정은 없어요.** 과목별 1회, 학기당 기본 신청학점 범위 내에서만 신청할 수 있어요. 계절학기 개설과목도 가능(보관성적 이관 전 과목은 불가). 필수과목 연속 F만 사유서 제출 시 1회 더 허용 — 2026 수강 및 학사안내 14·35.재수강');
+      linesR.push('• 복전·전과 반영: 복전은 학과 선발 공지의 **열람용 평균평점** 기준이며 재수강 후 높은 성적이 반영돼요(제20조①). 전과는 학업성적(평균평점-누적) 30% + 면접 70%이고, **캠퍼스 간 전과 1단계는 열람용 평균평점 순(재수강 전·후 성적 모두 포함)** — 2027 전과 모집요강 III.3.가·V.1');
+      linesR.push('• 자세한 카드: 🎯 준비·전략 탭 2️⃣ 재수강 필요량 · ROI');
+      return {text: linesR.join('\n'), meta: '근거: 내 성적 입력값 · 중앙대 학사운영규정 I 제20조(2026.3.27 개정) · 2026 수강 및 학사안내 14.재수강 · 2027 전과 모집요강'};
+    }
+
+    /* ---------- 5-2) 복전하면 몇 학점 들어야 해? ---------- */
+    if(intent === 'dblplan'){
+      var md = found || c.dbl || null;
+      if(!md) return {text:'복수전공 희망 학과를 먼저 골라 주세요. 🎓 내 학과 설정에서 선택할 수 있어요.', meta:'근거: 2026 다전공 이수 기준표'};
+      var dpA = dblPlanInfo(md);
+      var yD = state.entryYear;
+      var dtD = dblOf(md, yD);
+      var noReqD = !!md.approx || (dtD.req === 0 && dtD.elec === 0 && dtD.total > 0);
+      var totalD = noReqD ? dtD.total : (dtD.req + dtD.elec);
+      var linesD = [];
+      linesD.push('**' + shortMajor(md) + ' 복수전공 이수 학점** (2026 다전공 이수 기준표)');
+      if(noReqD){
+        linesD.push('• 대학 기준 **총 ' + fmtCr(totalD) + '학점** — 전공필수·전공선택 세부 기준은 학과 사무실 확인' + (dtD.base > 0 ? (' · 전공기초 ' + fmtCr(dtD.base) + '학점 별도(이수구분상 자유선택)') : ''));
+      } else {
+        linesD.push('• **전공필수 ' + fmtCr(dtD.req) + ' + 전공선택 ' + fmtCr(dtD.elec) + ' = 총 ' + fmtCr(totalD) + '학점**' + (dtD.base > 0 ? (' · 전공기초 ' + fmtCr(dtD.base) + '학점 별도(이수구분상 자유선택 분류 — 지정 전기 여부는 학과 확인)') : ''));
+      }
+      linesD.push('• 3학점 과목 기준 약 **' + Math.ceil(totalD/3) + '과목**');
+      if(dpA && dpA.isSel && dpA.have > 0){
+        linesD.push('• 이미 이수한 복전 학점 **' + fmtCr(dpA.have) + '학점** (전필 ' + fmtCr(dpA.haveReq) + ' · 전선 ' + fmtCr(dpA.haveElec) + ') → **남은 ' + fmtCr(dpA.rem) + '학점**' + (dpA.remBase > 0 && dpA.base > 0 ? (' (전공기초 ' + fmtCr(dpA.remBase) + '학점은 별도)') : ''));
+      } else if(dpA && !dpA.isSel){
+        linesD.push('• 지금 1지망은 ' + shortMajor(c.dbl) + ' — 이 학과를 1지망으로 바꾸면 내가 이수한 복전 학점까지 차감해 드려요.');
+      } else if(dpA){
+        linesD.push('• 아직 이수한 복전 학점이 없어요 → **남은 ' + fmtCr(dpA.rem) + '학점**');
+      }
+      var R0 = remainingSemesters();
+      var remForSem = (dpA && dpA.isSel) ? dpA.rem : totalD;
+      if(R0 > 0 && remForSem > 0){
+        var perD = Math.round((remForSem / R0) * 10) / 10;
+        var perC = Math.round((remForSem / R0) / 3 * 10) / 10;
+        var maxL = c.totalNeed >= 140 ? 20 : 19;
+        var maxLB = c.totalNeed >= 140 ? 23 : 22;
+        var semTxt = '• 남은 **' + R0 + '학기**(' + nextSemLabel() + '~4학년 2학기) 기준 **학기당 복전 약 ' + perD + '학점(3학점 과목 약 ' + perC + '과목)**';
+        var isSelD = !!(dpA && dpA.isSel);
+        if(isSelD){
+          var otherD = dpA.perOther != null ? Math.round(dpA.perOther * 10) / 10 : 0;
+          var totD = dpA.perTotal != null ? Math.round(dpA.perTotal * 10) / 10 : null;
+          if(otherD > 0) semTxt += ' + 주전공·교양 약 ' + otherD + '학점';
+          if(totD != null) semTxt += ' = 학기당 약 **' + totD + '학점**';
+        }
+        semTxt += ' (기본 최대 ' + maxL + '학점, 직전 평점 4.00 이상 시 ' + maxLB + '학점)';
+        linesD.push(semTxt);
+        if(isSelD && dpA.perTotal != null && dpA.perTotal > maxLB + 0.01) linesD.push('• ⚠️ 학기당 필요 학점이 최대(' + maxLB + ')를 넘어요 — 계절학기나 초과 학기(5학년)를 고려해야 해요.');
+        else if(isSelD && dpA.perTotal != null && dpA.perTotal > maxL + 0.01) linesD.push('• ⚠️ 학기당 필요 학점이 기본 최대(' + maxL + ')를 넘어요 — 매 학기 직전 평점 4.00 이상 유지가 필요해요.');
+        else if(isSelD) linesD.push('• ✓ 남은 학기 안에 기본 최대 수강학점 이내로 짤 수 있어요.');
+        else linesD.push('• 기본 최대 ' + maxL + '학점 이내인지 주전공·교양 부담과 함께 확인하세요.');
+      }
+      linesD.push('• 학기별 배분은 🎯 준비·전략 탭 ③ 복전 학점 플랜 · 3️⃣ 남은 학기 학점 배분 로드맵에서 볼 수 있어요.');
+      return {text: linesD.join('\n'), meta: '근거: 2026 다전공 이수 기준표 (대학·학과별 복수전공 이수학점) · 내 성적 입력값 · 2026 수강 및 학사안내'};
     }
 
     /* ---------- 6) 졸업·남은 학기 로드맵 ---------- */
