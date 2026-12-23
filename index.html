@@ -328,6 +328,59 @@
   .aban-ex small{flex:none; font-size:10.5px}
   .aban-fold summary{font-size:12.5px}
 
+  /* ---------- 🔁 재수강 과목 직접 선택 (실시간 예상 반영) ---------- */
+  .rt-pick{background:var(--card); border-radius:14px; padding:11px 12px; margin:0 0 8px}
+  .rt-pick-head{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px}
+  .rt-pick-head b{font-size:12.5px; font-weight:800; letter-spacing:-.01em}
+  .rt-pills{display:flex; gap:4px}
+  .rt-pill{font-size:10.5px; font-weight:800; padding:6px 8px; border-radius:999px; background:var(--card2); color:var(--muted); border:1px solid transparent; min-height:28px; white-space:nowrap}
+  .rt-pill.on{background:var(--blue-soft); color:var(--blue-ink); border-color:var(--blue)}
+  .rt-pill:active{transform:scale(.97)}
+  .rt-sim{border-radius:12px; background:var(--card2); padding:9px 11px; margin:0 0 8px}
+  .rt-sim.on{background:var(--blue-soft)}
+  .rt-main .lb{display:block; font-size:10.5px; font-weight:800; color:var(--muted)}
+  .rt-sim.on .rt-main .lb{color:var(--blue-ink)}
+  .rt-gpa{display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; margin-top:1px}
+  .rt-gpa span{font-size:15px; font-weight:800; color:var(--muted)}
+  .rt-gpa i{font-style:normal; color:var(--muted); font-size:11px}
+  .rt-gpa b{font-size:22px; font-weight:800; letter-spacing:-.03em; color:var(--ink)}
+  .rt-sim.on .rt-gpa b{color:var(--blue-ink)}
+  .rt-gpa em{font-style:normal; font-size:11.5px; font-weight:800; color:var(--muted)}
+  .rt-gpa em.up{color:var(--green)}
+  .rt-gpa small{font-size:10px; font-weight:700; color:var(--muted)}
+  .rt-hit{display:inline-block; margin-top:3px; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:999px}
+  .rt-hit.ok{background:var(--green-soft); color:var(--green)}
+  .rt-hit.bad{background:var(--amber-soft); color:var(--amber)}
+  .rt-sub{display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:5px; font-size:10.5px; color:var(--muted); font-weight:700}
+  .rt-sub b{color:var(--ink); font-weight:800}
+  .rt-ops{display:flex; gap:6px; align-items:center; margin:0 0 7px}
+  .rt-ops .aban-btn{flex:none; padding:7px 11px; min-height:32px}
+  .rt-selinfo{margin-left:auto; font-size:10.5px; font-weight:800; color:var(--blue-ink); white-space:nowrap}
+  .rt-list{display:flex; flex-direction:column; gap:5px}
+  .rt-row{display:flex; align-items:center; gap:8px; padding:7px 8px 7px 10px; border-radius:11px; background:var(--card2); border:1px solid transparent}
+  .rt-row.on{border-color:var(--blue); background:var(--blue-soft)}
+  .rt-nm{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+  .rt-nm b{font-size:12px; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .rt-nm small{font-size:10px; color:var(--muted); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .rt-row .aban-pill{flex:none}
+  .rt-hint{margin:6px 2px 0; font-size:10.5px; color:var(--muted); line-height:1.45; word-break:keep-all}
+  .rc-auto-fold{margin-top:8px; border-top:1px solid var(--line); padding-top:8px}
+  .rc-auto-fold > summary{font-size:11.5px; font-weight:800; color:var(--muted); cursor:pointer; padding:4px 0; list-style:none}
+  .rc-auto-fold > summary::-webkit-details-marker{display:none}
+  .rc-auto-fold > summary::before{content:'▸ '; font-size:11px}
+  .rc-auto-fold[open] > summary::before{content:'▾ '}
+  .dash-sim{margin:9px 0 0; background:var(--blue-soft); border-radius:12px; padding:9px 11px; font-size:11.5px; line-height:1.55; color:var(--blue-ink); font-weight:700; word-break:keep-all}
+  .dash-sim b{font-weight:800; color:var(--ink)}
+  .dash-sim small{display:block; margin-top:2px; font-size:10.5px; color:var(--blue-ink); font-weight:600}
+  .vh-sim{margin-top:7px; background:var(--card); border-radius:10px; padding:7px 10px; font-size:11.5px; font-weight:700; color:var(--blue-ink); line-height:1.45; word-break:keep-all}
+  .vh-sim b{font-weight:800; color:var(--ink)}
+  .vh-sim .ok{color:var(--green)} .vh-sim .bad{color:var(--red)}
+  .c-retake.plan{background:var(--blue-soft); color:var(--blue-ink)}
+  .c-note.plan{color:var(--blue-ink)}
+  .prep-sim{color:var(--blue-ink)}
+  .prep-sim b{font-weight:800; color:var(--ink)}
+  .prep-sim .ok{color:var(--green)} .prep-sim .bad{color:var(--red)}
+
   /* ---------- mobile 390 ---------- */
   @media (max-width:600px){
     .app{padding:0 12px calc(72px + env(safe-area-inset-bottom))}
@@ -1017,7 +1070,7 @@
           <p>· 평균평점 = {(과목별 평점 × 학점)의 합} ÷ 총 수강신청 학점(P/NP 제외), <b>소수 셋째 자리에서 버림</b> (예: 3.849 → 3.84) — 중앙대 학사운영규정 I 제40조</p>
           <p>· 백분위 환산 = 55 + 평균평점 × 10 — 2023.9.19. 개정 환산식</p>
           <p>· 재수강: 성적 <b>C+ 이하</b> 과목(C+~F), <b>과목별 1회</b>, 매 학기 기본 신청학점 범위 내 신청. 재수강 성적은 <b>최고 A(4.0)</b>까지(2022.3.14. 개정, 입학년도 구분 없음). 기존·재수강 중 높은 성적만 인정(동일하면 기존), 낮은 성적은 졸업학점 계산 시 제외·성적증명서 미기재(학적부에는 남음), 2015학번부터 ‘R’ 표기. 재학 중 총 재수강 횟수·학점 상한 규정은 없음. 계절학기 개설과목도 가능(보관성적 이관 전 과목 불가), 필수과목 연속 F는 사유서로 1회 추가 허용 — 학사운영규정 I 제20조 · 2026 수강 및 학사안내 14·35.재수강</p>
-          <p>· 재수강 필요량 계산: C+ 이하 과목을 A(4.0)로 재수강했을 때의 누적 평점(소수 셋째 자리 버림)을 최신 공개컷 또는 수기 추정컷과 비교한 참고 시뮬레이션. 3초 입력만 한 경우에는 C+/C0/D+/D/F 3학점 과목을 A로 바꾼다고 가정해요.</p>
+          <p>· 재수강 필요량 계산: C+ 이하 과목을 재수강했을 때의 누적 평점(소수 셋째 자리 버림)을 최신 공개컷 또는 수기 추정컷과 비교한 참고 시뮬레이션. 기본 목표 성적 A(4.0), 카드에서 B+(3.5)·B0(3.0)으로 바꿀 수 있어요. 재수강 과목을 직접 고르면 평점·취득학점·졸업인정학점(교양 45학점 상한 재계산)이 실시간으로 다시 계산돼요(실제 입력 성적은 그대로). 3초 입력만 한 경우에는 C+/C0/D+/D/F 3학점 과목을 목표 성적으로 바꾼다고 가정해요.</p>
           <p>· 복수전공의 전공기초 과목은 이수구분상 ‘자유선택’으로 분류 (학과 지정 전기 이수 여부는 별도 확인)</p>
           <p>· 교필·핵심교양·선택교양을 합친 교양은 최대 45학점까지만 졸업학점으로 인정하며, 초과분은 졸업학점에서 감산</p>
           <p>· <b>CAU세미나(1)·(2)는 0학점 P/NP 필수과목</b> — 이수 여부는 졸업사정 체크리스트에서 확인하고, 평점·졸업학점에는 산입하지 않음 (2016학번부터 신입생 필수, 편입생 제외)</p>
@@ -1361,7 +1414,9 @@
     '전공선택\t전공선택과목2\t3\tB',
     '복전전기\t복수전공기초과목\t3\tB+',
     '복전전필\t복수전공필수과목\t3\tA',
-    '복전전선\t복수전공선택과목\t3\tA+'
+    '복전전선\t복수전공선택과목\t3\tA+',
+    '전공선택\t전공선택과목3\t3\tC+',
+    '자유선택\t자유선택과목\t3\tF'
   ].join('\n');
 
   /* ============================================================
@@ -1374,6 +1429,7 @@
       entryYear: 2026,
       abandonSel: [],
       abandonRetakeSel: [],
+      retakeTargetGrade: 'A',
       abandonOpen: false,
       retakeOpen: false,
       abandonUsed: false,
@@ -1433,6 +1489,7 @@
       d.target = Object.assign({scope:'total', gpa:4.0, credits:18}, d.target||{});
       d.abandonSel = Array.isArray(d.abandonSel) ? d.abandonSel.filter(function(x){ return typeof x === 'string'; }) : [];
       d.abandonRetakeSel = Array.isArray(d.abandonRetakeSel) ? d.abandonRetakeSel.filter(function(x){ return typeof x === 'string'; }) : [];
+      d.retakeTargetGrade = retakeTargetKey(d.retakeTargetGrade);
       d.abandonOpen = !!d.abandonOpen;
       d.retakeOpen = !!d.retakeOpen;
       d.abandonUsed = !!d.abandonUsed;
@@ -2577,6 +2634,16 @@
       '<span class="s-sub">'+sub+'</span></div>';
   }
 
+  function dashSimHTML(){
+    var sim = retakeSimLive(null);
+    if(!sim || !sim.active) return '';
+    var cur = sim.cur, after = sim.after;
+    return '<div class="dash-sim">🔁 <b>재수강 반영 시(예상)</b> — 평점 <b>' + fmtGpa(cur.gpa) + ' → ' + fmtGpa(after.gpa) + '</b>' +
+      (after.delta != null ? ' (' + (after.delta > 0 ? '+' : '') + after.delta.toFixed(2) + ')' : '') +
+      ' · 취득학점 ' + fmtCr(cur.earned) + ' → <b>' + fmtCr(after.earned) + '학점</b>' +
+      ' · 졸업인정 ' + fmtCr(cur.gradCredit) + ' → <b>' + fmtCr(after.gradCredit) + '학점</b>' +
+      '<small>선택 ' + sim.count + '과목(' + fmtCr(sim.totalCr) + '학점) · 재수강 목표 ' + esc(sim.target.label) + ' 기준 — 위 실제 평점·학점은 그대로예요</small></div>';
+  }
   function renderDash(){
     var d = derived;
     var isT = d.crit.mode === 'transfer';
@@ -2603,6 +2670,7 @@
         dblCard +
         statCard('교필 평점', d.gpaLib, libSub) +
       '</div>' +
+      dashSimHTML() +
       '<p class="dash-foot">'+foot+'</p>';
   }
 
@@ -2632,6 +2700,8 @@
     } else {
       tSub = '취득 '+fmtCr(d.rawEarned)+'학점 그대로 인정 · 졸업까지 <b>'+fmtCr(Math.max(0, c.totalNeed - d.gradCredit))+'학점</b> 남음';
     }
+    var simP = retakeSimLive(null);
+    if(simP.active) tSub += '<br>🔁 재수강 반영 시(예상) 취득 '+fmtCr(simP.after.earned)+'학점 · 졸업인정 <b>'+fmtCr(simP.after.gradCredit)+'학점</b>'+(simP.after.delta != null ? (' (평점 '+(simP.after.delta>0?'+':'')+simP.after.delta.toFixed(2)+')') : '');
     html += progRow('총 졸업학점', d.gradCredit, c.totalNeed, tSub, {warn: d.libExcess>0});
 
     // 2. 주전공
@@ -2690,6 +2760,8 @@
     } else {
       tSub = '취득 '+fmtCr(d.rawEarned)+'학점 그대로 인정 · 졸업까지 <b>'+fmtCr(Math.max(0, c.totalNeed - d.gradCredit))+'학점</b> 남음';
     }
+    var simP = retakeSimLive(null);
+    if(simP.active) tSub += '<br>🔁 재수강 반영 시(예상) 취득 '+fmtCr(simP.after.earned)+'학점 · 졸업인정 <b>'+fmtCr(simP.after.gradCredit)+'학점</b>'+(simP.after.delta != null ? (' (평점 '+(simP.after.delta>0?'+':'')+simP.after.delta.toFixed(2)+')') : '');
     html += progRow('총 졸업학점', d.gradCredit, c.totalNeed, tSub, {warn: d.libExcess>0});
 
     if(c.curriculum){
@@ -3331,18 +3403,25 @@
     var s2h = '';
     if(pl.candidates.length > 0 || state.hasRetake){
       var rb = retakeBrief(pl);
+      var rSim = retakeSimLive(pl.target ? pl.target.gpa : null);
+      var gS = retakeTargetShort(pl.targetGrade);
       var rSum = '2️⃣ 재수강 필요량';
-      if(rb){
+      if(rSim.active){
+        rSum += ' — 선택 ' + rSim.count + '과목(' + gS + ') → ' + fmtGpa(rSim.after.gpa);
+        if(rSim.after.delta != null) rSum += ' (' + (rSim.after.delta > 0 ? '+' : '') + rSim.after.delta.toFixed(2) + ')';
+        if(pl.target && rSim.after.gpa != null) rSum += (rSim.after.gpa + 1e-9 >= pl.target.gpa ? ' ✓ 도달' : ' (' + Math.max(0, Math.round((pl.target.gpa - rSim.after.gpa)*100)/100).toFixed(2) + ' 부족)');
+        if(rSim.after.earned !== rSim.cur.earned) rSum += ' · 취득 ' + fmtCr(rSim.cur.earned) + '→' + fmtCr(rSim.after.earned) + '학점';
+      } else if(rb){
         if(pl.target && pl.already) rSum += ' — 이미 목표 이상 ✓';
-        else if(pl.target && pl.reachK) rSum += ' — 상위 ' + rb.topK + '과목 A → ' + fmtGpa(pl.reachGpa) + ' 목표 도달';
-        else if(pl.target) rSum += ' — 전부 A → 최대 ' + fmtGpa(pl.maxGpa) + ' (' + pl.shortGap.toFixed(2) + ' 부족)';
+        else if(pl.target && pl.reachK) rSum += ' — 상위 ' + rb.topK + '과목 ' + gS + ' → ' + fmtGpa(pl.reachGpa) + ' 목표 도달';
+        else if(pl.target) rSum += ' — 전부 ' + gS + ' → 최대 ' + fmtGpa(pl.maxGpa) + ' (' + pl.shortGap.toFixed(2) + ' 부족)';
         else rSum += ' — C+ 이하 ' + rb.cN + '과목(' + fmtCr(pl.totalCr) + '학점)';
       }
       s2h = '<details class="strat-fold"' + (state.retakeOpen ? ' open' : '') + '><summary data-act="retake-fold">' + esc(rSum) + '</summary>' +
         '<div class="strat-item">' + retakeCardHTML(pl, {mode:'double'}) + '</div></details>';
     } else {
       s2h = '<details class="strat-fold"><summary>2️⃣ 재수강 필요량 · ROI — 재수강 예정 과목 없음</summary>' +
-        '<div class="strat-item"><p class="muted">C+ 이하 과목이 입력되면 몇 과목을 A로 재수강해야 목표 커트라인에 도달하는지 자동으로 계산돼요. 재수강 예정 과목이 있으면 아래를 켜 주세요.</p>' +
+        '<div class="strat-item"><p class="muted">C+ 이하 과목이 입력되면 몇 과목을 ' + retakeTargetShort() + '로 재수강해야 목표 커트라인에 도달하는지 자동으로 계산돼요. 재수강 예정 과목이 있으면 아래를 켜 주세요.</p>' +
         '<label class="inline-check"><input type="checkbox" data-retake-flag' + (state.hasRetake ? ' checked' : '') + '> 재수강 예정 과목 있음 (C+ 이하)</label></div></details>';
     }
 
@@ -3541,8 +3620,14 @@
     var s4 = '';
     if(plT.candidates.length > 0 || state.hasRetake){
       var rbT = retakeBrief(plT);
+      var rSimT = retakeSimLive(null);
+      var gST = retakeTargetShort(plT.targetGrade);
       var rSumT = '4️⃣ 재수강 필요량';
-      if(rbT) rSumT += ' — C+ 이하 ' + rbT.cN + '과목(' + fmtCr(plT.totalCr) + '학점)';
+      if(rSimT.active){
+        rSumT += ' — 선택 ' + rSimT.count + '과목(' + gST + ') → ' + fmtGpa(rSimT.after.gpa);
+        if(rSimT.after.delta != null) rSumT += ' (' + (rSimT.after.delta > 0 ? '+' : '') + rSimT.after.delta.toFixed(2) + ')';
+        if(rSimT.after.earned !== rSimT.cur.earned) rSumT += ' · 취득 ' + fmtCr(rSimT.cur.earned) + '→' + fmtCr(rSimT.after.earned) + '학점';
+      } else if(rbT) rSumT += ' — C+ 이하 ' + rbT.cN + '과목(' + fmtCr(plT.totalCr) + '학점)';
       s4 = '<details class="strat-fold"' + (state.retakeOpen ? ' open' : '') + '><summary data-act="retake-fold">' + esc(rSumT) + '</summary>' +
         '<div class="strat-item">' + retakeCardHTML(plT, {mode:'transfer'}) +
         '<p class="muted">재수강 후 높은 성적은 누적 평균평점에 반영되고, 캠퍼스 간 전과 1단계는 열람용 평균평점 순 선발(재수강 전·후 성적 모두 포함) — 2027 전과 모집요강 III.3.가</p></div></details>';
@@ -4045,7 +4130,24 @@
      ============================================================ */
   var ABANDON_MAX_CR = 6;
   var ABANDON_MIN_SEM = 7;
-  var RETAKE_SIM_PTS = 4.0; // 재수강 시뮬레이션 목표 성적 상한 A(4.0) — 학사운영규정 제20조
+  /* 재수강 시뮬레이션 목표 성적 (규정상 최고 A(4.0) — 사용자가 B+/B0로 바꿔 시뮬레이션 가능) */
+  var RETAKE_TARGETS = [
+    { key:'A',  label:'A (4.0)',  grade:'A',  pts:4.0, pts2:8 },
+    { key:'B+', label:'B+ (3.5)', grade:'B+', pts:3.5, pts2:7 },
+    { key:'B',  label:'B0 (3.0)', grade:'B',  pts:3.0, pts2:6 }
+  ];
+  function retakeTargetKey(v){
+    var k = (v != null) ? v : state.retakeTargetGrade;
+    if(k && typeof k === 'object') k = k.key || k.grade || '';
+    if(k === 'B0') k = 'B';
+    return (k === 'B+' || k === 'B') ? k : 'A';
+  }
+  function retakeTargetInfo(v){
+    var k = retakeTargetKey(v);
+    for(var i=0;i<RETAKE_TARGETS.length;i++){ if(RETAKE_TARGETS[i].key === k) return RETAKE_TARGETS[i]; }
+    return RETAKE_TARGETS[0];
+  }
+  function retakeTargetShort(v){ var t = retakeTargetInfo(v); return t.grade === 'B' ? 'B0' : t.grade; }
   function abandonNormName(s){ return String(s||'').replace(/\s+/g,'').toLowerCase().replace(/[()\[\]\-_·.,:]/g,''); }
   function abandonIsCommonReqName(name){
     var n = abandonNormName(name);
@@ -4116,6 +4218,43 @@
     var onlyRt = mk(bS2 + tS2, bDen, curEarned + tEarn, curLib + tLib);
     var both = mk(bS2 - rS2 + tS2, bDen - rDen, curEarned - rEarn + tEarn, curLib - rLib + tLib);
     return {cur: cur, onlyAb: onlyAb, onlyRt: onlyRt, both: both};
+  }
+
+  /* 순수 계산 — 고른 재수강 과목만 반영한 예상 평점·취득학점·졸업인정학점 (목표 성적 A/B+/B0)
+     cur: { gpa, s2, den, earned, lib, libMax, gradCredit }
+     sel: [{ pts, credits, earned, isLib }] · target: { pts2 }
+     평점은 소수 셋째 자리 버림, 재수강은 den 유지·F→이수학점 취득·교양 45학점 상한 재계산 */
+  function retakeSimCalc(cur, sel, target){
+    cur = cur || {}; sel = Array.isArray(sel) ? sel : [];
+    var pts2 = (target && target.pts2 != null) ? Number(target.pts2) : 8;
+    function gpaOf(s2, den){
+      var denom = Math.round(2*den);
+      if(denom <= 0) return null;
+      return Math.floor((s2*100)/denom)/100;
+    }
+    var curS2 = Number(cur.s2) || 0, curDen = Number(cur.den) || 0;
+    var curGpa = (cur.gpa != null) ? cur.gpa : gpaOf(curS2, curDen);
+    var curEarned = Number(cur.earned) || 0, curLib = Number(cur.lib) || 0;
+    var libMax = (cur.libMax == null) ? 45 : cur.libMax;
+    var curGrad = (cur.gradCredit != null) ? cur.gradCredit : Math.max(0, curEarned - Math.max(0, curLib - libMax));
+    var gS2 = 0, gEarn = 0, gLib = 0;
+    sel.forEach(function(x){
+      if(!x) return;
+      var oldP2 = Math.round((Number(x.pts) || 0) * 2);
+      var cr = Number(x.credits) || 0;
+      if(pts2 > oldP2) gS2 += (pts2 - oldP2) * cr;
+      var oe = Number(x.earned) || 0;
+      if(cr > oe){ gEarn += cr - oe; if(x.isLib) gLib += cr - oe; }
+    });
+    var s2 = curS2 + gS2, den = curDen, earned = curEarned + gEarn, lib = curLib + gLib;
+    var gpa = gpaOf(s2, den);
+    var gradCredit = Math.max(0, earned - Math.max(0, lib - libMax));
+    return {
+      cur: { gpa: curGpa, den: curDen, earned: curEarned, gradCredit: curGrad },
+      after: { gpa: gpa, den: den, earned: earned, gradCredit: gradCredit,
+        delta: (curGpa != null && gpa != null) ? Math.round((gpa - curGpa) * 100) / 100 : null },
+      gainS2: gS2, gainEarned: gEarn, gainLib: gLib, pts2: pts2
+    };
   }
 
   function abandonRecommend(pl){
@@ -4215,7 +4354,7 @@
       if((cc._orig || cc.cat) === 'liberal') remLib += (cc._earned || 0);
     });
     var rtGainS2 = 0, rtGainEarned = 0, rtGainLib = 0;
-    var newPts2 = Math.round(RETAKE_SIM_PTS * 2); // A(4.0) → 8
+    var newPts2 = retakeTargetInfo().pts2; // 목표 성적 A(4.0)→8 · B+(3.5)→7 · B0(3.0)→6
     retakeRows.forEach(function(r){
       var cc = list[r.idx];
       if(!cc || cc._pts == null) return;
@@ -4238,6 +4377,7 @@
       rows: rows, okRows: okRows, badRows: badRows, canRetakeRows: canRetakeRows, byId: byId,
       selIds: resolved.ab, selectedRows: selectedRows, usedCr: resolved.usedCr, maxCr: ABANDON_MAX_CR, remainCr: Math.max(0, ABANDON_MAX_CR - resolved.usedCr),
       dropped: resolved.abDropped, retakeIds: resolved.rt, retakeRows: retakeRows, retakeDropped: resolved.rtDropped,
+      retakeTarget: retakeTargetInfo(),
       hasList: list.length > 0,
       before: { gpa: before.gpa, den: before.den || 0, s2: before.s2 || 0, earned: d.rawEarned || 0, gradCredit: d.gradCredit || 0, lib: rawLib, libMax: libMax },
       after: after, sim: sim,
@@ -4320,7 +4460,8 @@
       '</div>';
     h += '<p class="aban-meta">취득 ' + fmtCr(sim.cur.earned) + ' → 포기 ' + fmtCr(sim.onlyAb.earned) + ' · 재수강 ' + fmtCr(sim.onlyRt.earned) + ' · 동시 ' + fmtCr(sim.both.earned) + '<br>' +
       '졸업인정 ' + fmtCr(sim.cur.gradCredit) + ' → 포기 ' + fmtCr(sim.onlyAb.gradCredit) + ' · 재수강 ' + fmtCr(sim.onlyRt.gradCredit) + ' · 동시 ' + fmtCr(sim.both.gradCredit) +
-      (tgt != null ? '<br>목표 ' + fmtGpa(tgt) + (tgtObj.kind === 'est' ? ' (수기 추정)' : '') + ' — 도달 시 ✓' : '') + '</p>';
+      (tgt != null ? '<br>목표 ' + fmtGpa(tgt) + (tgtObj.kind === 'est' ? ' (수기 추정)' : '') + ' — 도달 시 ✓' : '') +
+      '<br>재수강 목표 ' + esc((pl.retakeTarget || retakeTargetInfo()).label) + ' 기준 — 아래 재수강 선택·목표는 재수강 카드와 실시간 동기화' + '</p>';
     h += '<div class="aban-btns">' +
       '<button type="button" class="aban-btn pri" data-act="aban-recommend">추천 조합</button>' +
       '<button type="button" class="aban-btn" data-act="abandon-clear">초기화</button></div>';
@@ -4381,6 +4522,7 @@
   function retakePlan(m){
     var d = derived, g = d.gpaTotal;
     var isT = d.crit.mode === 'transfer';
+    var tgt = retakeTargetInfo();
     var mm = m || (isT ? null : d.crit.dbl) || null;
     var target = null;
     if(!isT && mm && !mm.approx){
@@ -4395,14 +4537,14 @@
         }
       }
     }
-    var res = {gpa:null, den:0, s2:0, target:target, major:mm, empty:true, steps:[], candidates:[], assump:[], isT:isT, already:false, reachK:0, nCourses3:0};
+    var res = {gpa:null, den:0, s2:0, target:target, major:mm, empty:true, steps:[], candidates:[], assump:[], isT:isT, already:false, reachK:0, nCourses3:0, targetGrade:tgt};
     if(g.gpa == null || g.den <= 0) return res;
     res.empty = false; res.gpa = g.gpa; res.den = g.den; res.s2 = g.s2;
     var cand = [];
     d.list.forEach(function(x){
-      if(!x._inc || x._pts == null || x._cau) return;
+      if(!x._inc || x._pts == null || x._cau || x.retake) return;
       if(x._pts <= 2.5 && x.credits > 0){
-        cand.push({name:x.name||'(과목명 없음)', grade:x._grade, credits:x.credits, sem:x.sem, pts:x._pts, gainS2:(8 - Math.round(x._pts*2)) * x.credits});
+        cand.push({id:x.id, name:x.name||'(과목명 없음)', grade:x._grade, credits:x.credits, sem:x.sem, pts:x._pts, gainS2:(tgt.pts2 - Math.round(x._pts*2)) * x.credits});
       }
     });
     cand.sort(function(a,b){ return b.gainS2 - a.gainS2 || b.credits - a.credits; });
@@ -4442,7 +4584,7 @@
     var nMax = Math.floor(g.den/3);
     res.nCourses3 = nMax;
     [['C+',2.5],['C',2.0],['D+',1.5],['D',1.0],['F',0.0]].forEach(function(gr){
-      var perS2 = (8 - Math.round(gr[1]*2)) * 3;
+      var perS2 = (tgt.pts2 - Math.round(gr[1]*2)) * 3;
       var perGain = perS2 / (2 * g.den);
       var maxG = nMax > 0 ? gpaFloorOf(g.s2 + nMax*perS2, g.den) : g.gpa;
       var needK = null, needGpa = null, needS2 = 0;
@@ -4456,6 +4598,63 @@
     });
     return res;
   }
+  function retakeAbandonedSet(){
+    var set = {};
+    try{
+      var ap = abandonPlan();
+      (ap.selIds || []).forEach(function(id){ set[id] = 1; });
+    }catch(e){}
+    return set;
+  }
+  /* 지금 고른 재수강 과목(state.abandonRetakeSel) + 목표 성적을 현재 성적에 반영한 실시간 예상치 */
+  function retakeSimLive(cutGpa){
+    var d = derived;
+    var target = retakeTargetInfo();
+    var abSet = retakeAbandonedSet();
+    var byId = {};
+    ((d && d.list) || []).forEach(function(c){ byId[c.id] = c; });
+    var rows = [], seen = {};
+    var raw = Array.isArray(state.abandonRetakeSel) ? state.abandonRetakeSel : [];
+    raw.forEach(function(id){
+      if(seen[id] || abSet[id]) return;
+      var c = byId[id];
+      if(!c || c._cau || !c._inc || c._pts == null || c.retake || c._pts > 2.5 || !(c.credits > 0)) return;
+      seen[id] = 1;
+      rows.push({ id:id, name:c.name || '(과목명 없음)', grade:c._grade, credits:c.credits, sem:c.sem,
+        pts:c._pts, earned:c._earned || 0, isLib:((c._orig || c.cat) === 'liberal') });
+    });
+    var cur = d ? {
+      gpa: d.gpaTotal.gpa, s2: d.gpaTotal.s2, den: d.gpaTotal.den,
+      earned: d.rawEarned || 0, lib: (d.cats && d.cats.liberal) || 0,
+      libMax: (d.crit && d.crit.libMax) || 45, gradCredit: d.gradCredit || 0
+    } : { gpa:null, s2:0, den:0, earned:0, lib:0, libMax:45, gradCredit:0 };
+    var sim = retakeSimCalc(cur, rows, target);
+    sim.active = rows.length > 0;
+    sim.count = rows.length;
+    sim.totalCr = 0; rows.forEach(function(r){ sim.totalCr += r.credits; });
+    sim.rows = rows;
+    sim.target = target;
+    sim.cutGpa = (cutGpa != null) ? cutGpa : null;
+    if(cutGpa != null && sim.after.gpa != null){
+      sim.hit = sim.after.gpa + 1e-9 >= cutGpa;
+      sim.gap = Math.max(0, Math.round((cutGpa - sim.after.gpa) * 100) / 100);
+    }
+    return sim;
+  }
+  /* 한 줄 예상치 문구 (hero·① 카드·판정 카드 공용) — 선택 없으면 빈 문자열 */
+  function retakeSimLineText(sim, cutGpa){
+    if(!sim || !sim.active || sim.after.gpa == null) return '';
+    if(cutGpa === undefined) cutGpa = sim.cutGpa;
+    var h = '재수강 반영 시 <b>' + fmtGpa(sim.after.gpa) + '</b>';
+    if(sim.after.delta != null) h += ' <small>(' + (sim.after.delta > 0 ? '+' : '') + sim.after.delta.toFixed(2) + ')</small>';
+    if(cutGpa != null){
+      var hit = sim.after.gpa + 1e-9 >= cutGpa;
+      var gap = Math.max(0, Math.round((cutGpa - sim.after.gpa) * 100) / 100);
+      h += hit ? ' · 목표 ' + fmtGpa(cutGpa) + ' <b class="ok">✓ 도달</b>' : ' · 목표 ' + fmtGpa(cutGpa) + '까지 <b class="bad">' + gap.toFixed(2) + ' 부족</b>';
+    }
+    if(sim.after.earned !== sim.cur.earned) h += ' · 취득 ' + fmtCr(sim.cur.earned) + '→' + fmtCr(sim.after.earned) + '학점';
+    return h;
+  }
   function needNewText(pl){
     if(pl.needNewCr != null) return '새 과목 A(4.0) 기준 약 ' + fmtCr(pl.needNewCr) + '학점(약 ' + pl.needNewCourses + '과목)을 더 채워야 해요';
     if(pl.needNewCrAPlus != null) return '새 과목을 A+(4.5)로 받는다면 약 ' + fmtCr(pl.needNewCrAPlus) + '학점(약 ' + pl.needNewCoursesAPlus + '과목)이 더 필요해요';
@@ -4467,16 +4666,18 @@
   function retakeAssumpHTML(pl){
     if(!pl || pl.empty) return '';
     var t = pl.target, h = '';
+    var gS = retakeTargetShort(pl.targetGrade);
+    var gL = retakeTargetInfo(pl.targetGrade).label;
     if(!pl.steps.length){
       var a0 = pl.assump[0];
       if(t && a0){
-        h += '<p class="rc-headline">입력된 C+ 이하 과목은 없어서 평균 가정으로 계산했어요. 현재 평점 <b>' + fmtGpa(pl.gpa) + '</b>(' + fmtCr(pl.den) + '학점) 기준 <b>C+ 3학점을 A로</b> 바꾸면 과목당 <b>+' + a0.perGain.toFixed(3) + '</b>' +
+        h += '<p class="rc-headline">입력된 C+ 이하 과목은 없어서 평균 가정으로 계산했어요. 현재 평점 <b>' + fmtGpa(pl.gpa) + '</b>(' + fmtCr(pl.den) + '학점) 기준 <b>C+ 3학점을 ' + esc(gS) + '로</b> 바꾸면 과목당 <b>+' + a0.perGain.toFixed(3) + '</b>' +
           (a0.needK != null ? (' — 목표 ' + fmtGpa(t.gpa) + '까지 <b class="hl">약 ' + a0.needK + '과목(' + fmtCr(a0.needK*3) + '학점)</b> 필요해요.') : (' — 전부 재수강해도 최대 ' + fmtGpa(a0.maxGpa) + '로 목표에 못 미쳐요(새 과목 필요).')) + '</p>';
       } else if(a0){
-        h += '<p class="rc-headline">입력된 C+ 이하 과목이 없어요. 평균 C+ 3학점을 A로 가정하면 과목당 <b>+' + a0.perGain.toFixed(3) + '</b> 상승해요.</p>';
+        h += '<p class="rc-headline">입력된 C+ 이하 과목이 없어요. 평균 C+ 3학점을 ' + esc(gS) + '로 가정하면 과목당 <b>+' + a0.perGain.toFixed(3) + '</b> 상승해요.</p>';
       }
     }
-    h += '<table class="plan-tbl rc-assume"><tr><th>평균 가정 (3학점 → A)</th><th>과목당 상승</th><th>' + (t ? ('목표 ' + fmtGpa(t.gpa) + '까지') : '최대') + '</th></tr>';
+    h += '<table class="plan-tbl rc-assume"><tr><th>평균 가정 (3학점 → ' + esc(gS) + ')</th><th>과목당 상승</th><th>' + (t ? ('목표 ' + fmtGpa(t.gpa) + '까지') : '최대') + '</th></tr>';
     pl.assump.forEach(function(a){
       var last;
       if(t){
@@ -4488,7 +4689,7 @@
       h += '<tr><td><b>' + a.grade + '</b> <em>평점 ' + a.gp.toFixed(1) + '</em></td><td>+' + a.perGain.toFixed(3) + '</td><td>' + last + '</td></tr>';
     });
     h += '</table>';
-    h += '<p class="muted">현재 평점 ' + fmtGpa(pl.gpa) + ' · 총 ' + fmtCr(pl.den) + '학점(3학점 과목 최대 ' + pl.nCourses3 + '과목 가정) 기준' + (t && t.kind === 'est' ? ' · 목표는 수기 추정 컷 기준' : '') + '. 과목별 자세히 넣기에서 C+ 이하 과목을 추가하면 실제 과목으로 정확히 계산해요.</p>';
+    h += '<p class="muted">현재 평점 ' + fmtGpa(pl.gpa) + ' · 총 ' + fmtCr(pl.den) + '학점(3학점 과목 최대 ' + pl.nCourses3 + '과목 가정) 기준 · 목표 성적 ' + esc(gL) + (t && t.kind === 'est' ? ' · 목표 컷은 수기 추정' : '') + '. 과목별 자세히 넣기에서 C+ 이하 과목을 추가하면 실제 과목으로 정확히 계산해요.</p>';
     return h;
   }
   function retakeCardHTML(pl, opts){
@@ -4506,46 +4707,101 @@
       html += retakeRulesHTML();
       return html;
     }
+    var tgt = retakeTargetInfo(pl.targetGrade);
+    var gS = retakeTargetShort(pl.targetGrade);
+    var sim = retakeSimLive(t ? t.gpa : null);
+    var hasCand = pl.candidates.length > 0;
+
+    /* ① 재수강 과목 직접 선택 — 누르는 즉시 예상 평점·취득학점·졸업인정학점이 실시간으로 바뀜 */
+    if(hasCand){
+      var abSet = retakeAbandonedSet();
+      html += '<div class="rt-pick">';
+      html += '<div class="rt-pick-head"><b>🔁 재수강 과목 직접 선택</b>' +
+        '<div class="rt-pills" role="group" aria-label="재수강 목표 성적">' +
+        RETAKE_TARGETS.map(function(x){
+          var on = x.grade === tgt.grade;
+          return '<button type="button" class="rt-pill' + (on ? ' on' : '') + '" data-act="retake-target" data-v="' + x.key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(x.label) + '</button>';
+        }).join('') + '</div></div>';
+      var hitHtml = '';
+      if(t && sim.after.gpa != null){
+        var hitS = sim.after.gpa + 1e-9 >= t.gpa;
+        var gapS = Math.max(0, Math.round((t.gpa - sim.after.gpa) * 100) / 100);
+        hitHtml = hitS ? '<span class="rt-hit ok">✓ 목표 ' + fmtGpa(t.gpa) + ' 도달</span>' : '<span class="rt-hit bad">목표 ' + fmtGpa(t.gpa) + '까지 ' + gapS.toFixed(2) + ' 부족</span>';
+      }
+      var dTxt = (sim.active && sim.after.delta != null) ? ((sim.after.delta > 0 ? '+' : '') + sim.after.delta.toFixed(2)) : '';
+      html += '<div class="rt-sim' + (sim.active ? ' on' : '') + '">' +
+        '<div class="rt-main"><span class="lb">현재 → 재수강 후 (목표 ' + esc(gS) + ')</span>' +
+          '<div class="rt-gpa"><span>' + fmtGpa(sim.cur.gpa) + '</span><i>→</i><b>' + fmtGpa(sim.after.gpa) + '</b>' +
+          (dTxt ? '<em class="' + (sim.after.delta > 0 ? 'up' : '') + '">' + dTxt + '</em>' : '') + '</div>' +
+          hitHtml +
+        '</div>' +
+        '<div class="rt-sub"><span>취득학점 <b>' + fmtCr(sim.cur.earned) + (sim.after.earned !== sim.cur.earned ? ' → ' + fmtCr(sim.after.earned) + '학점' : '학점') + '</b></span>' +
+          '<span>졸업인정 <b>' + fmtCr(sim.cur.gradCredit) + (sim.after.gradCredit !== sim.cur.gradCredit ? ' → ' + fmtCr(sim.after.gradCredit) + '학점' : '학점') + '</b></span></div>' +
+        '</div>';
+      html += '<div class="rt-ops">' +
+        '<button type="button" class="aban-btn pri" data-act="retake-all">전부 선택</button>' +
+        '<button type="button" class="aban-btn" data-act="retake-none">선택 해제</button>' +
+        (sim.active ? '<span class="rt-selinfo">' + sim.count + '과목 · ' + fmtCr(sim.totalCr) + '학점 선택</span>' : '<span class="rt-selinfo" style="color:var(--muted);font-weight:600">과목을 탭하면 바로 반영</span>') +
+        '</div>';
+      html += '<div class="rt-list">';
+      var hasAbConflict = false;
+      pl.candidates.forEach(function(c){
+        var inAb = !!abSet[c.id];
+        if(inAb) hasAbConflict = true;
+        var on = !inAb && (state.abandonRetakeSel || []).indexOf(c.id) >= 0;
+        html += '<div class="rt-row' + (on ? ' on' : '') + '">' +
+          '<div class="rt-nm"><b>' + esc(c.name) + '</b><small>' + esc(c.grade) + ' · ' + fmtCr(c.credits) + '학점' + ((SEM_BY_ID[c.sem] || {}).label ? ' · ' + esc((SEM_BY_ID[c.sem] || {}).label) : '') + '</small></div>' +
+          '<button type="button" class="aban-pill rt' + (on ? ' on' : '') + '" data-act="retake-pick" data-id="' + esc(c.id) + '"' + (inAb ? ' disabled' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + (inAb ? '취득학점 포기로 선택된 과목은 재수강 불가' : '탭해서 재수강 과목 선택/해제') + '">' + (inAb ? '포기 선택' : (on ? '재수강 ✓' : '재수강')) + '</button>' +
+          '</div>';
+      });
+      html += '</div>';
+      if(hasAbConflict) html += '<p class="rt-hint">“포기 선택” 과목은 🏳️ 취득학점 포기로 골라 둔 과목이에요 — 같은 과목은 포기와 재수강을 동시에 할 수 없어요(제20조의2 ③·④).</p>';
+      html += '</div>';
+    }
+
+    /* ② 자동 ROI·가정표는 접이식으로 — 열었을 때 바로 선택할 수 있게 깔끔하게 */
+    var auto = '';
     if(pl.steps.length){
       var hl;
       if(t){
         if(pl.already){
-          hl = '✅ 현재 평점 <b class="hl">' + fmtGpa(pl.gpa) + '</b>은 이미 목표 <b class="hl">' + fmtGpa(t.gpa) + '</b> 이상이에요. 여유를 더 벌리려면 상위 1과목(' + fmtCr(pl.steps[0].cr) + '학점)을 A로 재수강 → <b class="gr">' + fmtGpa(pl.steps[0].gpa) + '</b> (+' + pl.steps[0].delta.toFixed(2) + ').';
+          hl = '✅ 현재 평점 <b class="hl">' + fmtGpa(pl.gpa) + '</b>은 이미 목표 <b class="hl">' + fmtGpa(t.gpa) + '</b> 이상이에요. 여유를 더 벌리려면 상위 1과목(' + fmtCr(pl.steps[0].cr) + '학점)을 ' + esc(gS) + '로 재수강 → <b class="gr">' + fmtGpa(pl.steps[0].gpa) + '</b> (+' + pl.steps[0].delta.toFixed(2) + ').';
         } else if(pl.reachK){
-          hl = '✔ <b class="hl">최소 ' + pl.reachK + '과목(' + fmtCr(pl.reachCr) + '학점)</b>을 A로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.reachGpa) + '</b> (+' + pl.reachDelta.toFixed(2) + ') — <b class="gr">목표 ' + fmtGpa(t.gpa) + ' 도달!</b>';
+          hl = '✔ <b class="hl">최소 ' + pl.reachK + '과목(' + fmtCr(pl.reachCr) + '학점)</b>을 ' + esc(gS) + '로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.reachGpa) + '</b> (+' + pl.reachDelta.toFixed(2) + ') — <b class="gr">목표 ' + fmtGpa(t.gpa) + ' 도달!</b>';
         } else {
-          hl = 'C+ 이하 <b>' + pl.candidates.length + '과목(' + fmtCr(pl.totalCr) + '학점)</b>을 전부 A로 재수강해도 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.maxGpa) + '</b> (+' + pl.maxDelta.toFixed(2) + ') — 목표 ' + fmtGpa(t.gpa) + '까지 <b class="rd">' + pl.shortGap.toFixed(2) + ' 부족</b>. ' + needNewText(pl) + '.';
+          hl = 'C+ 이하 <b>' + pl.candidates.length + '과목(' + fmtCr(pl.totalCr) + '학점)</b>을 전부 ' + esc(gS) + '로 재수강해도 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.maxGpa) + '</b> (+' + pl.maxDelta.toFixed(2) + ') — 목표 ' + fmtGpa(t.gpa) + '까지 <b class="rd">' + pl.shortGap.toFixed(2) + ' 부족</b>. ' + needNewText(pl) + '.';
         }
       } else {
-        hl = '재수강 가능한 <b>C+ 이하 ' + pl.candidates.length + '과목(' + fmtCr(pl.totalCr) + '학점)</b>이 있어요. 최고 A(4.0)를 받는다고 가정한 누적 상승폭 순서예요.';
+        hl = '재수강 가능한 <b>C+ 이하 ' + pl.candidates.length + '과목(' + fmtCr(pl.totalCr) + '학점)</b>이 있어요. 목표 성적 ' + esc(tgt.label) + ' 기준 누적 상승폭 순서예요.';
       }
-      html += '<p class="rc-headline">' + hl + '</p>';
-      html += '<div class="rc-cum"><div class="rc-cap">누적 재수강 시뮬레이션 · A(4.0) 기준 · 상승폭 큰 순</div>';
+      auto += '<p class="rc-headline">' + hl + '</p>';
+      auto += '<div class="rc-cum"><div class="rc-cap">누적 재수강 시뮬레이션 · 목표 ' + esc(tgt.label) + ' 기준 · 상승폭 큰 순</div>';
       var showN = pl.steps.length > 8 ? Math.min(pl.steps.length, Math.max(pl.reachK ? pl.reachK + 1 : 6, 6)) : pl.steps.length;
       for(var i=0;i<showN;i++){
         var st = pl.steps[i];
         var nm = st.names.slice(-3).join(' · ') + (st.names.length > 3 ? (' 외 ' + (st.names.length - 3)) : '');
-        html += '<div class="rc-row' + (st.hit ? ' hit' : '') + '">' +
+        auto += '<div class="rc-row' + (st.hit ? ' hit' : '') + '">' +
           '<span class="rc-k">' + st.k + '과목<small>' + fmtCr(st.cr) + '학점</small></span>' +
           '<div class="rc-body"><span class="rc-names">' + esc(nm) + '</span>' +
           '<span class="rc-g">' + fmtGpa(pl.gpa) + ' → <b>' + fmtGpa(st.gpa) + '</b> <small>(+' + st.delta.toFixed(2) + ')</small></span></div>' +
           (st.hit ? '<span class="rc-badge">도달 ✓</span>' : (pl.already && i === 0 ? '<span class="rc-badge alt">여유 +</span>' : '')) +
           '</div>';
       }
-      if(showN < pl.steps.length) html += '<div class="rc-more">… 외 ' + (pl.steps.length - showN) + '과목 더 (누적하면 더 올라가요)</div>';
-      html += '</div>';
-      html += '<p class="muted" style="margin-top:8px">과목별 상승폭 TOP 3 — 기존·재수강 중 높은 성적만 반영돼요.</p>';
+      if(showN < pl.steps.length) auto += '<div class="rc-more">… 외 ' + (pl.steps.length - showN) + '과목 더 (누적하면 더 올라가요)</div>';
+      auto += '</div>';
+      auto += '<p class="muted" style="margin-top:8px">과목별 상승폭 TOP 3 — 기존·재수강 중 높은 성적만 반영돼요.</p>';
       for(var j=0;j<Math.min(3, pl.steps.length);j++){
         var sj = pl.steps[j], x = sj.added;
         var singleGpa = gpaFloorOf(pl.s2 + x.gainS2, pl.den);
         var gain = x.gainS2 / (2 * pl.den);
-        html += '<div class="roi"><span class="rk">' + (j+1) + '</span><div class="rb">' + esc(x.name) + '<small>' + esc((SEM_BY_ID[x.sem]||{}).label||'') + ' · ' + esc(x.grade) + ' · ' + fmtCr(x.credits) + '학점 → A(4.0)</small></div><div class="rg">' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(singleGpa) + '<small>+' + gain.toFixed(3) + '</small></div></div>';
+        auto += '<div class="roi"><span class="rk">' + (j+1) + '</span><div class="rb">' + esc(x.name) + '<small>' + esc((SEM_BY_ID[x.sem]||{}).label||'') + ' · ' + esc(x.grade) + ' · ' + fmtCr(x.credits) + '학점 → ' + esc(tgt.label) + '</small></div><div class="rg">' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(singleGpa) + '<small>+' + gain.toFixed(3) + '</small></div></div>';
       }
-      html += '<details class="adv rc-assume-fold"><summary>📊 평균 C+/C0/D+ 가정표 보기 (3초 입력용)</summary>' + retakeAssumpHTML(pl) + '</details>';
+      auto += retakeAssumpHTML(pl);
     } else {
-      html += retakeAssumpHTML(pl);
+      auto += retakeAssumpHTML(pl);
     }
-    html += retakeRulesHTML();
+    auto += retakeRulesHTML();
+    html += '<details class="rc-auto-fold"><summary>📊 자동 ROI·가정표 보기 (' + esc(gS) + ' 기준)</summary>' + auto + '</details>';
     return html;
   }
   function dblPlanInfo(m){
@@ -4607,6 +4863,14 @@
       rows.push('<div class="hero-row"><span class="hr-l">현재 → 목표</span><div class="hr-r">복수전공 학과를 골라 주세요</div></div>');
     }
 
+    // ①-b 재수강 반영 시(예상) — 선택한 과목이 있을 때만 한 줄 추가
+    var simCut = isT ? 2.0 : null;
+    if(!isT && m){ var bcSim = bestCutFor(m); if(bcSim) simCut = bcSim.gpa; }
+    var simHero = retakeSimLive(simCut);
+    if(simHero.active){
+      rows.push('<div class="hero-row"><span class="hr-l">재수강 반영</span><div class="hr-r hero-sm">' + retakeSimLineText(simHero, simCut) + '</div></div>');
+    }
+
     // ② 다음 신청 시기 (1줄)
     var sch = applyScheduleInfo(isT ? 'transfer' : 'double');
     rows.push('<div class="hero-row"><span class="hr-l">다음 신청</span><div class="hr-r hero-sm">' + esc(sch.head) + '</div></div>');
@@ -4617,12 +4881,15 @@
       var tr = transferCreditReq();
       var needCr = Math.max(0, tr.reqCredits - d.rawEarned);
       todo = needCr > 0 ? ('수료학점 ' + fmtCr(needCr) + '학점 더 채우기') : '수료학점 충족 ✓';
-      if(pl.candidates.length) todo += ' · 재수강 후보 ' + pl.candidates.length + '과목';
+      if(simHero.active) todo += ' · 재수강 선택 ' + simHero.count + '과목 → 예상 ' + fmtGpa(simHero.after.gpa) + (simHero.after.earned !== simHero.cur.earned ? ' · 취득 ' + fmtCr(simHero.cur.earned) + '→' + fmtCr(simHero.after.earned) + '학점' : '');
+      else if(pl.candidates.length) todo += ' · 재수강 후보 ' + pl.candidates.length + '과목';
     } else if(m){
       var dp = dblPlanInfo(m);
       var rb = retakeBrief(pl);
       var rTodo = '';
-      if(rb){
+      if(simHero.active){
+        rTodo = '재수강 선택 ' + simHero.count + '과목 → 예상 ' + fmtGpa(simHero.after.gpa) + (simHero.hit ? ' ✓ 목표 도달' : (simHero.gap != null ? ' (' + simHero.gap.toFixed(2) + ' 부족)' : ''));
+      } else if(rb){
         if(pl.target && pl.already) rTodo = '이미 목표 이상 ✓';
         else if(pl.target && pl.reachK) rTodo = '재수강 ' + pl.reachK + '과목(' + fmtCr(pl.reachCr) + '학점) → 목표 도달';
         else if(pl.target) rTodo = '재수강 ' + rb.cN + '과목 → 최대 ' + fmtGpa(pl.maxGpa) + ' (' + pl.shortGap.toFixed(2) + ' 부족)';
@@ -4647,6 +4914,7 @@
 
   function retakeBrief(pl){
     if(!pl || pl.empty || !pl.candidates.length) return null;
+    var gS = retakeTargetShort(pl.targetGrade);
     var cN = pl.candidates.length;
     var topK = (pl.target && !pl.already && pl.reachK) ? pl.reachK : Math.min(3, cN);
     topK = Math.max(1, Math.min(topK, pl.steps.length));
@@ -4654,13 +4922,13 @@
     var nmList = pl.candidates.slice(0, Math.min(2, cN)).map(function(x){ return x.name + ' ' + x.grade; }).join(' · ') + (cN > 2 ? ' 외 ' + (cN-2) + '과목' : '');
     var tail;
     if(pl.target && pl.already){
-      tail = '현재 평점 <b>' + fmtGpa(pl.gpa) + '</b>은 이미 컷(' + fmtGpa(pl.target.gpa) + ') 이상이지만, 안정권 확보를 위해 상승폭 큰 상위 ' + topK + '과목을 A로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(st.gpa) + '</b> (+' + st.delta.toFixed(2) + ')로 올라가요!';
+      tail = '현재 평점 <b>' + fmtGpa(pl.gpa) + '</b>은 이미 컷(' + fmtGpa(pl.target.gpa) + ') 이상이지만, 안정권 확보를 위해 상승폭 큰 상위 ' + topK + '과목을 ' + gS + '로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(st.gpa) + '</b> (+' + st.delta.toFixed(2) + ')로 올라가요!';
     } else if(pl.target && pl.reachK){
-      tail = '상위 ' + topK + '과목을 A로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(st.gpa) + '</b> (+' + st.delta.toFixed(2) + ') — <b>목표 ' + fmtGpa(pl.target.gpa) + ' 도달!</b>';
+      tail = '상위 ' + topK + '과목을 ' + gS + '로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(st.gpa) + '</b> (+' + st.delta.toFixed(2) + ') — <b>목표 ' + fmtGpa(pl.target.gpa) + ' 도달!</b>';
     } else if(pl.target){
       tail = '전부 재수강해도 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.maxGpa) + '</b> (+' + pl.maxDelta.toFixed(2) + '), 목표까지 <b>' + pl.shortGap.toFixed(2) + ' 부족</b> — ' + needNewText(pl) + '.';
     } else {
-      tail = '상위 ' + topK + '과목을 A로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(st.gpa) + '</b> (+' + st.delta.toFixed(2) + ').';
+      tail = '상위 ' + topK + '과목을 ' + gS + '로 재수강하면 <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(st.gpa) + '</b> (+' + st.delta.toFixed(2) + ').';
     }
     return {cN:cN, topK:topK, st:st, nmList:nmList, tail:tail};
   }
@@ -4677,15 +4945,16 @@
     var pl = retakePlan(m);
     var rb = retakeBrief(pl);
     if(!rb) return '';
+    var gS = retakeTargetShort(pl.targetGrade);
     var txt;
     if(pl.target && !pl.already && pl.reachK){
-      txt = '<b>🔁 C+ 이하 ' + rb.cN + '과목 재수강 시 컷 돌파 가능</b> — 상위 ' + pl.reachK + '과목(' + fmtCr(pl.reachCr) + '학점)을 A로 → <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.reachGpa) + '</b> (+' + pl.reachDelta.toFixed(2) + ')';
+      txt = '<b>🔁 C+ 이하 ' + rb.cN + '과목 재수강 시 컷 돌파 가능</b> — 상위 ' + pl.reachK + '과목(' + fmtCr(pl.reachCr) + '학점)을 ' + gS + '로 → <b>' + fmtGpa(pl.gpa) + ' → ' + fmtGpa(pl.reachGpa) + '</b> (+' + pl.reachDelta.toFixed(2) + ')';
     } else if(pl.target && !pl.already){
       txt = '<b>🔁 C+ 이하 ' + rb.cN + '과목 재수강 시 최대 ' + fmtGpa(pl.maxGpa) + ' 도달 가능</b> — 컷까지 ' + pl.shortGap.toFixed(2) + ' 부족 (' + needNewText(pl) + ')';
     } else if(pl.target && pl.already){
-      txt = '<b>🔁 C+ 이하 ' + rb.cN + '과목</b> — 상위 ' + rb.topK + '과목 재수강 시 최대 <b>' + fmtGpa(pl.maxGpa) + '</b> 도달 가능 (1과목 A → ' + fmtGpa(pl.steps[0].gpa) + ', +' + pl.steps[0].delta.toFixed(2) + ')';
+      txt = '<b>🔁 C+ 이하 ' + rb.cN + '과목</b> — 상위 ' + rb.topK + '과목 재수강 시 최대 <b>' + fmtGpa(pl.maxGpa) + '</b> 도달 가능 (1과목 ' + gS + ' → ' + fmtGpa(pl.steps[0].gpa) + ', +' + pl.steps[0].delta.toFixed(2) + ')';
     } else {
-      txt = '<b>🔁 C+ 이하 ' + rb.cN + '과목 재수강 시 최대 ' + fmtGpa(pl.maxGpa) + ' 도달 가능</b> — 상위 ' + rb.topK + '과목 A 기준';
+      txt = '<b>🔁 C+ 이하 ' + rb.cN + '과목 재수강 시 최대 ' + fmtGpa(pl.maxGpa) + ' 도달 가능</b> — 상위 ' + rb.topK + '과목 ' + gS + ' 기준';
     }
     return '<div class="note blue retake-cut">' + txt + ' <button type="button" class="btn-soft btn-xs" data-act="go-prep">재수강 전략 보기 →</button></div>';
   }
@@ -4697,6 +4966,7 @@
     var after = afterLoadInfo();
     var html = '<div class="card-head"><h2>🎯 합격 진단</h2><span class="badge">' + (m ? esc(shortMajor(m)).slice(0,22) : '학과 선택') + '</span></div>';
     if(ui.justEdited){ html += '<div class="note blue just-edit" id="justEditNote"><b>✅ 방금 반영됨</b><span>학점·성적이 즉시 반영됐어요 — <b>🎯 준비·전략 · 📚 졸업요건 · 📈 커트라인 · ✨ AI</b>도 최신화됐어요.</span><button type="button" class="btn-soft btn-xs" data-act="go-prep">🎯 준비·전략 보러 가기 →</button></div>'; }
+    var simV = retakeSimLive(isT ? 2.0 : (latest && latest.gpa != null ? latest.gpa : null));
     if(isT){
       var tr = transferCreditReq();
       var el = transferEligibility();
@@ -4707,6 +4977,7 @@
         '<div class="vh-top"><span class="vh-tag">전과 · ' + (m ? esc(campusOf(m)) + '캠퍼스' : '') + '</span>' + (q ? '<span class="vh-tag">2027 모집 ' + (q[0]+q[1]+q[2]) + '명</span>' : '') + '</div>' +
         '<div class="vh-main">' + (tr.tooEarly ? ('지금 ' + tr.completed + '학기 — <b>전과 지원 전</b>') : (tr.over ? '전과 지원 학기가 지났어요' : ('<b>' + tr.targetGrade + '학년 전과</b> 지원 시기'))) + '</div>' +
         '<div class="vh-sub">수료 인정학점 80% <b>' + fmtCr(d.rawEarned) + ' / ' + tr.reqCredits + '학점</b> ' + (credOk ? '✓' : '· ' + fmtCr(tr.reqCredits - d.rawEarned) + '학점 부족') + ' · 평점 2.00 ' + (myG == null ? '(성적 입력 필요)' : (gpaOk ? '✓' : '✗')) + ' · 성적 30% + 면접 70%</div>' +
+        (simV.active ? '<div class="vh-sim">🔁 ' + retakeSimLineText(simV, 2.0) + '</div>' : '') +
       '</div>';
       html += schedBlockHTML(applyScheduleInfo());
       html += '<div class="verdict-next"><b>📚 합격 후 이수:</b> ' + esc(after.head) + ' <span>' + esc(after.sub) + '</span></div>';
@@ -4723,6 +4994,7 @@
         '<div class="vh-sub">' + (latest && latest.gpa == null ? esc(latest.sel || '공개된 합격자 없음') : (latest && latest.sel ? esc(latest.sel) : '지원 자격: 신입학 2학기 이상 이수')) + '</div>' +
         (diff != null ? '<div class="vh-vs"><span>내 전체 평점 <b>' + fmtGpa(myG) + '</b></span><span class="' + (diff >= 0 ? 'ok' : 'bad') + '">' + (diff >= 0 ? ('+' + diff.toFixed(2) + ' 여유') : ('-' + Math.abs(diff).toFixed(2) + ' 부족')) + '</span></div>' : '') +
         '<div class="vh-nextline">' + (diff != null ? esc(needSemText(myG, p.rawG, latest.gpa)) : (cutTxt ? '성적을 입력하면 컷 대비 몇 점 부족한지 바로 계산돼요' : '공개 자료가 없어 숫자를 추측하지 않아요')) + '</div>' +
+        (simV.active ? '<div class="vh-sim">🔁 ' + retakeSimLineText(simV, cutTxt ? latest.gpa : null) + '</div>' : '') +
       '</div>';
       html += schedBlockHTML(applyScheduleInfo());
       html += '<div class="verdict-next"><b>📚 합격 후 이수:</b> ' + esc(after.head) + ' <span>' + esc(after.sub) + (after.rem ? ' · ' + esc(after.rem) : '') + '</span></div>';
@@ -4741,6 +5013,7 @@
     var p = prepCommon();
     var d = p.d, c = p.c, isT = p.isT, m = p.m, rec = p.rec, latest = p.latest, myG = p.myG;
     var after = afterLoadInfo();
+    var simP1 = retakeSimLive(isT ? 2.0 : (latest && latest.gpa != null ? latest.gpa : null));
     var html = '<div class="card-head"><h2>' + (isT ? '🔄 전과 합격 준비' : '🎯 복전 합격 준비') + '</h2><span class="badge">' + (m ? esc(shortMajor(m)).slice(0,22) : '학과 선택') + '</span></div>';
     html += keyStratHTML(p);
 
@@ -4753,6 +5026,7 @@
         '<div class="prep-big"><b>' + (tr.tooEarly ? ('지금 ' + tr.completed + '학기') : (tr.over ? '지원 기간 지남' : (tr.targetGrade + '학년 전과 시기'))) + '</b><small>' + (m ? esc(campusOf(m)) + '캠퍼스 · 2027 모집요강 기준' : '') + '</small></div>' +
         '<p class="prep-line">전과는 공개 커트라인이 없고 <b>학업성적 30% + 면접 70%</b>로 선발돼요.</p>' +
         '<div class="prep-kv"><span>이수 학기</span><b>' + tr.completed + '학기</b><span>수료 80% 학점</span><b>' + fmtCr(d.rawEarned) + ' / ' + tr.reqCredits + '학점 ' + (credOk ? '✓' : '✗') + '</b><span>평균평점 2.00</span><b>' + (myG == null ? '성적 입력 필요' : (gpaOk ? fmtGpa(myG) + ' ✓' : fmtGpa(myG) + ' ✗')) + '</b></div>' +
+        (simP1.active ? '<p class="prep-line prep-sim">🔁 ' + retakeSimLineText(simP1, 2.0) + '</p>' : '') +
         '<details class="strat-fold"><summary>전과 커트라인 안내 보기</summary><div class="fold-body"><p class="prep-line muted">중앙대는 전과 학과별 합격 컷을 공개하지 않아요. 공개되는 것은 <b>캠퍼스 간 전과 1단계(성적순) 커트라인</b>뿐이며, 📈 커트라인 탭에서 3년치 공지 링크와 확인된 수기 사례를 볼 수 있어요.</p></div></details></div>';
     } else if(!m){
       html += '<div class="prep-block"><p class="prep-line muted">복수전공(또는 전과 희망) 학과를 고르면 필요한 평점과 준비사항을 정리해 드려요.</p></div>';
@@ -4761,12 +5035,14 @@
       html += '<div class="prep-block"><h3>① 합격에 필요한 평점</h3>' +
         '<div class="prep-big"><b>' + latest.gpa.toFixed(2) + ' / 4.5</b><small>' + esc(latest.term) + '학기 ' + (latest.kind === 'standard' ? '선발 기준' : '마지막 합격자') + (latest.ratio ? ' · 선발/지원 ' + esc(latest.ratio) : '') + '</small></div>' +
         (diff != null ? '<div class="prep-vs"><div><span>내 전체 평점</span><b>' + fmtGpa(myG) + '</b></div><div class="' + (diff >= 0 ? 'ok' : 'bad') + '"><span>' + (diff >= 0 ? '여유' : '부족') + '</span><b>' + (diff >= 0 ? '+' : '') + diff.toFixed(2) + '</b></div></div><p class="prep-line"><b>' + esc(needSemText(myG, p.rawG, latest.gpa)) + '</b></p>' : '<p class="prep-line">성적을 입력하면 컷 대비 몇 점 부족/여유인지 바로 계산해 드려요.</p>') +
+        (simP1.active ? '<p class="prep-line prep-sim">🔁 ' + retakeSimLineText(simP1, latest.gpa) + '</p>' : '') +
         '<details class="strat-fold"><summary>선발 기준 · 최근 3년 추이 보기</summary><div class="fold-body">' +
           (latest.sel ? '<p class="prep-line muted">선발 기준: ' + esc(latest.sel) + '</p>' : '') +
           cutTrendHTML(rec, false) +
         '</div></details></div>';
     } else {
       html += '<div class="prep-block"><h3>① 합격에 필요한 평점</h3><div class="prep-big"><b>공식 컷 비공개</b><small>' + (latest ? esc(latest.term) + ' ' + esc(latest.sel || '') : '중앙대는 50%·70%컷을 공개하지 않아요') + '</small></div><p class="prep-line">숫자를 추측하지 않고, 공개된 지원 자격과 선발 정보만 안내해요.</p>' +
+        (simP1.active ? '<p class="prep-line prep-sim">🔁 ' + retakeSimLineText(simP1, null) + '</p>' : '') +
         (rec ? '<details class="strat-fold"><summary>최근 3년 추이 보기</summary><div class="fold-body">' + cutTrendHTML(rec, false) + '</div></details>' : '') + '</div>';
     }
 
@@ -4890,6 +5166,8 @@
     if(!e._inc && e._out) notes.push(e._out);
     var cau = isCauSem(c.name) || !!e._cau;
     if(cau) notes.push('🎓 CAU세미나 = 0학점 P/NP · 평점·졸업학점에 산입되지 않아요 (이수 여부는 졸업사정 체크리스트에서 확인)');
+    var planned = !cau && !c.retake && (state.abandonRetakeSel || []).indexOf(c.id) >= 0;
+    if(planned) notes.push('🔁 재수강 예정(선택) — 목표 ' + retakeTargetInfo().label + ' 반영 시(예상) 평점·취득학점에 포함');
     var T_SHORT = {main_req:'전적필', main_elec:'전적선', main_base:'전적기', double_req:'전입필', double_elec:'전입선', double_base:'전입기'};
     var catOpts = CAT_KEYS.map(function(k){
       var lb = isT ? (T_SHORT[k] || CATS[k].short) : CATS[k].short;
@@ -4904,9 +5182,9 @@
       '<input class="c-cr" type="number" data-field="credits" inputmode="decimal" step="0.5" min="0" max="12" value="'+(cau?0:c.credits)+'"'+(cau?' readonly tabindex="-1"':'')+' aria-label="학점" title="학점">' +
       '<select class="c-grade" data-field="grade" aria-label="성적"'+(cau?' disabled':'')+'>'+gradeOpts+'</select>' +
       '<select class="c-cat" data-field="cat" aria-label="이수구분" title="이수구분 · '+esc(catTitle)+'">'+catOpts+'</select>' +
-      '<button type="button" class="c-retake" data-act="toggle-retake" aria-pressed="'+(c.retake?'true':'false')+'" title="재수강 과목 (최고 A 인정)"'+(cau?' disabled style="opacity:.4"':'')+'>재수강</button>' +
+      '<button type="button" class="c-retake'+(planned?' plan':'')+'" data-act="toggle-retake" aria-pressed="'+(c.retake?'true':'false')+'" title="'+(planned?'재수강 예정(선택) — 탭하면 실제 재수강 과목으로 표시':'재수강 과목 (최고 A 인정)')+'"'+(cau?' disabled style="opacity:.4"':'')+'>재수강</button>' +
       '<button type="button" class="c-del" data-act="del-course" aria-label="과목 삭제">✕</button>' +
-      (notes.length ? '<div class="c-note">'+esc(notes.join(' · '))+'</div>' : '') +
+      (notes.length ? '<div class="c-note'+(planned?' plan':'')+'">'+esc(notes.join(' · '))+'</div>' : '') +
       '</div>';
   }
 
@@ -5297,6 +5575,11 @@
     for(var i=0;i<state.courses.length;i++){ if(state.courses[i].id===id){ c = state.courses[i]; break; } }
     if(!c) return;
     c.retake = !c.retake;
+    if(c.retake){
+      /* 실제 재수강 과목으로 표시하면 재수강 계획(시뮬레이션)·포기 선택에서는 빠짐 */
+      state.abandonRetakeSel = (state.abandonRetakeSel || []).filter(function(x){ return x !== id; });
+      state.abandonSel = (state.abandonSel || []).filter(function(x){ return x !== id; });
+    }
     if(c.retake && state.retakeCap && c.grade==='A+'){
       c.grade = 'A';
       toast('재수강 과목은 최고 A(4.0)까지만 인정돼요');
@@ -5400,6 +5683,7 @@
         d.target = Object.assign({scope:'total', gpa:4.0, credits:18}, d.target||{});
         d.abandonSel = Array.isArray(d.abandonSel) ? d.abandonSel.filter(function(x){ return typeof x === 'string'; }) : [];
         d.abandonRetakeSel = Array.isArray(d.abandonRetakeSel) ? d.abandonRetakeSel.filter(function(x){ return typeof x === 'string'; }) : [];
+        d.retakeTargetGrade = retakeTargetKey(d.retakeTargetGrade);
         state = d;
         syncStaticInputs();
         ui.open = {};
@@ -5474,7 +5758,41 @@
       if(act === 'ai-ask'){ aiSend(b.getAttribute('data-q')); return; }
       if(act === 'abandon-fold'){ state.abandonOpen = !state.abandonOpen; save(); return; }
       if(act === 'retake-fold'){ state.retakeOpen = !state.retakeOpen; save(); return; }
-      if(act === 'abandon-clear'){ state.abandonSel = []; state.abandonRetakeSel = []; state.abandonOpen = true; refreshCalc(); toast('포기·재수강 선택을 초기화했어요'); return; }
+      if(act === 'retake-target'){
+        state.retakeTargetGrade = retakeTargetKey(b.getAttribute('data-v'));
+        refreshCalc(); renderSems();
+        return;
+      }
+      if(act === 'retake-pick'){
+        var ridP = b.getAttribute('data-id');
+        var rcP = null;
+        for(var rp=0; rp<derived.list.length; rp++){ if(derived.list[rp].id === ridP){ rcP = derived.list[rp]; break; } }
+        if(!rcP || rcP._cau || !rcP._inc || rcP._pts == null || rcP.retake || rcP._pts > 2.5 || !(rcP.credits > 0)) return;
+        if(retakeAbandonedSet()[ridP]){ toast('같은 과목은 포기와 재수강을 동시에 할 수 없어요'); return; }
+        var curR = Array.isArray(state.abandonRetakeSel) ? state.abandonRetakeSel : [];
+        var wasOn = curR.indexOf(ridP) >= 0;
+        var nextR = curR.filter(function(x){ return x !== ridP; });
+        if(!wasOn) nextR.push(ridP);
+        state.abandonRetakeSel = nextR;
+        state.retakeOpen = true;
+        refreshCalc(); renderSems();
+        return;
+      }
+      if(act === 'retake-all'){
+        var plAll = retakePlan(null);
+        var abSetAll = retakeAbandonedSet();
+        state.abandonRetakeSel = (plAll.candidates || []).filter(function(c){ return !abSetAll[c.id]; }).map(function(c){ return c.id; });
+        state.retakeOpen = true;
+        refreshCalc(); renderSems();
+        toast(state.abandonRetakeSel.length ? ('C+ 이하 ' + state.abandonRetakeSel.length + '과목을 전부 재수강으로 선택했어요') : '재수강으로 선택할 수 있는 과목이 없어요');
+        return;
+      }
+      if(act === 'retake-none'){
+        state.abandonRetakeSel = [];
+        refreshCalc(); renderSems();
+        return;
+      }
+      if(act === 'abandon-clear'){ state.abandonSel = []; state.abandonRetakeSel = []; state.abandonOpen = true; refreshCalc(); renderSems(); toast('포기·재수강 선택을 초기화했어요'); return; }
       if(act === 'aban-recommend'){
         var plR = abandonPlan();
         var rec = abandonRecommend(plR);
@@ -5482,7 +5800,7 @@
         state.abandonSel = rec.ab;
         state.abandonRetakeSel = rec.rt;
         state.abandonOpen = true;
-        refreshCalc();
+        refreshCalc(); renderSems();
         toast('추천 조합 — 포기 ' + fmtCr(recCr) + '학점 · 재수강 ' + rec.rt.length + '과목');
         return;
       }
@@ -5512,7 +5830,7 @@
           state.abandonRetakeSel = selR;
         }
         state.abandonOpen = true;
-        refreshCalc();
+        refreshCalc(); renderSems();
         return;
       }
       if(act === 'retake-flag-on'){ state.hasRetake = true; renderAll(); toast('재수강 예정 과목 있음 — 재수강 필요량 계산을 펼쳤어요'); return; }
@@ -6113,10 +6431,10 @@
         linesA.push('• 취득학점: 현재 ' + fmtCr(sc.cur.earned) + ' → 포기만 ' + fmtCr(sc.onlyAb.earned) + ' · 재수강만 ' + fmtCr(sc.onlyRt.earned) + ' · 동시 ' + fmtCr(sc.both.earned) + '학점');
         linesA.push('• 졸업인정학점: 현재 ' + fmtCr(sc.cur.gradCredit) + ' → 포기만 ' + fmtCr(sc.onlyAb.gradCredit) + ' · 재수강만 ' + fmtCr(sc.onlyRt.gradCredit) + ' · 동시 ' + fmtCr(sc.both.gradCredit) + '학점');
         if(simUseA.selectedRows.length || simUseA.retakeRows.length){
-          linesA.push('• 조합 — 포기 [' + (simUseA.selectedRows.map(function(r){ return r.name + '(' + r.grade + '·' + fmtCr(r.credits) + '학점)'; }).join(', ') || '없음') + '] · 재수강→A(4.0) [' + (simUseA.retakeRows.map(function(r){ return r.name + '(' + r.grade + ')'; }).join(', ') || '없음') + ']');
+          linesA.push('• 조합 — 포기 [' + (simUseA.selectedRows.map(function(r){ return r.name + '(' + r.grade + '·' + fmtCr(r.credits) + '학점)'; }).join(', ') || '없음') + '] · 재수강→' + retakeTargetShort() + ' [' + (simUseA.retakeRows.map(function(r){ return r.name + '(' + r.grade + ')'; }).join(', ') || '없음') + ']');
         }
         linesA.push('• ⚠️ 같은 과목은 포기와 재수강을 동시에 할 수 없어요 — 재수강하여 성적을 취득한 과목은 포기 대상 제외(제20조의2 ③ 2호), 재수강 중인 과목의 종전 학점도 포기 불가(2026-2 취득학점포기제도 신청 안내 Q9), 포기한 과목은 재수강 불가(제20조의2 ④). 서로 다른 과목이면 포기+재수강을 함께 활용할 수 있어요.');
-        linesA.push('• 재수강 시뮬레이션은 C+ 이하 과목을 최고 A(4.0)로 재수강한다고 가정해요(학사운영규정 제20조 · 과목별 1회 · 높은 성적만 인정).');
+        linesA.push('• 재수강 시뮬레이션은 C+ 이하 과목을 목표 성적 ' + retakeTargetInfo().label + '으로 재수강한다고 가정해요(규정상 최고 A(4.0) · 학사운영규정 제20조 · 과목별 1회 · 높은 성적만 인정). 목표 성적·과목은 🎯 준비·전략 탭 재수강 카드에서 바꿀 수 있어요.');
       }
       linesA.push('');
       linesA.push('**공식 규정 요약 (학사운영규정 제20조의2 · 2026.9.16 신설)**');
@@ -6235,8 +6553,9 @@
     if(intent === 'retake'){
       var mR = found || (state.mode === 'transfer' ? null : c.dbl) || null;
       var plR = retakePlan(mR);
+      var gSR = retakeTargetShort(plR.targetGrade);
       var linesR = [];
-      linesR.push('**재수강 필요량 · 규정 — ' + (myG == null ? '성적 미입력' : ('지금 성적 ' + fmtGpa(myG) + ' · ' + fmtCr(plR.den) + '학점 기준')) + '**');
+      linesR.push('**재수강 필요량 · 규정 — ' + (myG == null ? '성적 미입력' : ('지금 성적 ' + fmtGpa(myG) + ' · ' + fmtCr(plR.den) + '학점 기준')) + ' · 목표 성적 ' + gSR + ' 기준**');
       if(plR.target){
         linesR.push('• 목표: **' + shortMajor(plR.target.major) + ' ' + fmtGpa(plR.target.gpa) + '** (' + plR.target.label + ')');
       }
@@ -6245,11 +6564,11 @@
       } else if(plR.steps.length){
         if(plR.target){
           if(plR.already){
-            linesR.push('• 현재 평점이 이미 목표 이상이에요. 여유를 더 벌리려면 상위 1과목(' + fmtCr(plR.steps[0].cr) + '학점)을 A로 재수강 → ' + fmtGpa(plR.steps[0].gpa) + ' (+' + plR.steps[0].delta.toFixed(2) + ').');
+            linesR.push('• 현재 평점이 이미 목표 이상이에요. 여유를 더 벌리려면 상위 1과목(' + fmtCr(plR.steps[0].cr) + '학점)을 ' + gSR + '로 재수강 → ' + fmtGpa(plR.steps[0].gpa) + ' (+' + plR.steps[0].delta.toFixed(2) + ').');
           } else if(plR.reachK){
-            linesR.push('• **최소 ' + plR.reachK + '과목(' + fmtCr(plR.reachCr) + '학점)을 A로 재수강하면 ' + fmtGpa(plR.gpa) + ' → ' + fmtGpa(plR.reachGpa) + ' (+' + plR.reachDelta.toFixed(2) + ') — 목표 ' + fmtGpa(plR.target.gpa) + ' 도달!**');
+            linesR.push('• **최소 ' + plR.reachK + '과목(' + fmtCr(plR.reachCr) + '학점)을 ' + gSR + '로 재수강하면 ' + fmtGpa(plR.gpa) + ' → ' + fmtGpa(plR.reachGpa) + ' (+' + plR.reachDelta.toFixed(2) + ') — 목표 ' + fmtGpa(plR.target.gpa) + ' 도달!**');
           } else {
-            linesR.push('• C+ 이하 ' + plR.candidates.length + '과목(' + fmtCr(plR.totalCr) + '학점)을 전부 A로 재수강해도 ' + fmtGpa(plR.gpa) + ' → ' + fmtGpa(plR.maxGpa) + ' (+' + plR.maxDelta.toFixed(2) + ') — 목표 ' + fmtGpa(plR.target.gpa) + '까지 ' + plR.shortGap.toFixed(2) + ' 부족. ' + needNewText(plR) + '.');
+            linesR.push('• C+ 이하 ' + plR.candidates.length + '과목(' + fmtCr(plR.totalCr) + '학점)을 전부 ' + gSR + '로 재수강해도 ' + fmtGpa(plR.gpa) + ' → ' + fmtGpa(plR.maxGpa) + ' (+' + plR.maxDelta.toFixed(2) + ') — 목표 ' + fmtGpa(plR.target.gpa) + '까지 ' + plR.shortGap.toFixed(2) + ' 부족. ' + needNewText(plR) + '.');
           }
         } else {
           linesR.push('• C+ 이하 **' + plR.candidates.length + '과목(' + fmtCr(plR.totalCr) + '학점)**이 있어요. 상승폭 큰 순서:');
@@ -6257,17 +6576,32 @@
         var showM = Math.min(plR.steps.length, 4);
         for(var ri=0; ri<showM; ri++){
           var rs = plR.steps[ri];
-          linesR.push('  ' + rs.k + '. ' + (rs.k===1 ? (rs.added.name + ' (' + rs.added.grade + ' · ' + fmtCr(rs.added.credits) + '학점 → A)') : ('+ ' + rs.added.name + ' (' + rs.added.grade + ' · ' + fmtCr(rs.added.credits) + '학점)')) + ' → 누적 ' + fmtCr(rs.cr) + '학점, 평점 ' + fmtGpa(rs.gpa) + ' (+' + rs.delta.toFixed(2) + ')' + (rs.hit ? ' ✓ 목표 도달' : ''));
+          linesR.push('  ' + rs.k + '. ' + (rs.k===1 ? (rs.added.name + ' (' + rs.added.grade + ' · ' + fmtCr(rs.added.credits) + '학점 → ' + gSR + ')') : ('+ ' + rs.added.name + ' (' + rs.added.grade + ' · ' + fmtCr(rs.added.credits) + '학점)')) + ' → 누적 ' + fmtCr(rs.cr) + '학점, 평점 ' + fmtGpa(rs.gpa) + ' (+' + rs.delta.toFixed(2) + ')' + (rs.hit ? ' ✓ 목표 도달' : ''));
         }
         if(plR.steps.length > showM) linesR.push('  … 전체 누적표는 🎯 준비·전략 탭에서 볼 수 있어요');
       } else if(plR.target){
-        linesR.push('• 입력된 C+ 이하 과목이 없어 평균 가정으로 계산했어요 (3학점 과목 → A 기준):');
+        linesR.push('• 입력된 C+ 이하 과목이 없어 평균 가정으로 계산했어요 (3학점 과목 → ' + gSR + ' 기준):');
         plR.assump.forEach(function(a){
           linesR.push('  – ' + a.grade + ' 3학점 → 과목당 +' + a.perGain.toFixed(3) + (a.needK != null ? (' · 목표까지 ' + a.needK + '과목(' + fmtCr(a.needK*3) + '학점) 필요') : (' · 전부 재수강해도 최대 ' + fmtGpa(a.maxGpa) + ' (부족)')));
         });
         linesR.push('• 과목별로 자세히 넣기에서 C+ 이하 과목을 추가하면 실제 과목으로 정확히 계산해요.');
       } else {
         linesR.push('• 입력된 C+ 이하 과목이 없고, 선택한 학과의 커트라인도 없어서 목표까지 필요 과목 수는 계산할 수 없어요. 커트라인이 공개된 학과를 선택하거나 과목별 성적을 넣어 주세요.');
+      }
+      /* 내가 직접 고른 재수강 과목(state.abandonRetakeSel) 실시간 예상치 */
+      var simR = retakeSimLive(plR.target ? plR.target.gpa : null);
+      if(simR.active){
+        linesR.push('');
+        linesR.push('**🔁 내가 고른 재수강 과목 ' + simR.count + '과목(' + fmtCr(simR.totalCr) + '학점) · 목표 ' + simR.target.label + ' 기준**');
+        linesR.push('• 선택 과목: ' + simR.rows.map(function(r){ return r.name + ' (' + r.grade + '·' + fmtCr(r.credits) + '→' + gSR + ')'; }).join(', '));
+        linesR.push('• 예상 평점: **' + fmtGpa(simR.cur.gpa) + ' → ' + fmtGpa(simR.after.gpa) + '**' + (simR.after.delta != null ? ' (' + (simR.after.delta > 0 ? '+' : '') + simR.after.delta.toFixed(2) + ')' : ''));
+        linesR.push('• 취득학점: ' + fmtCr(simR.cur.earned) + ' → **' + fmtCr(simR.after.earned) + '학점** · 졸업인정학점: ' + fmtCr(simR.cur.gradCredit) + ' → **' + fmtCr(simR.after.gradCredit) + '학점**');
+        if(plR.target && simR.after.gpa != null){
+          var hitR = simR.after.gpa + 1e-9 >= plR.target.gpa;
+          var gapR = Math.max(0, Math.round((plR.target.gpa - simR.after.gpa) * 100) / 100);
+          linesR.push(hitR ? '• 목표 **' + fmtGpa(plR.target.gpa) + ' 도달 ✓**' : '• 목표 ' + fmtGpa(plR.target.gpa) + '까지 **' + gapR.toFixed(2) + ' 부족**');
+        }
+        linesR.push('• 과목·목표 성적(A·B+·B0)을 바꾸면 🎯 준비·전략 탭 2️⃣/4️⃣ 재수강 필요량에서 실시간으로 다시 계산돼요.');
       }
       linesR.push('');
       linesR.push('**중앙대 공식 재수강 규정**');
@@ -6458,7 +6792,8 @@
           eligible: ap.eligible, reasons: ap.eligReasons, registeredSemesters: ap.regSem, requiredSemesters: ap.semNeed,
           maxCredits: ap.maxCr, beforeGpa: ap.before.gpa, afterGpa: ap.after.gpa,
           selected: ap.selectedRows.slice(0, 8).map(function(r){ return r.name + '(' + r.grade + ',' + r.credits + '학점)'; }),
-          retakeSelected: ap.retakeRows.slice(0, 8).map(function(r){ return r.name + '(' + r.grade + '→A)'; }),
+          retakeTargetGrade: (ap.retakeTarget || retakeTargetInfo()).label,
+          retakeSelected: ap.retakeRows.slice(0, 8).map(function(r){ return r.name + '(' + r.grade + '→' + retakeTargetShort() + ')'; }),
           combinedSummary: [
             '현재 ' + sTxt(simC.cur) + ' · ' + simC.cur.den + '학점 · 취득 ' + simC.cur.earned + ' · 졸업인정 ' + simC.cur.gradCredit,
             '포기만 ' + sTxt(simC.onlyAb) + ' · ' + simC.onlyAb.den + '학점 · 취득 ' + simC.onlyAb.earned + ' · 졸업인정 ' + simC.onlyAb.gradCredit,
@@ -6468,6 +6803,20 @@
           combinedRule: '같은 과목 포기+재수강 동시 불가: 재수강하여 성적을 취득한 과목은 포기 제외(제20조의2 ③ 2호), 재수강 중인 과목의 종전 학점도 포기 불가(2026-2 신청 안내 Q9), 포기한 과목은 재수강 불가(제20조의2 ④). 서로 다른 과목이면 동시 활용 가능.',
           abandonable: ap.okRows.slice(0, 15).map(function(r){ return r.name + '(' + r.grade + ',' + r.credits + '학점,' + r.catLabel + ')'; }),
           blocked: ap.badRows.slice(0, 15).map(function(r){ return r.name + ' → ' + r.label; })
+        };
+      }
+    } catch(e){}
+    try {
+      if(/재수강|올려|올리|roi|포기/i.test(String(q || ''))){
+        var simQ = retakeSimLive(null);
+        ctx.retakeSim = {
+          targetGrade: simQ.target.label,
+          selectedCount: simQ.count,
+          selectedCourses: simQ.rows.slice(0, 8).map(function(r){ return r.name + '(' + r.grade + '·' + fmtCr(r.credits) + '학점→' + retakeTargetShort() + ')'; }),
+          currentGpa: simQ.cur.gpa, expectedGpa: simQ.after.gpa, delta: simQ.after.delta,
+          currentEarned: simQ.cur.earned, expectedEarned: simQ.after.earned,
+          currentGradCredit: simQ.cur.gradCredit, expectedGradCredit: simQ.after.gradCredit,
+          note: '사용자가 직접 고른 재수강 과목을 목표 성적에 반영한 실시간 예상치(실제 기록은 변경하지 않음)'
         };
       }
     } catch(e){}

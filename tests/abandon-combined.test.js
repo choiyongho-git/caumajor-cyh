@@ -32,11 +32,13 @@ vm.createContext(sandbox);
 vm.runInContext(
   extractFunction('abandonCombineScenarios') + '\n' +
   extractFunction('abandonResolveSelection') + '\n' +
-  'this.combine = abandonCombineScenarios; this.resolve = abandonResolveSelection;',
+  extractFunction('retakeSimCalc') + '\n' +
+  'this.combine = abandonCombineScenarios; this.resolve = abandonResolveSelection; this.retakeSim = retakeSimCalc;',
   sandbox
 );
 const combine = sandbox.combine;
 const resolve = sandbox.resolve;
+const retakeSim = sandbox.retakeSim;
 
 test('4가지 시나리오 — 현재 / 포기만 / 재수강만 / 동시 적용 (셋째 자리 버림 수동 검산)', () => {
   // 가상 샘플: 교필 C+(2) · 교양 C(3) · 전공선택 D+(3) · 전공필수 C+(3) ·
@@ -110,4 +112,46 @@ test('같은 과목 포기+재수강 동시 선택 불가 · 최대 6학점 · �
   assert.deepEqual(Array.from(r3.ab), ['a', 'b']);
   assert.equal(r3.usedCr, 6);
   assert.equal(r3.abDropped, 1);
+});
+
+test('retakeSimCalc — 목표 성적 A(4.0)/B+(3.5)/B0(3.0) · F→취득학점 상승 · 셋째 자리 버림 (수동 검산)', () => {
+  // 샘플: C+(2.5·3학점·이수) + F(0·3학점·미이수) + B+(3.5·3학점) + A+(4.5·3학점)
+  // s2 = 15 + 0 + 21 + 27 = 63, den = 12 → 63/24 = 2.625 → 버림 2.62 · 취득 9학점
+  const cur = { gpa: null, s2: 63, den: 12, earned: 9, lib: 0, libMax: 45 };
+  const sel = [
+    { pts: 2.5, credits: 3, earned: 3, isLib: false }, // C+ → 재수강(이수학점 변화 없음)
+    { pts: 0.0, credits: 3, earned: 0, isLib: true }   // F → 재수강(이수학점 +3)
+  ];
+  const a = retakeSim(cur, sel, { pts2: 8 });
+  // A: (8-5)*3 + 8*3 = 9+24 = 33 → (63+33)/24 = 4.00
+  assert.equal(a.cur.gpa, 2.62);
+  assert.equal(a.after.gpa, 4.00);
+  assert.equal(a.after.delta, 1.38);
+  assert.equal(a.after.earned, 12);
+  assert.equal(a.after.gradCredit, 12);
+  // B+: (7-5)*3 + 7*3 = 27 → 90/24 = 3.75
+  const bp = retakeSim(cur, sel, { pts2: 7 });
+  assert.equal(bp.after.gpa, 3.75);
+  assert.equal(bp.after.delta, 1.13);
+  assert.equal(bp.after.earned, 12);
+  // B0: (6-5)*3 + 6*3 = 21 → 84/24 = 3.50
+  const b0 = retakeSim(cur, sel, { pts2: 6 });
+  assert.equal(b0.after.gpa, 3.50);
+  assert.equal(b0.after.delta, 0.88);
+  assert.equal(b0.after.earned, 12);
+});
+
+test('retakeSimCalc — 선택 없음(현재 유지) · 교양 45학점 상한 재계산', () => {
+  const cur = { gpa: null, s2: 60, den: 10, earned: 10, lib: 45, libMax: 45 }; // 6.0/2 = 3.00
+  const empty = retakeSim(cur, [], { pts2: 8 });
+  assert.equal(empty.after.gpa, 3.0);
+  assert.equal(empty.after.delta, 0);
+  assert.equal(empty.after.earned, 10);
+  assert.equal(empty.after.gradCredit, 10);
+  // 교양 F(3학점) → A: earned 13, lib 48(상한 45 초과 3) → 졸업인정 10학점 유지 · 평점 (60+24)/20 = 4.20
+  const fLib = retakeSim(cur, [{ pts: 0, credits: 3, earned: 0, isLib: true }], { pts2: 8 });
+  assert.equal(fLib.after.earned, 13);
+  assert.equal(fLib.after.gradCredit, 10);
+  assert.equal(fLib.after.gpa, 4.20);
+  assert.equal(fLib.after.delta, 1.20);
 });

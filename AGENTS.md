@@ -117,7 +117,7 @@ cau-gpa/
 
 **구현 위치** (`index.html`, `=== 🏳️ 취득학점 포기제도` 섹션)
 - `abandonResolveSelection(rows, rawAb, rawRt, maxCr)` — 순수 선택 검증. `state.abandonSel`(포기 과목 id 배열, 합계 **6학점 초과 불가**)과 `state.abandonRetakeSel`(재수강 시뮬레이션 과목 id 배열, C+ 이하·`_inc`·이미 재수강 표시/채택된 과목 제외)을 검증한다. **같은 과목은 양쪽 동시 선택 불가**(제20조의2 ③·④) — 양쪽에 있으면 포기에서 제외(재수강 우선).
-- `abandonCombineScenarios(before, rawEarned, rawLib, libMax, rem, retake)` — 순수 4가지 시나리오 계산(현재 / 포기만 / 재수강만 / 동시 적용). 평점은 `Math.floor((s2*100)/Math.round(den*2))/100`(셋째 자리 버림), 재수강은 C+ 이하 과목을 **A(4.0)** 으로 재수강 가정(den 유지, F→이수학점 취득 반영), 취득학점·졸업 인정학점(교양 45 상한) 재계산. 두 순수 함수는 `tests/abandon-combined.test.js` 에서 `index.html` 원문을 추출해 단위 테스트한다.
+- `abandonCombineScenarios(before, rawEarned, rawLib, libMax, rem, retake)` — 순수 4가지 시나리오 계산(현재 / 포기만 / 재수강만 / 동시 적용). 평점은 `Math.floor((s2*100)/Math.round(den*2))/100`(셋째 자리 버림), 재수강은 C+ 이하 과목을 **목표 성적**(기본 A(4.0), `state.retakeTargetGrade`로 B+(3.5)·B0(3.0) 선택)으로 재수강 가정(den 유지, F→이수학점 취득 반영), 취득학점·졸업 인정학점(교양 45 상한) 재계산. 순수 함수들은 `tests/abandon-combined.test.js` 에서 `index.html` 원문을 추출해 단위 테스트한다.
 - `abandonRecommend(pl)` — `추천 조합` 버튼용: 포기 가능 과목을 낮은 성적 순으로 최대 6학점 + 겹치지 않는 C+ 이하 과목을 재수강 후보로 선택.
 - `abandonPlan(ovAb?, ovRt?)` — 대상 자격 계산: `completedSemesters()` + `state.status==='active'?1:0` 를 등록 횟수(`regSem`)로 보고 `semNeed`(기본 7, 약학 11)와 비교. 의과·적십자간호(`med_med`, `nur_nur`), 휴학(`leave`), 1회 한도 사용(`state.abandonUsed`)도 불가 사유에 포함.
   과목별 행 필드: 포기 판정(`ok`, `code`, `label`, `short`) 순서는 CAU세미나 → 0학점 → A+·P·NP·F → 재수강(같은 과목명 그룹에 `retake` 포함) → 전공필수·전공기초 → 교양(공통교양 이름·`GEN_COURSES` 매칭 시 `교필 불가`, 그 외 핵심·선택교양은 가능) → 교직과목 → 전공선택 → 자유선택 → 기타. 재수강 판정(`canRetake`, `retakeWhy`)은 C+ 이하(`_pts<=2.5`)·`_inc`·`!c.retake`·0학점/CAU세미나 제외. 반환값에 `sim:{cur, onlyAb, onlyRt, both}`(각 `gpa, den, earned, gradCredit, delta`), `after`(=onlyAb, 기존 호환), `retakeIds/retakeRows` 포함.
@@ -125,7 +125,17 @@ cau-gpa/
   구성: 한 줄 상태(미리 보기면 `정규학기 N/7회 · 재수강은 지금 가능` / 충족이면 `신청 가능`) → **4칸 요약** `현재 / 포기만 / 재수강만 / 동시 적용`(평점 2자리 + Δ + `N학점`, 목표 커트라인 도달 시 ✓·초록) → 취득·졸업인정 학점 한 줄 → `추천 조합` / `초기화` 버튼 → 과목별 `[포기]` `[재수강]` 토글 pill(불가 과목은 `교필 불가`·`전필 불가`·`A+ 불가`·`C+ 이하만`·`재수강 선택`·`포기 선택` 같은 1~2단어 사유로 비활성) → `제외 N과목` 접이식 → `규정 보기` 접이식(전체 조항 + `이미 사용했어요` 체크 `#abandonUsed`).
 - 이벤트: 클릭 `[data-act="abandon-fold"]`(접기/펼치기), `"aban-abandon"` / `"aban-retake"`(pill 토글, `data-id`), `"aban-recommend"`, `"abandon-clear"`(포기·재수강 모두 초기화); 변경 `#abandonUsed`.
 - `✨ AI` 내장 엔진: `aiAnswer()` 의 `abandon` 의도에서 `ap` 를 답하고, 질문에 `재수강` 이 함께 있으면 4가지 시나리오(현재/포기만/재수강만/동시 적용)와 취득·졸업인정 학점, 같은 과목 상호 배제(제20조의2 ③ 2호·Q9·④)를 답한다(선택이 없으면 추천 조합 기준으로 계산). 추천 질문 칩에 `학점포기+재수강 같이 하면?` 추가. 외부 LLM 시스템 프롬프트(`api/ai.js`)와 요청 컨텍스트(`creditAbandon.combinedSummary`·`retakeSelected`·`combinedRule`)에도 동일 규정이 들어 있다.
-- `state`: `abandonSel: []`, `abandonRetakeSel: []`, `abandonOpen: false`, `abandonUsed: false` (`defaultState`·`loadState`·`importJsonFile` 에서 정리).
+- `state`: `abandonSel: []`, `abandonRetakeSel: []`, `retakeTargetGrade: 'A'`, `abandonOpen: false`, `abandonUsed: false` (`defaultState`·`loadState`·`importJsonFile` 에서 정리).
+
+### 🔁 재수강 과목 직접 선택 (2️⃣/4️⃣ 재수강 필요량 · 실시간 학점 반영)
+- **단일 진실 원천**: `state.abandonRetakeSel`(과목 id 배열) + `state.retakeTargetGrade`(`'A'|'B+'|'B'`, B0는 내부 `'B'`). 재수강 카드·🏳️ 취득학점 포기·재수강 계산 카드·✨ AI 탭이 모두 같은 상태를 읽어 자동 동기화된다.
+- `RETAKE_TARGETS` / `retakeTargetKey(v)` / `retakeTargetInfo(v)` / `retakeTargetShort(v)` — 목표 성적 표(A 4.0·pts2 8, B+ 3.5·7, B0 3.0·6). 규정상 최고는 A(4.0)이며 B+/B0는 사용자가 가정을 낮춰 보는 시뮬레이션.
+- `retakeSimCalc(cur, sel, target)` — 순수 함수(테스트 추출 대상). 현재 `{gpa,s2,den,earned,lib,libMax,gradCredit}` + 선택 `{pts,credits,earned,isLib}[]` + `{pts2}` → `cur/after{gpa,delta,earned,gradCredit,den}`. 평점은 `gpaFloorOf`와 같은 셋째 자리 버림, F→이수학점 취득, 교양 45학점 상한 재계산(den 유지).
+- `retakeSimLive(cutGpa)` — `derived` + `state.abandonRetakeSel`(유효 후보만, 해결된 포기 선택 `abandonPlan().selIds`는 제외)을 `retakeSimCalc`로 계산. `retakeAbandonedSet()`은 포기 선택된 id 집합(재수강 카드에서 `포기 선택` 비활성 pill).
+- `retakePlan(m)` 은 후보에 `id` 포함·`x.retake`(이미 재수강 중) 제외, 누적표/가정표도 목표 성적 기준으로 계산.
+- `retakeCardHTML(pl, opts)` 상단: 목표 성적 pill(`data-act="retake-target"`) → 실시간 스트립(`현재 → 재수강 후` 평점+Δ·목표 도달/부족·취득학점·졸업인정학점) → `전부 선택`(`retake-all`)/`선택 해제`(`retake-none`) → 후보 목록(`retake-pick` 토글, 선택 시 `재수강 ✓`, 포기 선택 과목은 비활성 `포기 선택`). 기존 자동 ROI·가정표·규정은 `details.rc-auto-fold`(자동 ROI·가정표 보기)로 접힘.
+- 실시간 반영처(모두 "예상"으로 명시, 실제 입력 성적·학점은 그대로): `dashSimHTML()`(대시보드 `.dash-sim`), `keyStratHTML` 히어로 `재수강 반영` 줄·`지금 할 일`, `renderPrep` ① `.prep-sim`, `renderVerdict` `.vh-sim`, `renderProg`/`renderProgTransfer` 총 졸업학점 보조줄, `courseHTML` 과목행 `.c-retake.plan`·`.c-note.plan`, 재수강 `<summary>` 헤더(`선택 N과목 → 3.44 (+0.59) ✓ 도달`). `toggleRetake()`(실제 재수강 표시) 시 해당 과목을 계획 선택에서 제거.
+- `✨ AI`: `aiAnswer()` `retake` 의도에서 선택 과목 목록·예상 평점·취득/졸업인정학점·목표 도달 여부를 답하고, `aiRemoteContext` 에 `retakeSim` 추가(`api/ai.js` 시스템 프롬프트에도 목표 성적·시뮬레이션 명시).
 
 ## 5. AI 모델 갈아끼우기 (Vercel 환경변수만으로 1분)
 
