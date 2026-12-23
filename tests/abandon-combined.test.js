@@ -87,31 +87,76 @@ test('F 과목 재수강 → 이수학점 취득 + 교양 45학점 상한 재계
   assert.equal(sim.both.gpa, 3.40); // 68 / 20 = 3.40
 });
 
-test('같은 과목 포기+재수강 동시 선택 불가 · 최대 6학점 · 불가 과목 제외', () => {
+test('같은 과목 포기+재수강 동시 선택 불가 · 모든 과목 포기 계획 가능(규정상 불가는 ineligible) · 6학점 초과는 overCap 경고', () => {
   const rows = [
     { id: 'a', ok: true, credits: 3, canRetake: true },
     { id: 'b', ok: true, credits: 3, canRetake: true },
-    { id: 'c', ok: false, credits: 2, canRetake: true }, // 교필(포기 불가, 재수강 가능)
-    { id: 'd', ok: true, credits: 3, canRetake: false }, // B+(재수강 불가)
+    { id: 'c', ok: false, credits: 2, canRetake: true }, // 교필(규정상 포기 불가, 예상 선택은 가능)
+    { id: 'd', ok: true, credits: 3, canRetake: false }, // B+(재수강 불가, 포기 가능)
     { id: 'e', ok: true, credits: 3, canRetake: true }
   ];
   const r1 = resolve(rows, ['a', 'd', 'e'], ['a', 'b', 'c', 'd'], 6);
   // 재수강 유효 선택: 'a', 'b', 'c' ('d' 는 canRetake=false 라 제외 → rtDropped 1)
-  // 포기: 'a' 는 재수강 선택과 겹쳐 제외(상호 배제·재수강 우선), 'd' + 'e' = 6학점은 허용
+  // 포기: 'a' 는 재수강 선택과 겹쳐 제외(상호 배제·재수강 우선), 'd' + 'e' = 6학점
   assert.deepEqual(Array.from(r1.ab), ['d', 'e']);
   assert.equal(r1.usedCr, 6);
+  assert.equal(r1.overCap, false);
   assert.equal(r1.abDropped, 1);
   assert.deepEqual(Array.from(r1.rt), ['a', 'b', 'c']);
   assert.equal(r1.rtDropped, 1);
-  // 불가 과목은 포기 선택에서 제외
+  assert.deepEqual(Array.from(r1.ineligible), []);
+  // 규정상 포기 불가(ok:false) 교필도 예상 시뮬레이션을 위해 선택 가능 — ineligible 로 표시
   const r2 = resolve(rows, ['c'], [], 6);
-  assert.equal(r2.ab.length, 0);
-  assert.equal(r2.abDropped, 1);
-  // 최대 6학점 상한
+  assert.deepEqual(Array.from(r2.ab), ['c']);
+  assert.equal(r2.usedCr, 2);
+  assert.equal(r2.abDropped, 0);
+  assert.equal(r2.overCap, false);
+  assert.deepEqual(Array.from(r2.ineligible), ['c']);
+  // 6학점 초과도 막지 않고 선택 유지 · overCap=true 경고
   const r3 = resolve(rows, ['a', 'b', 'd'], [], 6);
-  assert.deepEqual(Array.from(r3.ab), ['a', 'b']);
-  assert.equal(r3.usedCr, 6);
-  assert.equal(r3.abDropped, 1);
+  assert.deepEqual(Array.from(r3.ab), ['a', 'b', 'd']);
+  assert.equal(r3.usedCr, 9);
+  assert.equal(r3.overCap, true);
+  assert.equal(r3.abDropped, 0);
+});
+
+test('전 과목 포기 계획(예상) 계산 — A+·F·P·CAU세미나·교필 45학점 상한 재계산 (수동 검산)', () => {
+  // before: 평점 3.00 (s2 72, den 12), 취득 12
+  const before = { gpa: 3.0, den: 12, s2: 72 };
+  // A+ 3학점 포기: s2 72-27=45, den 12-3=9 → 45/18 = 2.50, 취득 9
+  const aPlus = combine(before, 12, 0, 45, { s2: 27, den: 3, earned: 3, lib: 0 }, { s2: 0, earned: 0, lib: 0 });
+  assert.equal(aPlus.onlyAb.gpa, 2.50);
+  assert.equal(aPlus.onlyAb.den, 9);
+  assert.equal(aPlus.onlyAb.earned, 9);
+  assert.equal(aPlus.onlyAb.gradCredit, 9);
+  // F 3학점 포기: s2 변화 없음(0점), den 만 12-3=9 → 72/18 = 4.00, 취득은 원래 0이라 그대로 12
+  const fGrade = combine(before, 12, 0, 45, { s2: 0, den: 3, earned: 0, lib: 0 }, { s2: 0, earned: 0, lib: 0 });
+  assert.equal(fGrade.onlyAb.gpa, 4.00);
+  assert.equal(fGrade.onlyAb.den, 9);
+  assert.equal(fGrade.onlyAb.earned, 12);
+  assert.equal(fGrade.onlyAb.gradCredit, 12);
+  // P 2학점 포기: 평점(den·s2) 변화 없음, 취득학점만 12-2=10 → 3.00 유지
+  const pGrade = combine(before, 12, 0, 45, { s2: 0, den: 0, earned: 2, lib: 0 }, { s2: 0, earned: 0, lib: 0 });
+  assert.equal(pGrade.onlyAb.gpa, 3.00);
+  assert.equal(pGrade.onlyAb.den, 12);
+  assert.equal(pGrade.onlyAb.earned, 10);
+  assert.equal(pGrade.onlyAb.gradCredit, 10);
+  // CAU세미나(0학점 P/NP) 포기: 평점·취득·졸업인정 모두 변화 없음
+  const seminar = combine(before, 12, 0, 45, { s2: 0, den: 0, earned: 0, lib: 0 }, { s2: 0, earned: 0, lib: 0 });
+  assert.equal(seminar.onlyAb.gpa, 3.00);
+  assert.equal(seminar.onlyAb.earned, 12);
+  assert.equal(seminar.onlyAb.gradCredit, 12);
+  // 교필(P) 2학점 포기 → 교양 45학점 상한 재계산: lib 45→43, earned 45→43, 졸업인정 45→43
+  const libP = combine(before, 45, 45, 45, { s2: 0, den: 0, earned: 2, lib: 2 }, { s2: 0, earned: 0, lib: 0 });
+  assert.equal(libP.cur.gradCredit, 45);
+  assert.equal(libP.onlyAb.earned, 43);
+  assert.equal(libP.onlyAb.gradCredit, 43);
+  assert.equal(libP.onlyAb.gpa, 3.00);
+  // A+ 3학점 + F 3학점 함께 포기: s2 72-27=45, den 12-6=6 → 45/12 = 3.75, 취득 12-3=9
+  const bothAb = combine(before, 12, 0, 45, { s2: 27, den: 6, earned: 3, lib: 0 }, { s2: 0, earned: 0, lib: 0 });
+  assert.equal(bothAb.onlyAb.gpa, 3.75);
+  assert.equal(bothAb.onlyAb.den, 6);
+  assert.equal(bothAb.onlyAb.earned, 9);
 });
 
 test('retakeSimCalc — 목표 성적 A(4.0)/B+(3.5)/B0(3.0) · F→취득학점 상승 · 셋째 자리 버림 (수동 검산)', () => {
