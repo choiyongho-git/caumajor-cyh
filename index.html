@@ -633,11 +633,13 @@
   /* 🔮 만약 수업이 추가된다면? (가상 시뮬레이션) */
   .wi-quick{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px}
   .wi-quick .btn-soft,.wi-quick .btn-ghost,.wi-quick .btn{padding:7px 10px; font-size:11.5px; border-radius:10px}
-  .wi-row{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:7px; padding:8px; background:var(--card2); border-radius:12px}
-  .wi-row input.wi-name{flex:1 1 100px; min-width:0; width:auto; font-size:12px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:7px 9px; background:var(--card); color:var(--ink)}
-  .wi-row select, .wi-row input.wi-cr{font-size:11.5px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:6px 8px; background:var(--card); color:var(--ink)}
-  .wi-row input.wi-cr{width:56px; flex:none}
-  .wi-row .wi-del{flex:none; margin-left:auto; width:28px; height:28px; border-radius:9px; background:var(--card); color:var(--red); font-weight:800}
+  .wi-row{display:grid; grid-template-columns:minmax(0,1fr) 54px 78px 30px; grid-template-areas:"name name name del" "cat cr grade grade"; gap:6px; align-items:center; margin-top:7px; padding:8px; background:var(--card2); border-radius:12px}
+  .wi-row input.wi-name{grid-area:name; min-width:0; width:100%; min-height:34px; font-size:12px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:7px 9px; background:var(--card); color:var(--ink)}
+  .wi-row select{min-height:34px; width:100%; font-size:11.5px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:6px 22px 6px 8px; background-color:var(--card); background-position:right 6px center; color:var(--ink)}
+  .wi-row select[data-wf="cat"]{grid-area:cat}
+  .wi-row select[data-wf="grade"]{grid-area:grade}
+  .wi-row input.wi-cr{grid-area:cr; width:100%; min-height:34px; text-align:center; font-size:11.5px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:6px 4px; background:var(--card); color:var(--ink)}
+  .wi-row .wi-del{grid-area:del; width:28px; height:28px; border-radius:9px; background:var(--card); color:var(--red); font-weight:800}
   .wi-sum{margin-top:9px; padding:9px 11px; background:var(--card2); border-radius:12px; font-size:12px; line-height:1.7; color:var(--ink)}
   .wi-sum .wi-line{display:block}
   .wi-sum .wi-lb{display:inline-block; min-width:64px; font-weight:800; color:var(--muted); font-size:11px}
