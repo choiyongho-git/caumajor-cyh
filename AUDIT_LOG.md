@@ -2,9 +2,9 @@
 
 > **작업 기준 브랜치**: `nightly-audit` → `main` 머지 · **라이브**: https://cau.choiyongho.kr
 > **브랜치 refs / 커밋 SHA**
-> - `origin/nightly-audit` = `06954253b6e938deb2a0e0485206d2531c742ee1` (감사·구현 커밋)
-> - `origin/main` = `f0c5f0a2a87df45a990d9fac178c53ccf9e71a9f` (nightly-audit 머지 커밋 · **Vercel 배포·라이브 검증 완료**)
-> - 이 문서 갱신 커밋은 문서 전용 후속 커밋(코드 변경 없음)이라 검증 대상은 위 `f0c5f0a` 기준.
+> - `origin/nightly-audit` = `d701b6c` (감사·구현 `0695425` + 모바일 sticky 보정 `d701b6c`)
+> - `origin/main` = `611afcb` (nightly-audit 머지 커밋 · **Vercel 배포·라이브 검증 완료**)
+> - 이전 기록: 1차 머지 `f0c5f0a`(라이브 검증), 문서 갱신 `baafc12` · 이 문서의 마지막 갱신은 문서 전용 후속 커밋(코드 변경 없음)이라 검증 대상은 위 `611afcb` 기준.
 
 ---
 
@@ -20,7 +20,7 @@
 - **biz_gfin 정렬**: `MAJORS`의 글로벌금융전공 전공기초 `base` 12 → **18학점**(2026 공식 기준, `mainReqMin 39`, `noDouble`라 참고용). 감사 로그에 근거 기록.
 - **SEO·공유**: canonical/og:url/og:image/twitter 카드 → `https://cau.choiyongho.kr`, `og-image.png`(1200×630) 신규, JSON-LD `WebSite`+`WebApplication`, `favicon.svg`·`favicon-32.png`·`apple-touch-icon.png`(180×180)·`icon-192.png` 신규, h1 1개, robots/sitemap 도메인 통일.
 - **보안·캐시 헤더(`vercel.json`)**: `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options` + `/data/*` 1시간 캐시(stale-while-revalidate) + 정적 에셋 캐시.
-- **모바일(375/390/430)**: 5개 탭 + 새 패널 전부 페이지 가로 오버플로 0, 모달 내부 가로 오버플로 0. 주요 터치 타깃 44px 이상(서브탭·모드 탭·테마 버튼·모달 필 버튼/검색창/닫기·퀵 버튼·`.btn-soft/.btn-ghost`·관리자 문의 버튼 등).
+- **모바일(375/390/430)**: 5개 탭 + 새 패널 전부 페이지 가로 오버플로 0, 모달 내부 가로 오버플로 0. 스크롤 시 상단바(54px)와 sticky 서브탭(54px) 겹침 0. 주요 터치 타깃 44px 이상(서브탭·모드 탭·테마 버튼·모달 필 버튼/검색창/닫기·퀵 버튼·`.btn-soft/.btn-ghost`·관리자 문의 버튼 등).
 - **접근성**: `:focus-visible` 링, `prefers-reduced-motion`, 모달 `role="dialog" aria-modal="true"`, 열면 검색창 포커스·Esc 닫기·Tab 포커스 트랩·배경 스크롤 잠금·닫으면 이전 포커스 복귀, `aria-pressed`/`aria-expanded`.
 - **색 대비 개선(라이트)**: `--blue #3182F6→#2370E8`(흰 글자 대비 3.71→4.61:1), `--green #0B8F68→#087A5B`(4.84:1), `--red #F04452→#CF2B39`(4.54:1), `--muted #6B7684→#5E6977`(종이 배경 4.19→5.06:1). 다크 모드는 기존 값 유지(6:1 전후).
 - **에러/빈 상태**: 과목 DB 로딩 실패 시 안내+`다시 불러오기`(기존 학과 박스·빠르게 담기·새 패널 모두), 로드 실패 후 재시도 시 학과 기본 선택(복수전공 학과)까지 복구 확인.
@@ -48,8 +48,8 @@
 
 | 항목 | ref | SHA |
 |---|---|---|
-| 야간 작업 브랜치 | `origin/nightly-audit` | `06954253b6e938deb2a0e0485206d2531c742ee1` |
-| 배포 브랜치 | `origin/main` | `f0c5f0a2a87df45a990d9fac178c53ccf9e71a9f` |
+| 야간 작업 브랜치 | `origin/nightly-audit` | `d701b6c` (`0695425` → sticky 보정) |
+| 배포 브랜치 | `origin/main` | `611afcb` (f0c5f0a → baafc12 → 611afcb) |
 | 기준 HEAD | `main` (시작 시점) | `108f791` |
 | 산출물(코드) | `nightly-audit` | `index.html` · `data/cau-courses.json` · `vercel.json` · `robots.txt` · `sitemap.xml` · `favicon.svg` · `favicon-32.png` · `icon-192.png` · `apple-touch-icon.png` · `og-image.png` · `tests/caumajor-db-audit.test.js` |
 | 스크린샷(비커밋) | `/workspace/screenshots/caumajor-audit/` | `live_375/390/430_home.png`, `live_*_dept_panel(_dark).png`, `live_390_dept_panel_default(_dark).png`, `live_390_dept_panel_search.png` |
@@ -118,6 +118,7 @@
   - 5개 탭 모두 가로 오버플로 0, 모달 가로 오버플로 0(라이트·다크), **콘솔 에러 0 · 페이지 에러 0**.
   - 퀵 버튼 `📚 학과별 필수 과목` 노출, 모달 학과 96개·기준표 8칸·필 5개(전체 74 / 교필 8 / 전필 7 / 전선 52 / 전기 7 — 소프트웨어학부), 검색 `소프트 웨어`→2건, `communication in ENGLISH`·`컴퓨팅 사고` 매칭, `전필` 필터 7행, 결과 없음 빈 상태 → `↺ 초기화`로 74과목·`전체` 필 복귀, `partial`(일본어문학전공)·`unavailable`(건설시스템공학전공) 배지·note·링크, 소형 터치 타깃 0건.
   - 리뷰 배지 `모두와 공유`, 빈 상태 `아직 리뷰가 없어요. 첫 리뷰를 남겨 주세요.`.
+- **추가 보정(라이브 검증 중 발견)**: 스크롤 시 모바일 서브탭 `top:51px`이 상단바(54px)와 3px 겹치던 문제 → `top:54px`로 수정(main `611afcb`) 후 재배포·재검증(겹침 0, 라이브 0 problems). 스크린샷은 `/workspace/screenshots/caumajor-audit/`(비커밋).
 
 ---
 
