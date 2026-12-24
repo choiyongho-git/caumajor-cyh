@@ -32,7 +32,7 @@ function installFetch(store, extra) {
       if (op === 'LREM') { const i = store.rows.indexOf(cmd[3]); if (i >= 0) store.rows.splice(i, 1); return i >= 0 ? 1 : 0; }
       return null;
     };
-    const isMulti = String(url).endsWith('/multi');
+    const isMulti = String(url).endsWith('/multi-exec');
     const result = isMulti ? body.map(run).map((r) => ({ result: r })) : run(body);
     return { ok: true, status: 200, async json() { return { result }; }, async text() { return ''; } };
   };

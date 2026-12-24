@@ -125,7 +125,7 @@ async function upstashFetch(cfg, path, cmds) {
 function redis(cfg, cmd) { return upstashFetch(cfg, '', cmd); }
 
 async function redisMulti(cfg, cmds) {
-  var out = await upstashFetch(cfg, '/multi', cmds);
+  var out = await upstashFetch(cfg, '/multi-exec', cmds);
   if (Array.isArray(out)) {
     out.forEach(function (x) { if (x && x.error) throw new Error('Upstash multi error: ' + String(x.error).slice(0, 160)); });
   }
