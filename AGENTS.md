@@ -9,7 +9,7 @@
 | 항목 | 내용 |
 |---|---|
 | 서비스 | 중앙대학교 **복수전공(복전) · 전과** 전용 학점·졸업요건 계산기 (한국어, 모바일 390px 우선) |
-| 라이브 | https://caumajor-pro-cyh.vercel.app |
+| 라이브 | https://cau.choiyongho.kr (Vercel 기본 주소 caumajor-pro-cyh.vercel.app 도 동일 배포) |
 | 저장소 | https://github.com/choiyongho-git/caumajor-cyh (기본 브랜치 `main`) |
 | 스택 | 빌드 없는 정적 사이트(`index.html` 단일 파일, HTML/CSS/바닐라 JS 인라인) + 데이터(`data/cau-courses.json`) + 선택적 Vercel Serverless Function(`api/ai.js`, `api/lib/llm.js`) |
 | 배포 | `git push origin main` → Vercel 자동 배포 (`vercel.json` 포함) |
@@ -63,8 +63,8 @@ cau-gpa/
 - `meta`: 제목·생성일·설명·출처 목록. `genEd`: 교필(공통교양) 기준. `departments`: 96개 학과 배열.
 - 학과 필드: `id, college, name, coverage, coverageNote, curriculumUrl, sourceUrls, variants, courses[]`.
 - 과목 필드: `category`(전필/전선/전기), `credits`(숫자 또는 null), `gradeLevel`, `summary`, `code`, `variantNote`, `note`, `rawCategory`.
-- **현재 통계(JSON 집계)**: 총 **1,772과목** — 전필 **644** / 전선 **939** / 전기 **189**. 수록 학과 96개 중 과목 보유 84개.
-  커버리지 `full` **36** / `partial` **48** / `unavailable` **12**.
+- **현재 통계(JSON 집계, 2026-12-24)**: 총 **3,112과목** — 전필 **653** / 전선 **2,169** / 전기 **290**. 수록 학과 96개 중 과목 보유 87개.
+  커버리지 `full` **76** / `partial` **11** / `unavailable` **9**. 96/96 학과 `minCredits`(2026 기준 최소 이수학점) 수록.
   (`data/README.md` 상단 요약 일부가 이전 수치와 섞여 있을 수 있으니 **수치는 JSON·코드 기준**으로 확인.)
 - 커버리지 정의: `full` = 전공필수 + 전공선택(또는 전공) 확인 / `partial` = 2026 수강 및 학사안내의 전공필수만 수록 / `unavailable` = 공개 공식 자료에서 자동 확인 못 함(`courses: []`, 안내 링크만).
 - 교필 7과목(2026 기준): 글쓰기 · Communication in English · 앙트레프레너십시대의회계 · 창의와소통 · 컴퓨팅사고와인공지능리터러시(비공학) / AI시대문제해결을위한디자인사고(공학) · ACT · 한국사.
@@ -166,7 +166,7 @@ cau-gpa/
 | 자동 선택 | `AI_PROVIDER=auto` 또는 생략 | 키 있는 첫 프로바이더, 없으면 local |
 
 **적용**: Vercel → Project Settings → Environment Variables 저장 → **Deployments → Redeploy**. 환경변수 변경은 새 배포부터 반영.
-**확인**: `curl -s https://caumajor-pro-cyh.vercel.app/api/ai` → `configured:true, provider:"openai"` 등. 화면 ✨ AI 탭 배지가 `AI: OpenAI · gpt-4o-mini` 로 바뀌고, 질문 시 잠시 후 답변이 교체됨.
+**확인**: `curl -s https://cau.choiyongho.kr/api/ai` → `configured:true, provider:"openai"` 등. 화면 ✨ AI 탭 배지가 `AI: OpenAI · gpt-4o-mini` 로 바뀌고, 질문 시 잠시 후 답변이 교체됨.
 
 ## 6. 수정·검증 체크리스트
 
@@ -179,8 +179,8 @@ cau-gpa/
 4. 비밀값·개인정보 검사: `git diff --cached` 에 키·실명·학번·개인 성적 0건.
 5. 배포: `git push origin main` → Vercel 자동 배포. 라이브:
    - `curl -s -o /dev/null -w "%{http_code}" https://caumajor-pro-cyh.vercel.app` → 200
-   - `curl -s https://caumajor-pro-cyh.vercel.app/api/ai` → 200, `ok:true`
-   - `curl -s -X POST https://caumajor-pro-cyh.vercel.app/api/ai -H 'Content-Type: application/json' -d '{"question":"지금 평점으로 1지망 가능할까?"}'` → 200, `provider:"local"`, `fallback:true`, `answer:null` (키 없을 때)
+   - `curl -s https://cau.choiyongho.kr/api/ai` → 200, `ok:true`
+   - `curl -s -X POST https://cau.choiyongho.kr/api/ai -H 'Content-Type: application/json' -d '{"question":"지금 평점으로 1지망 가능할까?"}'` → 200, `provider:"local"`, `fallback:true`, `answer:null` (키 없을 때)
    - 화면에서 ✨ AI 탭 열고 질문 1회 → 내장 분석 답변 정상, 콘솔 에러 0.
 
 ## 7. 자주 하는 실수 방지
@@ -192,7 +192,7 @@ cau-gpa/
 - ❌ 취득학점 포기 규정을 임의로 완화해 **공식 규정인 것처럼** 안내(6학점 초과 허용, A+/P/F·교필·전필 허용, 7학기 미만 허용, 재수강 가능으로 안내). → 4장 규정 그대로. 단, **예상 시뮬레이션에서 모든 수강 과목을 선택해 보는 것**은 허용하되 반드시 `⚠ 규정상 불가(사유)` · `⚠ 규정상 최대 6학점 초과` 로 표시하고 실제 신청은 불가임을 함께 표기한다.
 - ❌ `index.html` 에서 `GEN_COURSES`(교필 7과목) 용어/기준을 `교양필수` 등으로 되돌리기. → **교필(공통교양)** 통일.
 - ❌ OCR 3배 업스케일·PSM 6·2차 PSM 4·폴백 4버튼 제거, 5개 탭 최신화(`compute→renderAll/refreshCalc`) 누락.
-- ❌ 거대 데이터(1,772과목)를 브라우저 메모리 외 다른 곳에 중복 하드코딩.
+- ❌ 거대 데이터(3,112과목)를 브라우저 메모리 외 다른 곳에 중복 하드코딩.
 
 ## 8. 향후 확장 방향 (로드맵 메모)
 
