@@ -1,13 +1,17 @@
 # CAU Major Pro — 야간 전수 감사 로그 (2026-12-24)
 
 > **작업 기준 브랜치**: `nightly-audit` → `main` 머지 · **라이브**: https://cau.choiyongho.kr
-> **브랜치 refs / 커밋 SHA**: (라이브 검증 후 최종 기록으로 갱신 예정)
+> **브랜치 refs / 커밋 SHA**
+> - `origin/nightly-audit` = `06954253b6e938deb2a0e0485206d2531c742ee1` (감사·구현 커밋)
+> - `origin/main` = `f0c5f0a2a87df45a990d9fac178c53ccf9e71a9f` (nightly-audit 머지 커밋 · **Vercel 배포·라이브 검증 완료**)
+> - 이 문서 갱신 커밋은 문서 전용 후속 커밋(코드 변경 없음)이라 검증 대상은 위 `f0c5f0a` 기준.
 
 ---
 
 ## ☀️ Morning Summary (아침에 가장 먼저 볼 것)
 
 ### ✅ 수정 완료 목록
+- **라이브 검증 완료(2026-12-24)**: `main` 머지·배포 후 https://cau.choiyongho.kr 를 375/390/430px Playwright로 전수 확인 — 5개 탭+새 패널 오버플로 0, 콘솔 에러 0, `/api/reviews` `count:0`, `/api/ai` local 폴백 정상.
 - **3,112과목 DB 통합**: `data/cau-courses.json`(96/96 학과 · 전필 653 / 전선 2,169 / 전기 290 · full 76 / partial 11 / unavailable 9 · 96/96 `minCredits` 2026 기준)을 작업 트리에서 그대로 커밋·배포.
 - **`📚 학과별 필수 과목` 퀵 버튼 신설**: 모든 탭 상단(모드 탭·서브탭 바로 아래)에 크게 노출 → 전용 모달 패널.
   - 96개 학과 **공백·대소문자 무시 검색**(학과명·단과대학명·학과 id), **최소 이수학점 기준표 8칸**(총 졸업 · 교필 최소 · 최소전공 · 전필 · 전선 · 전기 · 심화 · 복전 기준), 공개 안 된 값은 `—`, `2026 기준 · 참고용, 최종 확인은 학과 사무실·포털` + 공식 출처 링크 2종.
@@ -44,9 +48,11 @@
 
 | 항목 | ref | SHA |
 |---|---|---|
-| 야간 작업 브랜치 | `origin/nightly-audit` | (최종 기록 시 갱신) |
-| 배포 브랜치 | `origin/main` | (최종 기록 시 갱신) |
+| 야간 작업 브랜치 | `origin/nightly-audit` | `06954253b6e938deb2a0e0485206d2531c742ee1` |
+| 배포 브랜치 | `origin/main` | `f0c5f0a2a87df45a990d9fac178c53ccf9e71a9f` |
 | 기준 HEAD | `main` (시작 시점) | `108f791` |
+| 산출물(코드) | `nightly-audit` | `index.html` · `data/cau-courses.json` · `vercel.json` · `robots.txt` · `sitemap.xml` · `favicon.svg` · `favicon-32.png` · `icon-192.png` · `apple-touch-icon.png` · `og-image.png` · `tests/caumajor-db-audit.test.js` |
+| 스크린샷(비커밋) | `/workspace/screenshots/caumajor-audit/` | `live_375/390/430_home.png`, `live_*_dept_panel(_dark).png`, `live_390_dept_panel_default(_dark).png`, `live_390_dept_panel_search.png` |
 
 ---
 
@@ -103,7 +109,15 @@
 - 성능: 코스 DB 1MB JSON은 최초 1회 fetch 후 메모리 캐시(`courseDB`), `/data/*` 1시간 캐시 헤더.
 
 ### 6단계: 최종 검증 & 라이브
-- (라이브 검증 결과로 갱신 예정)
+- 단위 테스트: `node --test tests/*.test.js` → **94 / 94 pass** (신규 `tests/caumajor-db-audit.test.js` 포함).
+- `nightly-audit` push(0695425) → `main` 머지 머지커밋(f0c5f0a) push → Vercel 배포 완료(`content-length: 622020` = 로컬 `index.html`와 일치).
+- 라이브 헤더: `x-content-type-options: nosniff`, `referrer-policy`, `permissions-policy`, `x-frame-options: SAMEORIGIN`, `cache-control: public, max-age=0, must-revalidate` 확인.
+- 라이브 에셋: `favicon.svg`·`favicon-32.png`·`apple-touch-icon.png`·`icon-192.png`·`og-image.png`·`robots.txt`·`sitemap.xml`·`data/cau-courses.json` 모두 **200**.
+- 라이브 API: `GET /api/reviews` → `{ok:true, mode:"shared", count:0, reviews:[]}`, `GET /api/ai` → `configured:false, provider:"local", fallback:true`, `POST /api/ai` → `engine:"local", fallback:true, answer:null` (무키 폴백).
+- **라이브 Playwright(https://cau.choiyongho.kr) 375 / 390 / 430px**:
+  - 5개 탭 모두 가로 오버플로 0, 모달 가로 오버플로 0(라이트·다크), **콘솔 에러 0 · 페이지 에러 0**.
+  - 퀵 버튼 `📚 학과별 필수 과목` 노출, 모달 학과 96개·기준표 8칸·필 5개(전체 74 / 교필 8 / 전필 7 / 전선 52 / 전기 7 — 소프트웨어학부), 검색 `소프트 웨어`→2건, `communication in ENGLISH`·`컴퓨팅 사고` 매칭, `전필` 필터 7행, 결과 없음 빈 상태 → `↺ 초기화`로 74과목·`전체` 필 복귀, `partial`(일본어문학전공)·`unavailable`(건설시스템공학전공) 배지·note·링크, 소형 터치 타깃 0건.
+  - 리뷰 배지 `모두와 공유`, 빈 상태 `아직 리뷰가 없어요. 첫 리뷰를 남겨 주세요.`.
 
 ---
 
