@@ -889,6 +889,8 @@
   .rv-item-del{margin-left:auto; font-size:11px; font-weight:700; color:var(--muted); padding:3px 6px; border-radius:8px; background:var(--card)}
   .rv-item-text{margin:6px 0 0; font-size:12.5px; line-height:1.55; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere}
   .rv-empty{margin:6px 0 0; font-size:11.5px; color:var(--muted); text-align:center}
+  .rv-empty.rv-loading{padding-top:10px}
+  .rv-empty .rv-retry{display:inline-flex; align-items:center; margin-left:6px; padding:4px 10px; font-size:11.5px; min-height:0; border-radius:8px; vertical-align:middle}
   .admin-card{display:flex; align-items:center; justify-content:space-between; gap:8px 10px; flex-wrap:wrap; padding:14px 16px}
   .ac-lbl{font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.5}
   .ac-mail{font-size:13.5px; font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:-.01em; overflow-wrap:anywhere}
@@ -1129,7 +1131,7 @@
     <section class="card review-card" id="reviewCard" aria-labelledby="reviewTitle">
       <div class="rv-head">
         <h2 id="reviewTitle">⭐ 리뷰 &amp; 피드백</h2>
-        <span class="badge">이 브라우저에 저장</span>
+        <span class="badge" id="rvModeBadge">불러오는 중</span>
       </div>
       <p class="hint" style="margin-bottom:0">사용해 본 느낌이나 불편한 점을 남겨 주세요. 더 나은 계산기로 고칠게요.</p>
       <details class="rv-fold" id="rvFold">
@@ -1157,7 +1159,7 @@
             <button type="submit" class="btn rv-submit" id="rvSubmit">리뷰 남기기</button>
             <a class="btn-ghost" id="rvMail" href="mailto:cyh050404@naver.com">메일로 보내기</a>
           </div>
-          <p class="tiny" style="margin:0">작성한 리뷰는 이 브라우저에 저장돼요.</p>
+          <p class="tiny" id="rvNote" style="margin:0">작성한 리뷰는 모든 방문자에게 함께 보여요.</p>
         </form>
       </details>
       <div class="rv-avg" id="rvAvg" hidden>
@@ -5916,6 +5918,7 @@
       if(act === 'copy-admin-email'){ copyAdminEmail(); return; }
       if(act === 'rv-star'){ rvSetStar(Number(b.getAttribute('data-v'))); return; }
       if(act === 'rv-del'){ rvDelete(b.getAttribute('data-id')); return; }
+      if(act === 'rv-retry'){ rvMode = 'loading'; rvApplyMode(); rvRender(); rvLoadServer(); return; }
       if(act === 'toggle-sem'){
         var sem = b.getAttribute('data-sem');
         if(ui.open[sem]) delete ui.open[sem]; else ui.open[sem] = true;
@@ -7162,12 +7165,19 @@
 
   /* ============================================================
      ⭐ 리뷰 & 피드백 · 관리자 문의
-     정적 사이트라 리뷰는 이 브라우저(localStorage)에만 저장하고,
-     보내고 싶은 리뷰·문의는 메일로 관리자에게 바로 보낼 수 있어요.
+     리뷰는 GET/POST/DELETE /api/reviews (Upstash Redis 공용 DB)로
+     모든 방문자가 실시간으로 함께 봐요. 서버 DB가 없는 환경(mode:'local')
+     에서만 예전처럼 localStorage에 저장하고,
+     보내고 싶은 리뷰·문의는 언제든 메일로 관리자에게 바로 보낼 수 있어요.
      ============================================================ */
   var RV_ADMIN_EMAIL = 'cyh050404@naver.com';
-  var RV_KEY = 'caumajor-reviews-v1';
+  var RV_KEY = 'caumajor-reviews-v1';                  // 로컬 폴백(서버 DB 없을 때)만 사용
+  var RV_TOKENS_KEY = 'caumajor-review-tokens-v1';      // 내가 남긴 리뷰의 deleteToken { id: token }
+  var RV_SHARED_NOTE = '작성한 리뷰는 모든 방문자에게 함께 보여요.';
+  var RV_LOCAL_NOTE = '작성한 리뷰는 이 브라우저에 저장돼요.';
   var reviews = [];
+  var rvMode = 'loading'; // loading | shared | local | error
+  var rvBusy = false;
   var rvRating = 0;
 
   function rvStarStr(n){
@@ -7180,7 +7190,55 @@
     var mm = String(d.getMonth() + 1), dd = String(d.getDate());
     return d.getFullYear() + '.' + (mm.length < 2 ? '0' + mm : mm) + '.' + (dd.length < 2 ? '0' + dd : dd);
   }
-  function rvLoad(){
+  function rvApiError(msg){
+    var e = new Error(msg);
+    e.userMessage = msg;
+    return e;
+  }
+  function rvReadJson(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){ return { res: res, data: data || {} }; });
+  }
+
+  /* ── 내가 남긴 리뷰의 deleteToken (이 브라우저에만 저장) ── */
+  function rvLoadTokens(){
+    try{
+      var raw = localStorage.getItem(RV_TOKENS_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+    }catch(e){ return {}; }
+  }
+  function rvSaveTokens(obj){
+    try{ localStorage.setItem(RV_TOKENS_KEY, JSON.stringify(obj)); }catch(e){}
+  }
+  function rvGetToken(id){
+    var m = rvLoadTokens();
+    return m[id] ? String(m[id]) : '';
+  }
+  function rvSetToken(id, token){
+    var m = rvLoadTokens();
+    if(token) m[id] = token; else delete m[id];
+    rvSaveTokens(m);
+  }
+
+  function rvNormalizeServer(r){
+    if(!r || typeof r !== 'object') return null;
+    var rating = Math.round(Number(r.rating) || 0);
+    var text = String(r.text == null ? '' : r.text).slice(0, 300);
+    if(rating < 1 || rating > 5 || !text) return null;
+    var createdAt = String(r.createdAt || '');
+    var ts = Date.parse(createdAt);
+    if(!isFinite(ts)) ts = 0;
+    return {
+      id: String(r.id || ''),
+      rating: rating,
+      nickname: String(r.nickname == null || r.nickname === '' ? '익명' : r.nickname).slice(0, 20),
+      project: String(r.project || 'CAU Major Pro'),
+      text: text,
+      createdAt: createdAt,
+      ts: ts
+    };
+  }
+  function rvLoadLocal(){
     var raw = null;
     try{ raw = localStorage.getItem(RV_KEY); }catch(e){}
     if(!raw) return [];
@@ -7189,29 +7247,58 @@
     if(!Array.isArray(arr)) return [];
     return arr.filter(function(r){ return r && typeof r === 'object'; }).map(function(r){
       var rating = Math.round(Number(r.rating) || 0);
+      var createdAt = r.createdAt ? String(r.createdAt) : (r.ts ? new Date(Number(r.ts)).toISOString() : '');
       return {
         id: String(r.id || ('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7))),
         rating: rating,
-        nick: String(r.nick || '익명').slice(0, 20),
+        nickname: String(r.nickname || r.nick || '익명').slice(0, 20),
+        project: 'CAU Major Pro',
         text: String(r.text || '').slice(0, 300),
-        ts: Number(r.ts) || 0
+        createdAt: createdAt,
+        ts: Number(r.ts) || (Date.parse(createdAt) || 0)
       };
     }).filter(function(r){ return r.rating >= 1 && r.rating <= 5 && r.text; })
       .sort(function(a, b){ return b.ts - a.ts; });
   }
-  function rvSave(){
+  function rvSaveLocal(){
     try{ localStorage.setItem(RV_KEY, JSON.stringify(reviews)); }catch(e){}
+  }
+  function rvCanDelete(r){
+    return rvMode === 'local' ? true : !!rvGetToken(r.id);
+  }
+  function rvApplyMode(){
+    var badge = document.getElementById('rvModeBadge');
+    var note = document.getElementById('rvNote');
+    var label = rvMode === 'shared' ? '모두와 공유' : rvMode === 'local' ? '이 브라우저에 저장' : rvMode === 'error' ? '연결 오류' : '불러오는 중';
+    if(badge) badge.textContent = label;
+    if(note) note.textContent = rvMode === 'local' ? RV_LOCAL_NOTE : RV_SHARED_NOTE;
   }
   function rvRender(){
     var listEl = document.getElementById('rvList');
     var avgEl = document.getElementById('rvAvg');
     var emptyEl = document.getElementById('rvEmpty');
     if(!listEl) return;
+    if(rvMode === 'loading'){
+      listEl.innerHTML = '';
+      if(avgEl) avgEl.hidden = true;
+      if(emptyEl){ emptyEl.hidden = false; emptyEl.className = 'rv-empty rv-loading'; emptyEl.textContent = '리뷰를 불러오는 중…'; }
+      return;
+    }
+    if(rvMode === 'error'){
+      listEl.innerHTML = '';
+      if(avgEl) avgEl.hidden = true;
+      if(emptyEl){
+        emptyEl.hidden = false;
+        emptyEl.className = 'rv-empty';
+        emptyEl.innerHTML = '<span>리뷰를 불러오지 못했어요.</span> <button type="button" class="btn-ghost rv-retry" data-act="rv-retry">다시 시도</button>';
+      }
+      return;
+    }
     reviews.sort(function(a, b){ return b.ts - a.ts; });
     if(!reviews.length){
       listEl.innerHTML = '';
       if(avgEl) avgEl.hidden = true;
-      if(emptyEl) emptyEl.hidden = false;
+      if(emptyEl){ emptyEl.hidden = false; emptyEl.className = 'rv-empty'; emptyEl.textContent = '아직 리뷰가 없어요. 첫 리뷰를 남겨 주세요.'; }
       return;
     }
     var total = 0;
@@ -7223,16 +7310,45 @@
     var stEl = document.getElementById('rvAvgStars'); if(stEl) stEl.textContent = rvStarStr(avg);
     var cEl = document.getElementById('rvAvgCount'); if(cEl) cEl.textContent = reviews.length + '개';
     listEl.innerHTML = reviews.map(function(r){
+      var del = rvCanDelete(r)
+        ? '<button type="button" class="rv-item-del" data-act="rv-del" data-id="' + esc(r.id) + '" aria-label="내 리뷰 삭제">삭제</button>'
+        : '';
       return '<article class="rv-item" data-id="' + esc(r.id) + '">' +
         '<div class="rv-item-top">' +
           '<span class="rv-item-stars" aria-label="별점 ' + r.rating + '점">' + rvStarStr(r.rating) + '</span>' +
-          '<span class="rv-item-nick">' + esc(r.nick) + '</span>' +
+          '<span class="rv-item-nick">' + esc(r.nickname) + '</span>' +
           '<span class="rv-item-date">' + esc(rvFmtDate(r.ts)) + '</span>' +
-          '<button type="button" class="rv-item-del" data-act="rv-del" data-id="' + esc(r.id) + '" aria-label="내 리뷰 삭제">삭제</button>' +
+          del +
         '</div>' +
         '<p class="rv-item-text">' + esc(r.text) + '</p>' +
       '</article>';
     }).join('');
+  }
+  function rvLoadServer(opts){
+    opts = opts || {};
+    if(rvMode === 'loading' && !opts.silent) rvRender();
+    return fetch('/api/reviews', { headers: { 'Accept': 'application/json' }, cache: 'no-store' })
+      .then(function(res){
+        if(!res.ok) throw rvApiError('리뷰를 불러오지 못했어요.');
+        return res.json();
+      })
+      .then(function(data){
+        if(data && data.mode === 'shared' && Array.isArray(data.reviews)){
+          rvMode = 'shared';
+          reviews = data.reviews.map(rvNormalizeServer).filter(Boolean);
+        } else {
+          rvMode = 'local';
+          reviews = rvLoadLocal();
+        }
+        rvApplyMode();
+        rvRender();
+      })
+      .catch(function(){
+        if(opts.silent && (rvMode === 'shared' || rvMode === 'local')) return; // 조용한 새로고침 실패 → 기존 목록 유지
+        rvMode = 'error';
+        rvApplyMode();
+        rvRender();
+      });
   }
   function rvSetStar(n){
     rvRating = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
@@ -7269,7 +7385,21 @@
     ].join('\n');
     a.href = 'mailto:' + RV_ADMIN_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
+  function rvSetBusy(busy){
+    rvBusy = busy;
+    var btn = document.getElementById('rvSubmit');
+    if(!btn) return;
+    btn.disabled = busy;
+    btn.textContent = busy ? '남기는 중…' : '리뷰 남기기';
+  }
+  function rvResetForm(){
+    var textEl = document.getElementById('rvText'); if(textEl) textEl.value = '';
+    var nickEl = document.getElementById('rvNick'); if(nickEl) nickEl.value = '';
+    var cnt = document.getElementById('rvCount'); if(cnt) cnt.textContent = '0';
+    rvSetStar(0);
+  }
   function rvSubmit(){
+    if(rvBusy) return;
     var errEl = document.getElementById('rvErr');
     var textEl = document.getElementById('rvText');
     var text = textEl ? String(textEl.value || '').trim().slice(0, 300) : '';
@@ -7285,26 +7415,72 @@
     if(errEl) errEl.hidden = true;
     var nickEl = document.getElementById('rvNick');
     var nick = nickEl && String(nickEl.value || '').trim() ? String(nickEl.value).trim().slice(0, 20) : '익명';
-    reviews.unshift({
-      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      rating: rvRating,
-      nick: nick,
-      text: text,
-      ts: Date.now()
-    });
-    rvSave();
-    rvRender();
-    if(textEl) textEl.value = '';
-    if(nickEl) nickEl.value = '';
-    var cnt = document.getElementById('rvCount'); if(cnt) cnt.textContent = '0';
-    rvSetStar(0);
-    toast('리뷰가 저장됐어요');
+
+    if(rvMode === 'local'){
+      reviews.unshift({
+        id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        rating: rvRating,
+        nickname: nick,
+        project: 'CAU Major Pro',
+        text: text,
+        createdAt: new Date().toISOString(),
+        ts: Date.now()
+      });
+      rvSaveLocal();
+      rvRender();
+      rvResetForm();
+      toast('리뷰가 저장됐어요');
+      return;
+    }
+
+    rvSetBusy(true);
+    fetch('/api/reviews', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ rating: rvRating, text: text, nickname: nick })
+    })
+      .then(rvReadJson)
+      .then(function(out){
+        if(!out.res.ok) throw rvApiError((out.data && out.data.message) || '리뷰를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+        var saved = rvNormalizeServer(out.data && out.data.review);
+        if(saved && saved.id && out.data.deleteToken) rvSetToken(saved.id, String(out.data.deleteToken));
+        if(saved){ reviews.push(saved); reviews.sort(function(a, b){ return b.ts - a.ts; }); }
+        rvMode = 'shared';
+        rvApplyMode();
+        rvRender();
+        rvResetForm();
+        toast('리뷰가 남겨졌어요');
+      })
+      .catch(function(err){
+        if(errEl){ errEl.textContent = (err && err.userMessage) || '리뷰를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.'; errEl.hidden = false; }
+      })
+      .then(function(){ rvSetBusy(false); });
   }
   function rvDelete(id){
-    reviews = reviews.filter(function(r){ return r.id !== id; });
-    rvSave();
-    rvRender();
-    toast('리뷰를 삭제했어요');
+    if(rvMode === 'local'){
+      reviews = reviews.filter(function(r){ return r.id !== id; });
+      rvSaveLocal();
+      rvRender();
+      toast('리뷰를 삭제했어요');
+      return;
+    }
+    var token = rvGetToken(id);
+    if(!token) return; // 내가 남긴 리뷰(이 브라우저에 토큰이 있는 리뷰)만 삭제 가능
+    fetch('/api/reviews?id=' + encodeURIComponent(id), {
+      method: 'DELETE',
+      headers: { 'X-Delete-Token': token }
+    })
+      .then(rvReadJson)
+      .then(function(out){
+        if(!out.res.ok && out.res.status !== 404) throw rvApiError((out.data && out.data.message) || '리뷰를 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.');
+        rvSetToken(id, '');
+        reviews = reviews.filter(function(r){ return r.id !== id; });
+        rvRender();
+        toast('리뷰를 삭제했어요');
+      })
+      .catch(function(err){
+        toast((err && err.userMessage) || '리뷰를 삭제하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      });
   }
   function copyAdminEmail(){
     var ok = function(){ toast('복사됨'); };
@@ -7326,8 +7502,9 @@
     } else fallback();
   }
   function rvInit(){
-    reviews = rvLoad();
+    rvApplyMode();
     rvRender();
+    rvLoadServer();
     var textEl = document.getElementById('rvText');
     if(textEl){
       textEl.addEventListener('input', function(){
@@ -7342,6 +7519,14 @@
     if(mailEl) mailEl.addEventListener('click', rvUpdateMailto);
     var formEl = document.getElementById('rvForm');
     if(formEl) formEl.addEventListener('submit', function(e){ e.preventDefault(); rvSubmit(); });
+    /* 펼칠 때·탭으로 돌아올 때 최신 리뷰로 조용히 새로고침 (다른 방문자 리뷰 반영) */
+    var foldEl = document.getElementById('rvFold');
+    if(foldEl) foldEl.addEventListener('toggle', function(){
+      if(foldEl.open && rvMode !== 'loading' && rvMode !== 'local') rvLoadServer({ silent: true });
+    });
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && rvMode !== 'loading' && rvMode !== 'local') rvLoadServer({ silent: true });
+    });
     rvUpdateMailto();
   }
 

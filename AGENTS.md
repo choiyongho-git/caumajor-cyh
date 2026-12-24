@@ -76,7 +76,8 @@ cau-gpa/
 - `졸업요건`: `#progCard`(달성률·10항목 체크리스트, 그중 `⑤-2 교필(공통교양) 7과목 이수`) · `#checkCard` · `#simCard`(목표 학점 시뮬레이터).
 - `커트라인`: `#cutCard`(3년 추이·공식/수기 추정 구분·전과 모집 정보).
 - `✨ AI`: `#aiChat` · 추천 질문 칩 7개(`AI_CHIPS`) · `#aiInput` · `#aiBadge`(내장 분석 / AI: 프로바이더 · 모델).
-- 하단 고정(모든 탭 공통, 탭 패널 밖) — `#reviewCard` **⭐ 리뷰 & 피드백**(기본 접힘 `#rvFold`; 별점 1~5·닉네임(기본 익명)·300자 리뷰 → `localStorage['caumajor-reviews-v1']` 저장, 평균·개수·최신순 목록·본인 리뷰 삭제, `이 브라우저에 저장돼요` 안내, `메일로 보내기` = `mailto:cyh050404@naver.com` 제목 `[CAU Major Pro 리뷰]`) · `#adminContact` **관리자 문의** (`cyh050404@naver.com`, `복사`(토스트 `복사됨`) / `메일 보내기`).
+- 하단 고정(모든 탭 공통, 탭 패널 밖) — `#reviewCard` **⭐ 리뷰 & 피드백**(기본 접힘 `#rvFold`; 별점 1~5·닉네임(기본 익명)·300자 리뷰 → **공용 DB(Upstash Redis · `api/reviews.js`, 키 `reviews:cau`)**, 평균·개수·최신순 목록·본인 리뷰 삭제, `작성한 리뷰는 모든 방문자에게 함께 보여요.` 안내·배지 `모두와 공유`, `메일로 보내기` = `mailto:cyh050404@naver.com` 제목 `[CAU Major Pro 리뷰]`) · `#adminContact` **관리자 문의** (`cyh050404@naver.com`, `복사`(토스트 `복사됨`) / `메일 보내기`).
+  - 공용 DB: `GET/POST/DELETE /api/reviews`, `GET` 응답 `{ id, rating, nickname, project, text, createdAt }` 만(deleteToken·ipHash 비노출), 내 리뷰의 deleteToken 은 `localStorage['caumajor-review-tokens-v1']` 에만 저장해 삭제 버튼이 내 리뷰에만 보임. env 없을 때(`mode:'local'`)만 `localStorage['caumajor-reviews-v1']` 폴백.
 
 ### OCR 파이프라인 (`해당 함수: preprocessForOcr / ocrImageCanvas / handleCaptureFile`)
 - 이미지: **3배 업스케일**(최대 4800px) + 그레이스케일(`gray`) → Tesseract.js(`kor+eng`, PSM **6**) 1차 → 결과 0건이면 흑백(`bw`) + PSM **4** 2차 재시도.
@@ -99,6 +100,17 @@ cau-gpa/
 | `GEMINI_API_KEY` | 선택 | llm.js | Google Gemini 키 |
 | `ANTHROPIC_API_KEY` | 선택 | llm.js | Anthropic Claude 키 |
 | `AI_TIMEOUT_MS` | 선택 | llm.js | LLM 타임아웃 ms (기본 8000, 100~9000 보정) |
+| `KV_REST_API_URL` | 선택(리뷰 공유) | api/reviews.js | Upstash Redis REST URL — Vercel Upstash 연동(`yongho-reviews-db`)이 자동 주입 |
+| `KV_REST_API_TOKEN` | 선택(리뷰 공유) | api/reviews.js | Upstash Redis REST 토큰(서버에서만). 없으면 `mode:'local'` 폴백 |
+| `NOTIFY_WEBHOOK_URL` | 선택 | api/reviews.js | 새 리뷰를 JSON으로 POST할 웹훅 |
+| `RESEND_API_KEY` | 선택 | api/reviews.js | 새 리뷰를 `NOTIFY_TO_EMAIL`(기본 `cyh050404@naver.com`)로 메일 발송(Resend) |
+| `NOTIFY_TO_EMAIL` / `NOTIFY_FROM_EMAIL` | 선택 | api/reviews.js | 알림 메일 수신/발신 주소 |
+
+### `/api/reviews` 계약
+- `GET /api/reviews` → `{ ok:true, mode:'shared', site, count, reviews:[ { id, rating, nickname, project, text, createdAt } ] }` 최신순 최대 200개(deleteToken·ipHash 절대 미포함). env 없으면 `{ ok:true, mode:'local', site, count:0, reviews:[] }`.
+- `POST /api/reviews` body `{ rating(1~5 정수), text(1~300자), nickname?(기본 익명, 20자), project? }` → `201 { ok:true, mode:'shared', review, deleteToken }`(deleteToken은 만든 사람에게 1회만). IP 해시 기준 10초에 1개·1시간에 10개 제한(`429 rate_limited` + `retryAfter`).
+- `DELETE /api/reviews?id=<id>` + 헤더 `X-Delete-Token` → 토큰 일치 시에만 삭제(`403 invalid_token`, `404 not_found`).
+- 알림 훅(선택·실패해도 저장·응답 영향 없음): `NOTIFY_WEBHOOK_URL` 또는 `RESEND_API_KEY`.
 
 ### `/api/ai` 계약
 - `GET /api/ai` → `{ ok:true, configured:boolean, provider, model|null, fallback:!configured }` (키·URL 미노출). 프런트는 ✨ AI 탭을 열 때 1회 호출해 배지(`내장 분석` / `AI: OpenAI · gpt-4o-mini`)를 결정한다.
@@ -158,8 +170,8 @@ cau-gpa/
 
 ## 6. 수정·검증 체크리스트
 
-1. 문법: `node --check api/ai.js api/lib/llm.js` + `index.html` 인라인 `<script>` 본문 `node --check`.
-2. 단위 테스트: `node --test tests/llm.test.js tests/ai-handler.test.js tests/abandon-combined.test.js` (프로바이더 4종 성공·선택·타임아웃·HTTP 오류·무키 폴백·입력 길이 제한·키 비노출 + 포기+재수강 동시 시뮬레이션 4가지 시나리오/상호 배제/6학점 상한).
+1. 문법: `node --check api/ai.js api/lib/llm.js api/reviews.js` + `index.html` 인라인 `<script>` 본문 `node --check`.
+2. 단위 테스트: `node --test tests/llm.test.js tests/ai-handler.test.js tests/reviews-handler.test.js tests/abandon-combined.test.js` (프로바이더 4종 성공·선택·타임아웃·HTTP 오류·무키 폴백·입력 길이 제한·키 비노출 + 리뷰 GET/POST/DELETE·검증·속도제한·알림 훅 + 포기+재수강 동시 시뮬레이션 4가지 시나리오/상호 배제/6학점 상한).
 3. UI (390px 모바일 뷰, 콘솔 에러 0):
    - 5개 탭 전환·3초 입력 시 즉시 갱신, OCR/포탈 파서는 변경 시 회귀 확인.
    - 🎯 준비·전략: 재수강 ROI 카드 + 🏳️ 취득학점 포기제도 접이식. 2학년(등록 3회)이면 경고 문구, 4학년 1학기 재학(등록 7회)이면 신청 자격 충족. 과목 선택 6학점 초과 시 `⚠ 규정상 최대 6학점 초과` 경고(차단하지 않고 예상치만 반영), 평점 변화(셋째 자리 버림) 검산, 규정상 불가 과목(교필/전필·전기/A+·P·N/P·F/재수강/CAU세미나)도 [포기] 선택 가능 + `⚠ 규정상 불가(사유)` 경고 태그 표시.
