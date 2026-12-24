@@ -848,6 +848,52 @@
     .pv-row select.pv-grade{width:66px}
     .pv-row input.pv-cr{width:48px}
   }
+
+  /* ---------- ⭐ 리뷰 & 피드백 · 관리자 문의 (모든 탭 하단 고정 카드) ---------- */
+  .review-card{padding:16px 18px}
+  .rv-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px}
+  .rv-head h2{font-size:16px; font-weight:800; letter-spacing:-.02em}
+  .rv-fold{margin:10px 0 0}
+  .rv-fold > summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background:var(--blue-soft); color:var(--blue-ink); font-size:13.5px; font-weight:800; border-radius:12px; padding:11px 13px}
+  .rv-fold > summary::-webkit-details-marker{display:none}
+  .rv-fold > summary::after{content:'▾'; font-size:12px; transition:transform .2s}
+  .rv-fold[open] > summary::after{transform:rotate(180deg)}
+  .rv-fold[open] > summary{margin-bottom:10px}
+  .rv-form{display:flex; flex-direction:column; gap:9px}
+  .rv-stars{display:flex; align-items:center; gap:2px; flex-wrap:wrap}
+  .rv-star{width:38px; height:38px; display:grid; place-items:center; font-size:23px; line-height:1; color:var(--muted); opacity:.4;
+    border-radius:10px; transition:transform .12s ease, opacity .15s ease, color .15s ease}
+  .rv-star.on{color:var(--amber); opacity:1}
+  .rv-star:active{transform:scale(.9)}
+  .rv-stars-lbl{margin-left:6px; font-size:11.5px; font-weight:700; color:var(--muted)}
+  .rv-form .field{margin:0}
+  .rv-form label{display:block; font-size:12px; font-weight:700; color:var(--muted); margin:0 0 5px 2px}
+  .rv-text{min-height:84px; font-size:13.5px}
+  .rv-count{margin:-4px 2px 0; text-align:right; font-size:11px; font-weight:600; color:var(--muted)}
+  .rv-err{margin:0; font-size:12px; font-weight:700; color:var(--red); background:var(--red-soft); border-radius:10px; padding:8px 10px}
+  .rv-err[hidden]{display:none}
+  .rv-submit{flex:1 1 auto; font-size:13.5px; padding:11px 14px; min-height:44px}
+  .rv-form a.btn-ghost, .ac-btns a.btn-ghost{text-decoration:none; display:inline-flex; align-items:center; justify-content:center}
+  .rv-avg{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:12px 0 0; padding-top:10px; border-top:1px solid var(--line)}
+  .rv-avg[hidden], .rv-empty[hidden]{display:none}
+  .rv-avg-score{font-size:20px; font-weight:800; letter-spacing:-.02em}
+  .rv-avg-stars{font-size:13px; letter-spacing:1px; color:var(--amber); font-weight:800}
+  .rv-avg-count{font-size:11.5px; color:var(--muted); font-weight:700}
+  .rv-list{display:flex; flex-direction:column; gap:8px; margin-top:8px}
+  .rv-item{background:var(--card2); border-radius:14px; padding:11px 12px}
+  .rv-item-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .rv-item-stars{font-size:12.5px; letter-spacing:1px; color:var(--amber); font-weight:800}
+  .rv-item-nick{font-size:12.5px; font-weight:800}
+  .rv-item-date{font-size:10.5px; color:var(--muted); font-weight:600}
+  .rv-item-del{margin-left:auto; font-size:11px; font-weight:700; color:var(--muted); padding:3px 6px; border-radius:8px; background:var(--card)}
+  .rv-item-text{margin:6px 0 0; font-size:12.5px; line-height:1.55; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere}
+  .rv-empty{margin:6px 0 0; font-size:11.5px; color:var(--muted); text-align:center}
+  .admin-card{display:flex; align-items:center; justify-content:space-between; gap:8px 10px; flex-wrap:wrap; padding:14px 16px}
+  .ac-lbl{font-size:12.5px; font-weight:700; color:var(--muted); line-height:1.5}
+  .ac-mail{font-size:13.5px; font-weight:800; color:var(--ink); text-decoration:none; letter-spacing:-.01em; overflow-wrap:anywhere}
+  .ac-btns{display:inline-flex; gap:6px; margin-left:auto}
+  .ac-btns .btn-ghost{padding:8px 12px; font-size:12.5px; min-height:36px}
 </style>
 </head>
 <body>
@@ -1078,6 +1124,59 @@
         </div>
       </section>
     </div>
+
+    <!-- ===== ⭐ 리뷰 & 피드백 (모든 탭에서 보이는 하단 카드) ===== -->
+    <section class="card review-card" id="reviewCard" aria-labelledby="reviewTitle">
+      <div class="rv-head">
+        <h2 id="reviewTitle">⭐ 리뷰 &amp; 피드백</h2>
+        <span class="badge">이 브라우저에 저장</span>
+      </div>
+      <p class="hint" style="margin-bottom:0">사용해 본 느낌이나 불편한 점을 남겨 주세요. 더 나은 계산기로 고칠게요.</p>
+      <details class="rv-fold" id="rvFold">
+        <summary>⭐ 리뷰 남기기</summary>
+        <form id="rvForm" class="rv-form" novalidate>
+          <div class="rv-stars" id="rvStars" role="radiogroup" aria-label="별점 (1~5점)">
+            <button type="button" class="rv-star" data-act="rv-star" data-v="1" role="radio" aria-checked="false" aria-label="1점">☆</button>
+            <button type="button" class="rv-star" data-act="rv-star" data-v="2" role="radio" aria-checked="false" aria-label="2점">☆</button>
+            <button type="button" class="rv-star" data-act="rv-star" data-v="3" role="radio" aria-checked="false" aria-label="3점">☆</button>
+            <button type="button" class="rv-star" data-act="rv-star" data-v="4" role="radio" aria-checked="false" aria-label="4점">☆</button>
+            <button type="button" class="rv-star" data-act="rv-star" data-v="5" role="radio" aria-checked="false" aria-label="5점">☆</button>
+            <span class="rv-stars-lbl" id="rvStarsLbl">별점을 선택해 주세요</span>
+          </div>
+          <div class="field">
+            <label for="rvNick">닉네임 (선택)</label>
+            <input type="text" id="rvNick" maxlength="20" placeholder="익명" autocomplete="nickname">
+          </div>
+          <div class="field">
+            <label for="rvText">리뷰 내용</label>
+            <textarea id="rvText" class="rv-text" maxlength="300" placeholder="예: 커트라인 비교가 보기 편해요"></textarea>
+          </div>
+          <p class="rv-count"><span id="rvCount">0</span> / 300</p>
+          <p class="rv-err" id="rvErr" role="alert" hidden></p>
+          <div class="btnrow">
+            <button type="submit" class="btn rv-submit" id="rvSubmit">리뷰 남기기</button>
+            <a class="btn-ghost" id="rvMail" href="mailto:cyh050404@naver.com">메일로 보내기</a>
+          </div>
+          <p class="tiny" style="margin:0">작성한 리뷰는 이 브라우저에 저장돼요.</p>
+        </form>
+      </details>
+      <div class="rv-avg" id="rvAvg" hidden>
+        <span class="rv-avg-score" id="rvAvgScore">0.0</span>
+        <span class="rv-avg-stars" id="rvAvgStars" aria-hidden="true">☆☆☆☆☆</span>
+        <span class="rv-avg-count" id="rvAvgCount">0개</span>
+      </div>
+      <div class="rv-list" id="rvList" aria-live="polite"></div>
+      <p class="rv-empty" id="rvEmpty">아직 리뷰가 없어요. 첫 리뷰를 남겨 주세요.</p>
+    </section>
+
+    <!-- ===== 관리자 문의 (하단 고정) ===== -->
+    <section class="card admin-card" id="adminContact" aria-label="관리자 문의">
+      <span class="ac-lbl">관리자 문의 · <a class="ac-mail" href="mailto:cyh050404@naver.com">cyh050404@naver.com</a></span>
+      <span class="ac-btns">
+        <button type="button" class="btn-ghost" data-act="copy-admin-email">복사</button>
+        <a class="btn-ghost" href="mailto:cyh050404@naver.com">메일 보내기</a>
+      </span>
+    </section>
 
     <footer>
       <details class="adv foot-det">
@@ -5814,6 +5913,9 @@
       if(!b) return;
       var act = b.getAttribute('data-act');
       if(act === 'theme'){ applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark'); return; }
+      if(act === 'copy-admin-email'){ copyAdminEmail(); return; }
+      if(act === 'rv-star'){ rvSetStar(Number(b.getAttribute('data-v'))); return; }
+      if(act === 'rv-del'){ rvDelete(b.getAttribute('data-id')); return; }
       if(act === 'toggle-sem'){
         var sem = b.getAttribute('data-sem');
         if(ui.open[sem]) delete ui.open[sem]; else ui.open[sem] = true;
@@ -7059,6 +7161,191 @@
   }
 
   /* ============================================================
+     ⭐ 리뷰 & 피드백 · 관리자 문의
+     정적 사이트라 리뷰는 이 브라우저(localStorage)에만 저장하고,
+     보내고 싶은 리뷰·문의는 메일로 관리자에게 바로 보낼 수 있어요.
+     ============================================================ */
+  var RV_ADMIN_EMAIL = 'cyh050404@naver.com';
+  var RV_KEY = 'caumajor-reviews-v1';
+  var reviews = [];
+  var rvRating = 0;
+
+  function rvStarStr(n){
+    n = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+  }
+  function rvFmtDate(ts){
+    var d = new Date(ts);
+    if(isNaN(d.getTime())) return '';
+    var mm = String(d.getMonth() + 1), dd = String(d.getDate());
+    return d.getFullYear() + '.' + (mm.length < 2 ? '0' + mm : mm) + '.' + (dd.length < 2 ? '0' + dd : dd);
+  }
+  function rvLoad(){
+    var raw = null;
+    try{ raw = localStorage.getItem(RV_KEY); }catch(e){}
+    if(!raw) return [];
+    var arr;
+    try{ arr = JSON.parse(raw); }catch(e){ return []; }
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(function(r){ return r && typeof r === 'object'; }).map(function(r){
+      var rating = Math.round(Number(r.rating) || 0);
+      return {
+        id: String(r.id || ('r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7))),
+        rating: rating,
+        nick: String(r.nick || '익명').slice(0, 20),
+        text: String(r.text || '').slice(0, 300),
+        ts: Number(r.ts) || 0
+      };
+    }).filter(function(r){ return r.rating >= 1 && r.rating <= 5 && r.text; })
+      .sort(function(a, b){ return b.ts - a.ts; });
+  }
+  function rvSave(){
+    try{ localStorage.setItem(RV_KEY, JSON.stringify(reviews)); }catch(e){}
+  }
+  function rvRender(){
+    var listEl = document.getElementById('rvList');
+    var avgEl = document.getElementById('rvAvg');
+    var emptyEl = document.getElementById('rvEmpty');
+    if(!listEl) return;
+    reviews.sort(function(a, b){ return b.ts - a.ts; });
+    if(!reviews.length){
+      listEl.innerHTML = '';
+      if(avgEl) avgEl.hidden = true;
+      if(emptyEl) emptyEl.hidden = false;
+      return;
+    }
+    var total = 0;
+    reviews.forEach(function(r){ total += r.rating; });
+    var avg = total / reviews.length;
+    if(avgEl) avgEl.hidden = false;
+    if(emptyEl) emptyEl.hidden = true;
+    var sEl = document.getElementById('rvAvgScore'); if(sEl) sEl.textContent = avg.toFixed(1);
+    var stEl = document.getElementById('rvAvgStars'); if(stEl) stEl.textContent = rvStarStr(avg);
+    var cEl = document.getElementById('rvAvgCount'); if(cEl) cEl.textContent = reviews.length + '개';
+    listEl.innerHTML = reviews.map(function(r){
+      return '<article class="rv-item" data-id="' + esc(r.id) + '">' +
+        '<div class="rv-item-top">' +
+          '<span class="rv-item-stars" aria-label="별점 ' + r.rating + '점">' + rvStarStr(r.rating) + '</span>' +
+          '<span class="rv-item-nick">' + esc(r.nick) + '</span>' +
+          '<span class="rv-item-date">' + esc(rvFmtDate(r.ts)) + '</span>' +
+          '<button type="button" class="rv-item-del" data-act="rv-del" data-id="' + esc(r.id) + '" aria-label="내 리뷰 삭제">삭제</button>' +
+        '</div>' +
+        '<p class="rv-item-text">' + esc(r.text) + '</p>' +
+      '</article>';
+    }).join('');
+  }
+  function rvSetStar(n){
+    rvRating = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    var stars = document.querySelectorAll('#rvStars .rv-star');
+    stars.forEach(function(btn, i){
+      var on = i < rvRating;
+      btn.classList.toggle('on', on);
+      btn.textContent = on ? '★' : '☆';
+      btn.setAttribute('aria-checked', String(i + 1 === rvRating));
+    });
+    var lbl = document.getElementById('rvStarsLbl');
+    if(lbl) lbl.textContent = rvRating ? ('별점 ' + rvRating + '점') : '별점을 선택해 주세요';
+    var err = document.getElementById('rvErr');
+    if(err) err.hidden = true;
+    rvUpdateMailto();
+  }
+  function rvUpdateMailto(){
+    var a = document.getElementById('rvMail');
+    if(!a) return;
+    var nickEl = document.getElementById('rvNick');
+    var textEl = document.getElementById('rvText');
+    var nick = nickEl && String(nickEl.value || '').trim() ? String(nickEl.value).trim().slice(0, 20) : '익명';
+    var text = textEl ? String(textEl.value || '').trim().slice(0, 300) : '';
+    var subject = '[CAU Major Pro 리뷰]';
+    if(rvRating) subject += ' ★' + rvRating;
+    var body = [
+      '별점: ' + (rvRating ? rvStarStr(rvRating) + ' (' + rvRating + '/5)' : '(미선택)'),
+      '닉네임: ' + nick,
+      '',
+      '리뷰 내용:',
+      text || '(내용 없음)',
+      '',
+      '— CAU Major Pro (cau.choiyongho.kr)에서 보냄'
+    ].join('\n');
+    a.href = 'mailto:' + RV_ADMIN_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function rvSubmit(){
+    var errEl = document.getElementById('rvErr');
+    var textEl = document.getElementById('rvText');
+    var text = textEl ? String(textEl.value || '').trim().slice(0, 300) : '';
+    if(!rvRating){
+      if(errEl){ errEl.textContent = '별점을 먼저 선택해 주세요'; errEl.hidden = false; }
+      return;
+    }
+    if(!text){
+      if(errEl){ errEl.textContent = '리뷰 내용을 입력해 주세요'; errEl.hidden = false; }
+      if(textEl) textEl.focus();
+      return;
+    }
+    if(errEl) errEl.hidden = true;
+    var nickEl = document.getElementById('rvNick');
+    var nick = nickEl && String(nickEl.value || '').trim() ? String(nickEl.value).trim().slice(0, 20) : '익명';
+    reviews.unshift({
+      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      rating: rvRating,
+      nick: nick,
+      text: text,
+      ts: Date.now()
+    });
+    rvSave();
+    rvRender();
+    if(textEl) textEl.value = '';
+    if(nickEl) nickEl.value = '';
+    var cnt = document.getElementById('rvCount'); if(cnt) cnt.textContent = '0';
+    rvSetStar(0);
+    toast('리뷰가 저장됐어요');
+  }
+  function rvDelete(id){
+    reviews = reviews.filter(function(r){ return r.id !== id; });
+    rvSave();
+    rvRender();
+    toast('리뷰를 삭제했어요');
+  }
+  function copyAdminEmail(){
+    var ok = function(){ toast('복사됨'); };
+    var fallback = function(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = RV_ADMIN_EMAIL;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, ta.value.length);
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if(done) ok(); else toast('복사가 안 돼요 — 이메일을 길게 눌러 복사해 주세요');
+      }catch(e){ toast('복사가 안 돼요 — 이메일을 길게 눌러 복사해 주세요'); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(RV_ADMIN_EMAIL).then(ok, fallback);
+    } else fallback();
+  }
+  function rvInit(){
+    reviews = rvLoad();
+    rvRender();
+    var textEl = document.getElementById('rvText');
+    if(textEl){
+      textEl.addEventListener('input', function(){
+        var cnt = document.getElementById('rvCount'); if(cnt) cnt.textContent = String(textEl.value.length);
+        var err = document.getElementById('rvErr'); if(err) err.hidden = true;
+        rvUpdateMailto();
+      });
+    }
+    var nickEl = document.getElementById('rvNick');
+    if(nickEl) nickEl.addEventListener('input', rvUpdateMailto);
+    var mailEl = document.getElementById('rvMail');
+    if(mailEl) mailEl.addEventListener('click', rvUpdateMailto);
+    var formEl = document.getElementById('rvForm');
+    if(formEl) formEl.addEventListener('submit', function(e){ e.preventDefault(); rvSubmit(); });
+    rvUpdateMailto();
+  }
+
+  /* ============================================================
      시작
      ============================================================ */
   function init(){
@@ -7073,6 +7360,7 @@
     renderAll();
     ui.ready = true; ui.justEdited = false;
     bindEvents();
+    rvInit();
     loadCourseDB(function(){ renderPrep(); renderQuickPick(); renderAI(); });
   }
 
