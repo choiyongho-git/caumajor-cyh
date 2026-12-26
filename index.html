@@ -1296,7 +1296,7 @@
           <p class="rv-err" id="rvErr" role="alert" hidden></p>
           <div class="btnrow">
             <button type="submit" class="btn rv-submit" id="rvSubmit">리뷰 남기기</button>
-            <a class="btn-ghost" id="rvMail" href="mailto:cyh050404@naver.com">메일로 보내기</a>
+            <button type="button" class="btn-ghost" id="rvMail">메일로 보내기</button>
           </div>
           <p class="tiny" id="rvNote" style="margin:0">작성한 리뷰는 모든 방문자에게 함께 보여요.</p>
         </form>
@@ -1307,15 +1307,15 @@
         <span class="rv-avg-count" id="rvAvgCount">0개</span>
       </div>
       <div class="rv-list" id="rvList" aria-live="polite"></div>
-      <p class="rv-empty" id="rvEmpty">아직 리뷰가 없어요. 첫 리뷰를 남겨 주세요.</p>
+      <p class="rv-empty" id="rvEmpty">소중한 피드백을 기다리고 있어요.</p>
     </section>
 
     <!-- ===== 관리자 문의 (하단 고정) ===== -->
     <section class="card admin-card" id="adminContact" aria-label="관리자 문의">
-      <span class="ac-lbl">관리자 문의 · <a class="ac-mail" href="mailto:cyh050404@naver.com">cyh050404@naver.com</a></span>
+      <span class="ac-lbl">관리자 문의</span>
       <span class="ac-btns">
-        <button type="button" class="btn-ghost" data-act="copy-admin-email">복사</button>
-        <a class="btn-ghost" href="mailto:cyh050404@naver.com">메일 보내기</a>
+        <button type="button" class="btn-ghost" data-act="copy-admin-email">이메일 복사</button>
+        <button type="button" class="btn-ghost" data-act="mail-admin">메일 보내기</button>
       </span>
     </section>
 
@@ -6838,6 +6838,7 @@
       var act = b.getAttribute('data-act');
       if(act === 'theme'){ applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark'); return; }
       if(act === 'copy-admin-email'){ copyAdminEmail(); return; }
+      if(act === 'mail-admin'){ location.href = 'mailto:' + rvAdminEmail(); return; }
       if(act === 'rv-star'){ rvSetStar(Number(b.getAttribute('data-v'))); return; }
       if(act === 'rv-del'){ rvDelete(b.getAttribute('data-id')); return; }
       if(act === 'rv-retry'){ rvMode = 'loading'; rvApplyMode(); rvRender(); rvLoadServer(); return; }
@@ -8200,7 +8201,10 @@
      에서만 예전처럼 localStorage에 저장하고,
      보내고 싶은 리뷰·문의는 언제든 메일로 관리자에게 바로 보낼 수 있어요.
      ============================================================ */
-  var RV_ADMIN_EMAIL = 'cyh050404@naver.com';
+  /* 관리자 이메일은 HTML·화면에 평문으로 두지 않고, 버튼 클릭 시에만 조합해요 */
+  function rvAdminEmail(){ return ['cyh050404', 'naver.com'].join('@'); }
+  var RV_SUMMARY_MIN = 3; // 리뷰 3개 이상일 때만 평균 별점·개수 노출
+  var RV_LOW_TEXT = '소중한 피드백을 기다리고 있어요.';
   var RV_KEY = 'caumajor-reviews-v1';                  // 로컬 폴백(서버 DB 없을 때)만 사용
   var RV_TOKENS_KEY = 'caumajor-review-tokens-v1';      // 내가 남긴 리뷰의 deleteToken { id: token }
   var RV_SHARED_NOTE = '작성한 리뷰는 모든 방문자에게 함께 보여요.';
@@ -8325,21 +8329,7 @@
       return;
     }
     reviews.sort(function(a, b){ return b.ts - a.ts; });
-    if(!reviews.length){
-      listEl.innerHTML = '';
-      if(avgEl) avgEl.hidden = true;
-      if(emptyEl){ emptyEl.hidden = false; emptyEl.className = 'rv-empty'; emptyEl.textContent = '아직 리뷰가 없어요. 첫 리뷰를 남겨 주세요.'; }
-      return;
-    }
-    var total = 0;
-    reviews.forEach(function(r){ total += r.rating; });
-    var avg = total / reviews.length;
-    if(avgEl) avgEl.hidden = false;
-    if(emptyEl) emptyEl.hidden = true;
-    var sEl = document.getElementById('rvAvgScore'); if(sEl) sEl.textContent = avg.toFixed(1);
-    var stEl = document.getElementById('rvAvgStars'); if(stEl) stEl.textContent = rvStarStr(avg);
-    var cEl = document.getElementById('rvAvgCount'); if(cEl) cEl.textContent = reviews.length + '개';
-    listEl.innerHTML = reviews.map(function(r){
+    var itemsHtml = reviews.map(function(r){
       var del = rvCanDelete(r)
         ? '<button type="button" class="rv-item-del" data-act="rv-del" data-id="' + esc(r.id) + '" aria-label="내 리뷰 삭제">삭제</button>'
         : '';
@@ -8353,6 +8343,28 @@
         '<p class="rv-item-text">' + esc(r.text) + '</p>' +
       '</article>';
     }).join('');
+    var sEl = document.getElementById('rvAvgScore');
+    var stEl = document.getElementById('rvAvgStars');
+    var cEl = document.getElementById('rvAvgCount');
+    if(reviews.length < RV_SUMMARY_MIN){
+      /* 리뷰 3개 미만: 평균 별점·개수는 숨기고 안내 문구 + 등록된 리뷰 목록만 */
+      if(avgEl) avgEl.hidden = true;
+      if(sEl) sEl.textContent = '';
+      if(stEl) stEl.textContent = '';
+      if(cEl) cEl.textContent = '';
+      listEl.innerHTML = itemsHtml;
+      if(emptyEl){ emptyEl.hidden = false; emptyEl.className = 'rv-empty'; emptyEl.textContent = RV_LOW_TEXT; }
+      return;
+    }
+    var total = 0;
+    reviews.forEach(function(r){ total += r.rating; });
+    var avg = total / reviews.length;
+    if(avgEl) avgEl.hidden = false;
+    if(emptyEl) emptyEl.hidden = true;
+    if(sEl) sEl.textContent = avg.toFixed(1);
+    if(stEl) stEl.textContent = rvStarStr(avg);
+    if(cEl) cEl.textContent = reviews.length + '개';
+    listEl.innerHTML = itemsHtml;
   }
   function rvLoadServer(opts){
     opts = opts || {};
@@ -8393,11 +8405,9 @@
     if(lbl) lbl.textContent = rvRating ? ('별점 ' + rvRating + '점') : '별점을 선택해 주세요';
     var err = document.getElementById('rvErr');
     if(err) err.hidden = true;
-    rvUpdateMailto();
   }
-  function rvUpdateMailto(){
-    var a = document.getElementById('rvMail');
-    if(!a) return;
+  /* 메일 링크는 클릭할 때만 주소를 조합해요 (HTML·화면에 이메일 평문 미노출) */
+  function rvMailtoUrl(){
     var nickEl = document.getElementById('rvNick');
     var textEl = document.getElementById('rvText');
     var nick = nickEl && String(nickEl.value || '').trim() ? String(nickEl.value).trim().slice(0, 20) : '익명';
@@ -8413,7 +8423,7 @@
       '',
       '— CAU Major Pro (cau.choiyongho.kr)에서 보냄'
     ].join('\n');
-    a.href = 'mailto:' + RV_ADMIN_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    return 'mailto:' + rvAdminEmail() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
   function rvSetBusy(busy){
     rvBusy = busy;
@@ -8513,11 +8523,12 @@
       });
   }
   function copyAdminEmail(){
-    var ok = function(){ toast('복사됨'); };
+    var addr = rvAdminEmail();
+    var ok = function(){ toast('복사했어요'); };
     var fallback = function(){
       try{
         var ta = document.createElement('textarea');
-        ta.value = RV_ADMIN_EMAIL;
+        ta.value = addr;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
         document.body.appendChild(ta);
@@ -8528,7 +8539,7 @@
       }catch(e){ toast('복사가 안 돼요 — 이메일을 길게 눌러 복사해 주세요'); }
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(RV_ADMIN_EMAIL).then(ok, fallback);
+      navigator.clipboard.writeText(addr).then(ok, fallback);
     } else fallback();
   }
   function rvInit(){
@@ -8540,13 +8551,10 @@
       textEl.addEventListener('input', function(){
         var cnt = document.getElementById('rvCount'); if(cnt) cnt.textContent = String(textEl.value.length);
         var err = document.getElementById('rvErr'); if(err) err.hidden = true;
-        rvUpdateMailto();
       });
     }
-    var nickEl = document.getElementById('rvNick');
-    if(nickEl) nickEl.addEventListener('input', rvUpdateMailto);
     var mailEl = document.getElementById('rvMail');
-    if(mailEl) mailEl.addEventListener('click', rvUpdateMailto);
+    if(mailEl) mailEl.addEventListener('click', function(e){ if(e && e.preventDefault) e.preventDefault(); location.href = rvMailtoUrl(); });
     var formEl = document.getElementById('rvForm');
     if(formEl) formEl.addEventListener('submit', function(e){ e.preventDefault(); rvSubmit(); });
     /* 펼칠 때·탭으로 돌아올 때 최신 리뷰로 조용히 새로고침 (다른 방문자 리뷰 반영) */
@@ -8557,7 +8565,6 @@
     document.addEventListener('visibilitychange', function(){
       if(!document.hidden && rvMode !== 'loading' && rvMode !== 'local') rvLoadServer({ silent: true });
     });
-    rvUpdateMailto();
   }
 
   /* ============================================================

@@ -79,7 +79,7 @@ cau-gpa/
 - `졸업요건`: `#progCard`(달성률·10항목 체크리스트, 그중 `⑤-2 교필(공통교양) 7과목 이수`) · `#checkCard` · `#simCard`(목표 학점 시뮬레이터).
 - `커트라인`: `#cutCard`(3년 추이·공식/수기 추정 구분·전과 모집 정보).
 - `✨ AI`: `#aiChat` · 추천 질문 칩 7개(`AI_CHIPS`) · `#aiInput` · `#aiBadge`(내장 분석 / AI: 프로바이더 · 모델).
-- 하단 고정(모든 탭 공통, 탭 패널 밖) — `#reviewCard` **⭐ 리뷰 & 피드백**(기본 접힘 `#rvFold`; 별점 1~5·닉네임(기본 익명)·300자 리뷰 → **공용 DB(Upstash Redis · `api/reviews.js`, 키 `reviews:cau`)**, 평균·개수·최신순 목록·본인 리뷰 삭제, `작성한 리뷰는 모든 방문자에게 함께 보여요.` 안내·배지 `모두와 공유`, `메일로 보내기` = `mailto:cyh050404@naver.com` 제목 `[CAU Major Pro 리뷰]`) · `#adminContact` **관리자 문의** (`cyh050404@naver.com`, `복사`(토스트 `복사됨`) / `메일 보내기`).
+- 하단 고정(모든 탭 공통, 탭 패널 밖) — `#reviewCard` **⭐ 리뷰 & 피드백**(기본 접힘 `#rvFold`; 별점 1~5·닉네임(기본 익명)·300자 리뷰 → **공용 DB(Upstash Redis · `api/reviews.js`, 키 `reviews:cau`)**, 최신순 목록·본인 리뷰 삭제, `작성한 리뷰는 모든 방문자에게 함께 보여요.` 안내·배지 `모두와 공유`, `메일로 보내기`(`#rvMail`)는 클릭 시에만 `mailto:` 조합 — 제목 `[CAU Major Pro 리뷰]`). **리뷰가 3개 미만이면 평균 별점·개수(`#rvAvg`)를 숨기고 `소중한 피드백을 기다리고 있어요.` 문구 + 등록된 리뷰 목록만, 3개 이상일 때만 평균·개수 노출.** `#adminContact` **관리자 문의** (`관리자 문의` 라벨 + `이메일 복사`/`메일 보내기` 두 버튼만 — HTML·초기 화면에 이메일 평문 금지, 버튼 클릭 시에만 `['cyh050404', 'naver.com'].join('@')` 조합, 복사 토스트 `복사했어요`).
   - 공용 DB: `GET/POST/DELETE /api/reviews`, `GET` 응답 `{ id, rating, nickname, project, text, createdAt }` 만(deleteToken·ipHash 비노출), 내 리뷰의 deleteToken 은 `localStorage['caumajor-review-tokens-v1']` 에만 저장해 삭제 버튼이 내 리뷰에만 보임. env 없을 때(`mode:'local'`)만 `localStorage['caumajor-reviews-v1']` 폴백.
 
 ### OCR 파이프라인 (`해당 함수: preprocessForOcr / ocrImageCanvas / handleCaptureFile`)
