@@ -71,11 +71,10 @@ cau-gpa/
 - 교필 7과목(2026 기준): 글쓰기 · Communication in English · 앙트레프레너십시대의회계 · 창의와소통 · 컴퓨팅사고와인공지능리터러시(비공학) / AI시대문제해결을위한디자인사고(공학) · ACT · 한국사.
 
 ### 화면 구조 (`index.html`)
-- **디자인 시스템(2026-12-26 거르삼 통일)**: 색·라운드·그림자 토큰은 `거르삼`(top3-eats) 모노크롬 에디토리얼 팔레트 — 라이트 `--paper #faf9f6 · --card #ffffff · --ink #111110 · --line #e5e1d8`, 다크 `--paper #101010 · --card #1a1a19 · --ink #f2f0ea · --line #2e2d2a`. `--blue`(액센트)·`--blue-soft`·`--blue-ink` 는 각각 `ink`·`#f1eee8`·`ink` 로 매핑돼 "파랑"이 아니라 잉크색 강조다. 상태색 `--green/--amber/--red/--purple` 만 절제된 유색(합격/경고/불가/오류). UI 문자열은 거르삼처럼 pill(999px)·1px 보더 카드·잉크 CTA.
-- 상단바: 풀블리드 sticky `.topbar > .topbar-inner` (blur 배경 + 1px 하단 보더, 브랜드 마크는 잉크 반전, 테마 버튼 44px 원형). 그 아래 **거르삼 히어로**(`h1.hero-title` "CAU / Major Pro" + 풀이 `.hero-tagline`)가 모든 탭 위에 공통으로 있다.
-- 상단 모드: **🎓 복수전공 ↔ 🔄 전과** (`.tabs > .tab` pill). 서브 탭 5개는 **하단 고정 탭 바**(`.tabbar > .tabbar-inner > .subtab`, 거르삼 `.tabbar` 그대로 56px · 아이콘+라벨): `✎ 학점·성적(grades)` → `◆ 준비·전략(prep)` → `✓ 졸업요건(grad)` → `↗ 커트라인(cut)` → `✦ AI(ai)`. (`state.tab`, `data-act="set-tab"`; `renderTabs()` 가 `className='subtab[ on]'` 로만 갱신하므로 버튼 내부 `<span class=tab-icon/tab-label>` 은 유지된다.) `.app` 하단 패딩 96px + `safe-area`, `.ai-inputbar` sticky bottom 66px, `.toast` bottom 72px 로 탭 바와 겹치지 않게 한다.
-- 탭 바 활성 표시는 잉크색 글자(`.subtab.on{color:var(--ink)}`), 비활성은 `--muted`.
+- **디자인(2026-12-26)**: 레이아웃·구조는 `71df325` 그대로 유지하고 색만 순수 검정/흰색 모노크롬(무채색 그레이)으로 교체 — 라이트 `--paper #F7F7F7 · --card #FFFFFF · --card2 #F2F2F2 · --ink #000000 · --muted #595959 · --line #E5E5E5 · --blue #000000 · --on-blue #FFFFFF`, 다크 `--paper #000000 · --card #111111 · --card2 #1A1A1A · --ink #FFFFFF · --muted #A3A3A3 · --line #2A2A2A · --blue #FFFFFF · --on-blue #000000`. `--green/--amber/--red/--purple` 도 무채색 명암으로만 구분한다. 상단바는 `.topbar`(sticky, `.brand .mark` + 테마 버튼), 서브 탭 5개는 상단 sticky `.subtabs > .subtab`. 히어로·하단 탭 바 없음.
+- 상단 모드: **🎓 복수전공 ↔ 🔄 전과**. 서브 탭 5개: `📝 학점·성적(grades)` → `🎯 준비·전략(prep)` → `📚 졸업요건(grad)` → `📈 커트라인(cut)` → `✨ AI(ai)`. (`state.tab`, `data-act="set-tab"`)
 - `학점·성적`: 최상단 3초 입력(`#q2gpa`, `#q2cr`) · 대시보드(`#dashCard`) · 합격 진단(`#verdictCard`) · 설정(`#app`) · 상세 입력(OCR/PDF 캡처, 포탈 텍스트 붙여넣기, 학기별 간편입력, 과목별 추가).
+- `📚 학과별 필수 과목` 퀵 버튼(`#deptQuickBar .qdept`) → 모달 시트(`#deptModal`).
 - `준비·전략`: `#wishCompareCard`(희망학과 최대 3개 비교) · `#prepCard`(① 합격에 필요한 평점 ② 필수 준비사항 ③ 복전 학점 플랜·합격 후 이수 과목 + 📚 학과 실제 과목 DB) · `#strategyCard`(1️⃣ 지원 타이밍 2️⃣ 재수강 필요량·ROI 3️⃣ 학년별 로드맵 4️⃣ 군 복무·복학 팁 + **🏳️ 취득학점 포기제도 시뮬레이션**).
 - `졸업요건`: `#progCard`(달성률·10항목 체크리스트, 그중 `⑤-2 교필(공통교양) 7과목 이수`) · `#checkCard` · `#simCard`(목표 학점 시뮬레이터).
 - `커트라인`: `#cutCard`(3년 추이·공식/수기 추정 구분·전과 모집 정보).

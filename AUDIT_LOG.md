@@ -144,3 +144,9 @@
 - **검증(로컬)**: `node --test tests/*.test.js` **94/94 pass** · 390 라이트·다크 + 375 Playwright: 5개 탭·모달·리뷰·문의 오버플로 0, 콘솔/페이지 에러 0, 입력칸 16px 이상, 터치 타깃 44px 이상, 탭/테마 상태 유지. (로컬 정적 서버의 `/api/*` 404만 라이브에서 200.)
 - **robots.txt**: `User-agent: *` Allow 유지 + `User-agent: Google-Extended` `Allow: /` 블록 추가, Sitemap 유지.
 - **스크린샷**: `/workspace/screenshots/cau-georeusam-theme/live-390-light.png` · `live-390-dark.png` · `live-390-dept.png` (비커밋).
+
+## ⬛ 2026-12-26 CAU Major Pro 원래 레이아웃 복원 + 순수 검흰(모노크롬) — 지시 "디자인을 바꾸라는 건 색깔을 바꾸라는 거였어 / 검흰으로만"
+
+- `3802770`의 거르삼 레이아웃(히어로·하단 탭바·크림 `#faf9f6`)을 되돌리고 `index.html`을 `71df325` 원본에서 복원(상단 서브탭 5개·상단바 구조 100% 유지). `robots.txt`의 `Google-Extended` Allow는 유지.
+- CSS 색 토큰만 무채색 모노크롬으로 교체 — 라이트 `--paper #F7F7F7 · --card #FFFFFF · --card2 #F2F2F2 · --ink #000000 · --muted #595959 · --line #E5E5E5 · --blue #000000 · --on-blue #FFFFFF`, 다크 `--paper #000000 · --card #111111 · --card2 #1A1A1A · --ink #FFFFFF · --muted #A3A3A3 · --line #2A2A2A · --blue #FFFFFF · --on-blue #000000`; 상태색도 무채색 명암. 하드코딩 `#fff`는 `var(--on-blue)`로 바꿔 다크(흰 배경+검은 글자) 대비 확보. `theme-color` 메타 `#FFFFFF`/`#000000`.
+- 보존: 계산 로직·시뮬레이터·3년 커트라인·96개 학과 DB·`📚 학과별 필수 과목` 모달·OCR·교양·내보내기/불러오기/코드복구·리뷰 API·관리자 문의·`localStorage` 기본값·모바일 입력칸 16px. `node --test tests/*.test.js` 94/94 pass. (favicon.svg/og-image.png 등 이미지 에셋은 브리프 범위 밖이라 미변경.)
