@@ -127,3 +127,20 @@
 - 모바일 표 가독성: 새 패널의 기준표는 카드 그리드(2~4열)로 스택, 과목 목록은 카드형 `.dc-row`. 기존 `.plan-tbl`은 `.fold-body` 내부에 있어 375px에서도 페이지 오버플로 0(실측).
 - 데이터 신뢰성: `basisYear 2026` + `2026 기준 · 참고용, 최종 확인은 학과 사무실·포털` + 출처 링크 노출. 확인되지 않은 값 `—`.
 - **보류(리스크 사유)**: `MAJORS` 인라인 배열의 외부 데이터 분리 — 계산 엔진 전반의 기준값이라 리스크 크며, 동기화는 테스트로 보장.
+
+---
+
+## 🎨 2026-12-26 거르삼(georeusam) 디자인 시스템 통일 + robots.txt Google-Extended 허용
+
+- **요청**: "학점 계산기도 거르삼과 디자인 일치시켜" (용호님) · 추가 지시로 `robots.txt` 에 `Google-Extended` 명시적 허용.
+- **디자인 기준**: `/workspace/top3-eats/styles.css` (거르삼 `georeusam-final`) — 모노크롬 에디토리얼.
+  - 라이트: `--paper #faf9f6 · --card #ffffff · --card2 #f3f1ec · --ink #111110 · --muted #5a564f · --line #e5e1d8 · --on-blue #faf9f6`, 그림자 `0 1px 0 rgba(17,17,16,.04), 0 18px 40px -24px rgba(17,17,16,.35)`.
+  - 다크: `--paper #101010 · --card #1a1a19 · --card2 #232321 · --ink #f2f0ea · --muted #b6b2a8 · --line #2e2d2a · --on-blue #101010`.
+  - 액센트 토큰 매핑: `--blue → ink`, `--blue-soft → #f1eee8`(다크 `#262623`, 거르삼 `--badge-bg`), `--blue-ink → ink`. 상태색만 절제된 유색(라이트 `green #1f6b4e / amber #8a5a12 / red #b3362f / purple #6b5b45`, 다크 `#7fc9a8 / #e0b765 / #f08c85 / #c8b393`).
+  - 타이포 스택: `"Pretendard Variable", Pretendard, -apple-system, …, "Noto Sans KR", "Noto Sans CJK KR", …, system-ui, sans-serif` (body 16px / line-height 1.5).
+- **컴포넌트**: 카드·시트 내부 카드 1px `--line` 보더 + 20px 라운드, 입력칸 1px 보더, pill 버튼(`.tab`·`.itab`·`.btn-ghost`·`.btn-danger-soft`·`.dp-pills button`·`.dc-chips button`·`.dp-reset`, 활성=잉크 반전), 잉크 CTA(`.btn`·`.ai-send`·`.stat.primary`), 토스트 pill, 모달 시트 24px 상단 라운드·원형 닫기 버튼, 드롭존 dashed `--muted`.
+- **구조**: 상단바를 `.app` 밖으로 빼 풀블리드 sticky(`.topbar > .topbar-inner`)로, 서브탭 5개를 상단 sticky → **하단 고정 탭 바**(`.tabbar > .tabbar-inner > .subtab`, 아이콘+라벨)로 이동. 모든 탭 위에 거르삼 히어로(`h1.hero-title` "CAU / Major Pro" + `복전·전과, 숫자로 먼저 계산` + 서브 카피) 추가. `renderTabs()`·`set-tab`·`state.tab` 등 로직/데이터는 무변경.
+- **보존 확인**: 계산 로직·96개 학과 DB·`📚 학과별 필수 과목` 모달·OCR/교양/내보내기·리뷰 API(`/api/reviews`)·관리자 문의·`localStorage` 기본값(`courses: []`, `status: 'active'`)·모바일 입력칸 16px·터치 타깃 44px 유지.
+- **검증(로컬)**: `node --test tests/*.test.js` **94/94 pass** · 390 라이트·다크 + 375 Playwright: 5개 탭·모달·리뷰·문의 오버플로 0, 콘솔/페이지 에러 0, 입력칸 16px 이상, 터치 타깃 44px 이상, 탭/테마 상태 유지. (로컬 정적 서버의 `/api/*` 404만 라이브에서 200.)
+- **robots.txt**: `User-agent: *` Allow 유지 + `User-agent: Google-Extended` `Allow: /` 블록 추가, Sitemap 유지.
+- **스크린샷**: `/workspace/screenshots/cau-georeusam-theme/live-390-light.png` · `live-390-dark.png` · `live-390-dept.png` (비커밋).
