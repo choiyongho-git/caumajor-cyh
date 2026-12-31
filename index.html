@@ -9,6 +9,7 @@
 <meta name="description" content="CAU Major Pro — 중앙대학교 복수전공(복전)·전과 전용 학점·졸업요건 계산기. 2026 다전공 이수 기준표 전수, 졸업사정 체크리스트, 복전 커트라인 비교, 맞춤 복전·전과 전략, 학기별 과목 관리, 평점(셋째 자리 버림)·백분위·재수강·교필 45학점 상한·목표 학점 시뮬레이터.">
 <meta name="keywords" content="CAU Major Pro, 중앙대 복수전공 학점계산기, 중앙대 복전 학점계산기, 중앙대 학점계산기, 중앙대 복전, 중앙대 복수전공, 중앙대 전과, CAU GPA, 다전공, 졸업요건, 학점계산기">
 <meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="e6f01cc14ce12a2239e6043f0f684bdecb8bef42">
 <meta name="application-name" content="CAU Major Pro">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -253,6 +254,10 @@
   footer h3{font-size:12.5px; font-weight:800; color:var(--ink); margin:12px 0 4px}
   footer p{margin:0 0 3px}
   footer a{color:var(--blue-ink); text-decoration:underline; word-break:break-all}
+  .foot-links{display:flex; flex-wrap:wrap; align-items:center; gap:0 10px; margin-top:4px}
+  .foot-links a{display:inline-flex; align-items:center; min-height:44px; font-size:12px; font-weight:600; color:var(--muted); text-decoration:underline; text-underline-offset:3px}
+  .foot-links a:hover{color:var(--ink)}
+  .foot-links span{color:var(--muted)}
 
   /* ---------- toast ---------- */
   .toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%, 16px); background:var(--ink); color:var(--paper); font-size:13px; font-weight:700;
@@ -1350,6 +1355,11 @@
           <p>· 단과대학·학과 다전공 선발 결과 공지 (사회과학대학·인문대학·공과대학·창의ICT공과대학·소프트웨어대학·AI학과·경영경제대학·응용통계학과·예술대학·체육대학)</p>
           <p style="margin-top:8px">※ 이수기준은 매년 변경될 수 있어요. 졸업사정 전에 학과 사무실·중앙대 포털에서 꼭 확인하세요. 이 계산기는 참고용이에요.</p>
       </details>
+      <nav class="foot-links" aria-label="안내 문서">
+        <a href="/privacy.html">개인정보처리방침</a>
+        <span aria-hidden="true">·</span>
+        <a href="/guide.html">이용 안내</a>
+      </nav>
     </footer>
   </main>
 </div>

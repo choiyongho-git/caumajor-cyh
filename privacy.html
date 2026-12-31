@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>개인정보처리방침 · CAU Major Pro</title>
+<meta name="description" content="CAU Major Pro 개인정보처리방침 — 학점·과목 데이터는 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다. 리뷰 저장(Upstash Redis), 광고·쿠키 안내, 문의 방법.">
+<meta name="author" content="최용호">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://cau.choiyongho.kr/privacy.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('cau-gpa.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<style>
+  /* ── CAU Major Pro 문서 페이지 — 본 사이트와 같은 검·흰 모노크롬 토큰 ── */
+  :root{
+    color-scheme:light;
+    --paper:#F7F7F7; --paper2:#FAFAFA; --card:#FFFFFF; --card2:#F2F2F2;
+    --ink:#000000; --muted:#595959; --line:#E5E5E5;
+    --r:20px; --r-xs:10px; --r-sm:12px; --r-md:14px; --r-lg:16px; --r-pill:999px;
+    --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#000000; --paper2:#0D0D0D; --card:#111111; --card2:#1A1A1A;
+    --ink:#FFFFFF; --muted:#A3A3A3; --line:#2A2A2A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0; overflow-x:clip; overscroll-behavior-x:none}
+  html{background:var(--paper); -webkit-text-size-adjust:100%; text-size-adjust:100%}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.5;
+    -webkit-font-smoothing:antialiased; transition:background-color .2s ease, color .2s ease;
+  }
+  a{color:inherit}
+  button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  button,a,summary{touch-action:manipulation}
+  :focus-visible{outline:2.5px solid var(--ink); outline-offset:2px}
+
+  .doc{max-width:680px; margin:0 auto; padding:6px 16px calc(40px + env(safe-area-inset-bottom))}
+  .doc-topbar{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .doc-back{display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:13px; font-weight:800; color:var(--ink); text-decoration:none}
+  .doc-label{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--muted)}
+
+  .doc-hero{padding:10px 0 18px; border-bottom:1px solid var(--line)}
+  .doc-hero h1{margin:0 0 8px; font-size:28px; font-weight:800; letter-spacing:-.03em; line-height:1.25}
+  .doc-meta{margin:0; font-size:12.5px; color:var(--muted)}
+
+  .doc-summary{margin-top:20px; padding:16px 18px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); font-size:14.5px; line-height:1.7; color:var(--muted)}
+  .doc-summary strong{color:var(--ink)}
+  .doc-summary ul{margin:8px 0 0; padding-left:18px}
+  .doc-summary li{margin:4px 0}
+
+  .doc-sec{margin-top:32px}
+  .doc-sec h2{display:flex; align-items:baseline; gap:8px; margin:0 0 10px; font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.4}
+  .doc-sec h2 .num{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:0}
+  .doc-sec h3{margin:18px 0 6px; font-size:15px; font-weight:800; line-height:1.5}
+  p,li{font-size:15.5px; line-height:1.75; color:var(--muted); overflow-wrap:anywhere}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px; padding-left:20px}
+  li{margin:4px 0}
+  strong{color:var(--ink); font-weight:700}
+  .inline-link{color:var(--ink); text-decoration:underline; text-underline-offset:3px; font-weight:600}
+  .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; background:var(--card2); border:1px solid var(--line); border-radius:6px; padding:1px 5px; color:var(--ink); word-break:break-all}
+  .note{margin:12px 0; padding:12px 14px; border-left:3px solid var(--ink); background:var(--card2); border-radius:0 var(--r-sm) var(--r-sm) 0; font-size:14.5px; line-height:1.7; color:var(--muted)}
+  .note p{margin:0 0 6px; font-size:14.5px}
+  .note p:last-child{margin-bottom:0}
+
+  .contact-box{margin-top:14px; padding:18px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .contact-box p{margin:0 0 12px; font-size:14.5px}
+  .contact-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .btn{min-height:44px; padding:0 12px; border-radius:var(--r-sm); border:1.5px solid var(--ink); background:var(--ink); color:var(--paper); font-size:14.5px; font-weight:700; cursor:pointer}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+  .btn:active{transform:scale(.98)}
+
+  .doc-links{margin-top:30px; padding:16px 18px; border:1px solid var(--line); border-radius:var(--r-md); background:var(--card)}
+  .doc-links h2{margin:0 0 8px; font-size:14px; font-weight:800}
+  .doc-links ul{margin:0; padding-left:18px}
+  .doc-links li{font-size:14.5px; margin:4px 0}
+
+  .doc-nav{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:0 16px; font-size:13px; font-weight:600}
+  .doc-nav a{display:inline-flex; align-items:center; min-height:44px; color:var(--muted); text-decoration:underline; text-underline-offset:3px}
+  .doc-nav a:hover{color:var(--ink)}
+  .doc-foot{margin:6px 0 0; font-size:12px; color:var(--muted); letter-spacing:.02em}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 12px); background:var(--ink); color:var(--paper);
+    font-size:13px; font-weight:700; padding:10px 18px; border-radius:var(--r-pill);
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:50;
+    max-width:calc(100vw - 40px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  @media (min-width:768px){
+    .doc{padding-top:20px}
+    .doc-hero h1{font-size:32px}
+  }
+  @media (max-width:359px){
+    .contact-btns{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important; animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header class="doc-topbar">
+    <a class="doc-back" href="/">← CAU Major Pro</a>
+    <span class="doc-label">PRIVACY POLICY</span>
+  </header>
+
+  <main>
+    <div class="doc-hero">
+      <h1>개인정보처리방침</h1>
+      <p class="doc-meta">시행일 2026년 12월 31일 · 최종 수정일 2026년 12월 31일</p>
+    </div>
+
+    <div class="doc-summary">
+      <strong>한눈에 보기</strong>
+      <ul>
+        <li>CAU Major Pro는 <strong>회원가입·로그인이 없고</strong>, 이름·전화번호·이메일 주소를 필수로 받지 않습니다.</li>
+        <li>입력한 <strong>학점·과목·성적·재수강·포기 계획은 내 브라우저(localStorage)에만</strong> 저장되며 서버로 전송되지 않습니다.</li>
+        <li>성적표 사진·PDF 인식(OCR)도 <strong>내 브라우저 안에서만</strong> 처리됩니다.</li>
+        <li>리뷰를 남기면 입력한 <strong>닉네임·별점·내용·작성 시각</strong>이 공용 저장소(Upstash Redis)에 저장되어 모든 방문자에게 보입니다.</li>
+        <li>현재 광고는 없습니다. 향후 Google AdSense 등 광고를 도입하면 이 방침을 먼저 갱신합니다.</li>
+      </ul>
+    </div>
+
+    <section class="doc-sec" aria-labelledby="s1">
+      <h2 id="s1"><span class="num">01</span>학점·과목 데이터 — 내 브라우저에만 저장</h2>
+      <p>CAU Major Pro의 계산기는 입력한 내용을 서버로 보내지 않고 <strong>이용자 기기의 브라우저 저장소(localStorage)</strong>에서만 계산·보관합니다.</p>
+      <ul>
+        <li><span class="k">cau-gpa.state.v1</span> — 내 학과, 평균평점, 취득학점, 과목별 학점·등급, 재수강·취득학점 포기 계획, 목표 학점 등 계산에 필요한 입력값</li>
+        <li><span class="k">cau-gpa.theme</span> — 라이트/다크 테마 선택</li>
+        <li><span class="k">caumajor-reviews-v1</span> — 공용 리뷰 저장소에 연결할 수 없을 때만 리뷰를 이 기기에 임시 보관</li>
+        <li><span class="k">caumajor-review-tokens-v1</span> — 내가 남긴 리뷰의 삭제 토큰(내 브라우저에서만 그 리뷰를 삭제할 수 있게 함)</li>
+      </ul>
+      <p>입력한 학점 정보는 다른 방문자나 다른 기기에서는 보이지 않습니다. 브라우저 설정에서 이 사이트의 데이터를 지우면 위 정보도 바로 삭제됩니다. 내보내기(백업 코드)로 복사한 내용은 이용자가 직접 보관하는 것이며, 서버로 전송되지 않습니다.</p>
+
+      <h3>성적표 사진·PDF 인식(OCR)</h3>
+      <p>성적표 사진·PDF는 <strong>브라우저 안에서만</strong> 인식됩니다(클라이언트 OCR). 이미지 파일 자체를 운영자 서버로 업로드하거나 저장하지 않습니다. 다만 인식에 필요한 라이브러리(Tesseract.js, pdf.js, HEIC 변환 등)를 외부 CDN(jsDelivr)에서 내려받으므로, 그 과정에서 접속 IP·브라우저 정보가 CDN 사업자에게 전달될 수 있습니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s2">
+      <h2 id="s2"><span class="num">02</span>리뷰 — 공용 저장소에 저장</h2>
+      <p>하단의 <strong>리뷰 &amp; 피드백</strong>에 리뷰를 남기면 아래 정보가 공용 데이터베이스(Upstash Redis)에 저장되어 모든 방문자에게 보입니다.</p>
+      <ul>
+        <li><strong>입력 항목</strong> — 닉네임(선택, 최대 20자, 비우면 ‘익명’), 별점(1~5), 리뷰 내용(최대 300자)</li>
+        <li><strong>자동으로 함께 저장되는 항목</strong> — 작성 시각, 도배·스팸 방지를 위한 접속 IP 주소의 <strong>해시값</strong>(원본 IP 주소는 저장하지 않습니다)</li>
+        <li><strong>목적</strong> — 리뷰를 모든 방문자와 공유, 도배·스팸·광고성 글 차단</li>
+        <li><strong>보관</strong> — 최신 <strong>200개</strong>까지 보관하며, 새 리뷰가 쌓이면 가장 오래된 리뷰부터 목록에서 내려갑니다.</li>
+        <li><strong>삭제</strong> — 내가 쓴 리뷰는 리뷰 목록의 <strong>삭제</strong> 버튼으로 바로 지울 수 있습니다. 그 밖의 삭제·정정 요청은 아래 문의 버튼으로 보내 주시면 확인 후 지체 없이 처리합니다. 리뷰를 삭제하면 함께 저장된 IP 해시도 함께 파기됩니다.</li>
+        <li><strong>도배 방지 기록</strong> — 같은 접속 기준 10초에 1개, 1시간에 10개로 제한하기 위한 IP 해시 기록은 정해진 시간(10초·1시간)이 지나면 자동 만료됩니다.</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s3">
+      <h2 id="s3"><span class="num">03</span>✨ AI 탭에서 보내는 정보</h2>
+      <p>AI 탭의 기본 답변은 <strong>브라우저 안의 내장 분석 엔진</strong>이 계산 결과를 바탕으로 만듭니다. 운영자가 서버에 외부 AI(LLM)를 연결한 경우에만, 질문 내용과 계산 요약(평균평점·취득학점·희망 학과·선택한 과목명과 등급 등), 최근 대화 6개가 서버 함수를 거쳐 해당 AI 제공자에게 전달되어 답변을 다듬습니다.</p>
+      <p>서버는 이 내용을 별도 데이터베이스에 저장하지 않으며, 외부 AI가 연결되지 않았거나 응답에 실패하면 브라우저 안의 내장 엔진 결과만 표시됩니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s4">
+      <h2 id="s4"><span class="num">04</span>이메일 문의</h2>
+      <p>하단의 <strong>이메일 복사</strong>·<strong>메일 보내기</strong> 버튼은 이용자의 기기에서 메일 주소를 만들어 복사하거나 메일 앱을 여는 기능입니다. 페이지에는 메일 주소가 평문으로 표시되지 않습니다. 이용자가 직접 메일을 보내는 경우 보낸 사람의 이메일 주소와 문의 내용은 답변 목적으로만 사용하며, 응대가 끝나면 지체 없이 파기합니다(법령에서 보관을 요구하는 경우 제외).</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s5">
+      <h2 id="s5"><span class="num">05</span>제3자 제공 및 처리 위탁</h2>
+      <p>CAU Major Pro는 이용자의 개인정보를 판매하지 않으며, 법령에 따라 요구되는 경우를 제외하고 제3자에게 제공하지 않습니다. 다만 서비스 운영을 위해 아래 사업자에게 처리를 위탁합니다.</p>
+      <ul>
+        <li><strong>Vercel Inc.</strong> — 사이트 호스팅 및 서버 함수 실행</li>
+        <li><strong>Upstash (Upstash, Inc.)</strong> — 리뷰 저장 데이터베이스(Redis). 서버가 해외 리전(미국 동부)에 있을 수 있습니다.</li>
+        <li><strong>jsDelivr</strong> — 성적표 OCR 라이브러리(스크립트) 전달</li>
+        <li><strong>외부 AI 제공자</strong> — 03의 AI 기능이 연결된 경우에 한함</li>
+        <li><strong>광고 사업자</strong> — 06의 광고를 도입하는 경우에 한함</li>
+      </ul>
+      <p>또한 호스팅 사업자는 사이트 제공 과정에서 IP 주소·브라우저 정보·접속 시각 등 일반적인 서버 접속 기록을 자체 정책에 따라 일시 보관할 수 있습니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s6">
+      <h2 id="s6"><span class="num">06</span>광고 및 쿠키</h2>
+      <div class="note">
+        <p><strong>현재 CAU Major Pro는 광고를 게재하지 않으며, 자체 쿠키를 사용하지 않습니다.</strong></p>
+      </div>
+      <p>운영자는 향후 <strong>Google AdSense</strong> 등 제3자 광고 서비스를 도입할 수 있습니다. 광고를 도입할 때에는 이 방침을 먼저 갱신하여 어떤 사업자가 어떤 쿠키를 사용하는지 알려 드립니다.</p>
+      <p>제3자 광고 사업자(예: Google)는 쿠키를 사용하여 이 사이트 또는 다른 웹사이트의 이전 방문 기록을 바탕으로 맞춤형 광고를 게재할 수 있습니다. 이 경우 이용자는 아래 방법으로 맞춤 광고를 거부할 수 있습니다.</p>
+      <ul>
+        <li>Google 광고 설정 (<a class="inline-link" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>)에서 맞춤 광고 사용 중지</li>
+        <li>제3자 광고 쿠키 거부 안내 (<a class="inline-link" href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>)</li>
+        <li>사용 중인 브라우저 설정에서 쿠키 저장 차단 또는 삭제</li>
+      </ul>
+      <p>쿠키를 차단하더라도 학점 계산·과목 DB·리뷰 보기 등 사이트의 기본 기능을 이용하는 데에는 제한이 없습니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s7">
+      <h2 id="s7"><span class="num">07</span>이용자의 권리와 행사 방법</h2>
+      <ul>
+        <li>학점·과목 정보와 설정은 브라우저 설정에서 사이트 데이터를 지우는 즉시 삭제됩니다.</li>
+        <li>내가 남긴 리뷰는 리뷰 목록의 <strong>삭제</strong> 버튼으로 지울 수 있습니다.</li>
+        <li>그 밖의 열람·정정·삭제 요청은 아래 <strong>관리자 문의</strong> 버튼으로 보내 주세요. 본인 확인 후 지체 없이 처리하겠습니다.</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s8">
+      <h2 id="s8"><span class="num">08</span>아동의 개인정보</h2>
+      <p>이 사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s9">
+      <h2 id="s9"><span class="num">09</span>방침의 변경</h2>
+      <p>이 개인정보처리방침은 법령·서비스 변경에 따라 개정될 수 있습니다. 개정할 때에는 이 페이지에 변경 내용과 시행일을 게시하며, 중요한 변경은 시행일 최소 7일 전에 이 페이지에서 안내합니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s10">
+      <h2 id="s10"><span class="num">10</span>문의처</h2>
+      <p>개인정보 처리에 관한 문의는 아래 버튼으로 관리자에게 보내 주세요.</p>
+      <div class="contact-box" aria-label="관리자 문의">
+        <p><strong>관리자 문의</strong><br />이용 중 불편한 점이나 리뷰 삭제 요청을 보내 주세요.</p>
+        <div class="contact-btns">
+          <button type="button" class="btn ghost" id="copyEmail" aria-label="관리자 이메일 복사">이메일 복사</button>
+          <button type="button" class="btn" id="mailAdmin">메일 보내기</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="doc-links" aria-label="다른 사이트 개인정보처리방침">
+      <h2>최용호의 다른 사이트</h2>
+      <ul>
+        <li><a class="inline-link" href="https://choiyongho.kr/privacy.html">choiyongho.kr 개인정보처리방침</a></li>
+        <li><a class="inline-link" href="https://rjfm3.choiyongho.kr/privacy.html">거르삼 개인정보처리방침</a></li>
+        <li><a class="inline-link" href="https://persona.choiyongho.kr/privacy.html">페르소나 개인정보처리방침</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <nav class="doc-nav" aria-label="안내 문서">
+    <a href="/">홈</a>
+    <a href="/privacy.html" aria-current="page">개인정보처리방침</a>
+    <a href="/guide.html">이용 안내</a>
+  </nav>
+  <p class="doc-foot">© <span id="year">2026</span> 최용호 · CAU Major Pro</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  'use strict';
+  /* 관리자 이메일은 HTML에 평문으로 두지 않고 클릭 시에만 조합한다 */
+  function adminEmail() { return ['cyh050404', 'naver.com'].join('@'); }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  var copyBtn = document.getElementById('copyEmail');
+  var mailBtn = document.getElementById('mailAdmin');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var addr = adminEmail();
+      var done = function (ok) { showToast(ok ? '복사했어요' : '복사가 안 돼요 — 직접 확인해 주세요'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () { done(true); }, function () { done(legacyCopy(addr)); });
+      } else {
+        done(legacyCopy(addr));
+      }
+    });
+  }
+  if (mailBtn) {
+    mailBtn.addEventListener('click', function () {
+      location.href = 'mailto:' + adminEmail() + '?subject=' + encodeURIComponent('[CAU Major Pro] 문의');
+    });
+  }
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

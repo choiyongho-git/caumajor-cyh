@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>이용 안내 · CAU Major Pro — 중앙대 복전·전과 학점 계산기</title>
+<meta name="description" content="CAU Major Pro 사용 가이드 — 중앙대 복수전공·전과 학점 입력, 평점 소수 셋째 자리 버림 규정, 재수강·취득학점 포기 시뮬레이션, 성적표 OCR, 커트라인, 비공식 참고용 안내와 자주 묻는 질문.">
+<meta name="author" content="최용호">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://cau.choiyongho.kr/guide.html">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('cau-gpa.theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<style>
+  /* ── CAU Major Pro 문서 페이지 — 본 사이트와 같은 검·흰 모노크롬 토큰 ── */
+  :root{
+    color-scheme:light;
+    --paper:#F7F7F7; --paper2:#FAFAFA; --card:#FFFFFF; --card2:#F2F2F2;
+    --ink:#000000; --muted:#595959; --line:#E5E5E5;
+    --r:20px; --r-xs:10px; --r-sm:12px; --r-md:14px; --r-lg:16px; --r-pill:999px;
+    --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#000000; --paper2:#0D0D0D; --card:#111111; --card2:#1A1A1A;
+    --ink:#FFFFFF; --muted:#A3A3A3; --line:#2A2A2A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0; overflow-x:clip; overscroll-behavior-x:none}
+  html{background:var(--paper); -webkit-text-size-adjust:100%; text-size-adjust:100%}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.5;
+    -webkit-font-smoothing:antialiased; transition:background-color .2s ease, color .2s ease;
+  }
+  a{color:inherit}
+  button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  button,a,summary{touch-action:manipulation}
+  :focus-visible{outline:2.5px solid var(--ink); outline-offset:2px}
+
+  .doc{max-width:680px; margin:0 auto; padding:6px 16px calc(40px + env(safe-area-inset-bottom))}
+  .doc-topbar{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .doc-back{display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:13px; font-weight:800; color:var(--ink); text-decoration:none}
+  .doc-label{font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--muted)}
+
+  .doc-hero{padding:10px 0 18px; border-bottom:1px solid var(--line)}
+  .doc-hero h1{margin:0 0 8px; font-size:28px; font-weight:800; letter-spacing:-.03em; line-height:1.25}
+  .doc-lede{margin:0; font-size:15.5px; line-height:1.7; color:var(--muted)}
+
+  .doc-summary{margin-top:20px; padding:16px 18px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); font-size:14.5px; line-height:1.7; color:var(--muted)}
+  .doc-summary strong{color:var(--ink)}
+  .doc-summary ul{margin:8px 0 0; padding-left:18px}
+  .doc-summary li{margin:4px 0}
+
+  .doc-sec{margin-top:32px}
+  .doc-sec h2{display:flex; align-items:baseline; gap:8px; margin:0 0 10px; font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.4}
+  .doc-sec h2 .num{font-size:12px; font-weight:800; color:var(--muted); letter-spacing:0}
+  .doc-sec h3{margin:18px 0 6px; font-size:15px; font-weight:800; line-height:1.5}
+  p,li{font-size:15.5px; line-height:1.75; color:var(--muted); overflow-wrap:anywhere}
+  p{margin:0 0 10px}
+  ul,ol{margin:0 0 12px; padding-left:20px}
+  li{margin:4px 0}
+  strong{color:var(--ink); font-weight:700}
+  .inline-link{color:var(--ink); text-decoration:underline; text-underline-offset:3px; font-weight:600}
+  .note{margin:12px 0; padding:12px 14px; border-left:3px solid var(--ink); background:var(--card2); border-radius:0 var(--r-sm) var(--r-sm) 0; font-size:14.5px; line-height:1.7; color:var(--muted)}
+  .note p{margin:0 0 6px; font-size:14.5px}
+  .note p:last-child{margin-bottom:0}
+
+  .stats{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:14px 0 6px}
+  .stat{padding:12px 10px; background:var(--card); border:1px solid var(--line); border-radius:var(--r-sm); text-align:center}
+  .stat b{display:block; font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.3}
+  .stat span{display:block; margin-top:2px; font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.4}
+
+  .step{display:flex; gap:12px; margin:0 0 14px}
+  .step-no{flex:none; display:grid; place-items:center; width:26px; height:26px; margin-top:1px; border-radius:999px; background:var(--ink); color:var(--paper); font-size:12px; font-weight:800}
+  .step-body{min-width:0}
+  .step-body h3{margin:0 0 4px; font-size:15px}
+  .step-body p{margin:0 0 6px; font-size:14.5px}
+
+  details.faq{border-top:1px solid var(--line)}
+  details.faq:last-of-type{border-bottom:1px solid var(--line)}
+  details.faq summary{position:relative; display:flex; align-items:center; min-height:44px; padding:12px 28px 12px 0; font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.5; cursor:pointer; list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:'+'; position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:18px; font-weight:600; color:var(--muted)}
+  details.faq[open] summary::after{content:'−'}
+  details.faq .faq-a{padding:0 0 14px}
+  details.faq .faq-a p{margin:0 0 6px; font-size:15px}
+
+  .contact-box{margin-top:14px; padding:18px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .contact-box p{margin:0 0 12px; font-size:14.5px}
+  .contact-btns{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .btn{min-height:44px; padding:0 12px; border-radius:var(--r-sm); border:1.5px solid var(--ink); background:var(--ink); color:var(--paper); font-size:14.5px; font-weight:700; cursor:pointer}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+  .btn:active{transform:scale(.98)}
+
+  .doc-nav{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:0 16px; font-size:13px; font-weight:600}
+  .doc-nav a{display:inline-flex; align-items:center; min-height:44px; color:var(--muted); text-decoration:underline; text-underline-offset:3px}
+  .doc-nav a:hover{color:var(--ink)}
+  .doc-foot{margin:6px 0 0; font-size:12px; color:var(--muted); letter-spacing:.02em}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 12px); background:var(--ink); color:var(--paper);
+    font-size:13px; font-weight:700; padding:10px 18px; border-radius:var(--r-pill);
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:50;
+    max-width:calc(100vw - 40px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  @media (min-width:768px){
+    .doc{padding-top:20px}
+    .doc-hero h1{font-size:32px}
+  }
+  @media (max-width:359px){
+    .contact-btns{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important; animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header class="doc-topbar">
+    <a class="doc-back" href="/">← CAU Major Pro</a>
+    <span class="doc-label">GUIDE</span>
+  </header>
+
+  <main>
+    <div class="doc-hero">
+      <h1>이용 안내</h1>
+      <p class="doc-lede">CAU Major Pro는 <strong>중앙대학교 복수전공(복전)·전과</strong>를 준비하는 학생을 위한 학점·졸업요건 계산기입니다. 내 학점을 넣으면 희망 학과까지 남은 학점, 재수강·취득학점 포기 계획, 공개된 커트라인을 한 화면에서 계산합니다.</p>
+    </div>
+
+    <div class="doc-summary">
+      <strong>한눈에 보기</strong>
+      <ul>
+        <li>회원가입·로그인 없이 무료. 입력한 성적은 <strong>내 브라우저에만 저장</strong>되며 서버로 전송되지 않습니다.</li>
+        <li><strong>96개 학과 최소 이수학점 기준표</strong>와 <strong>3,112과목</strong> 전공 과목 DB를 반영합니다.</li>
+        <li>평균평점은 4.5 만점, <strong>소수 셋째 자리에서 버림</strong> 규정을 따릅니다.</li>
+        <li>공식 확인은 학과 사무실·중앙대 포털에서 — 이 사이트는 <strong>비공식 참고용</strong>입니다.</li>
+      </ul>
+    </div>
+
+    <section class="doc-sec" aria-labelledby="s1">
+      <h2 id="s1"><span class="num">01</span>무엇을 해 주나요</h2>
+      <p>복전·전과를 준비할 때는 평점 기준, 최소 이수학점, 재수강·취득학점 포기 규정이 여러 문서에 흩어져 있어 “내가 지금 어디까지 왔고 무엇이 부족한지”를 직접 계산하기 어렵습니다. CAU Major Pro는 중앙대학교 공식 자료에서 확인한 기준을 데이터베이스로 정리해 아래를 계산합니다.</p>
+      <div class="stats" aria-label="CAU Major Pro 데이터 현황">
+        <div class="stat"><b>96개</b><span>학과 기준표</span></div>
+        <div class="stat"><b>3,112개</b><span>전공 과목 DB</span></div>
+        <div class="stat"><b>5개</b><span>탭 (성적·전략·졸업·커트라인·AI)</span></div>
+      </div>
+      <ul>
+        <li><strong>📝 학점·성적</strong> — 내 학과 설정, 3초 입력(숫자 2개), 과목별 상세 입력, 성적표 사진·PDF 인식</li>
+        <li><strong>🎯 준비·전략</strong> — 합격 진단, 희망 학과 최대 3개 비교, 남은 학점 플랜, 재수강 필요량</li>
+        <li><strong>📚 졸업요건</strong> — 졸업사정 체크리스트, 목표 학점 시뮬레이터(“졸업 때 평점 ○○을 넘으려면 남은 학점 동안 평균 몇 점?”)</li>
+        <li><strong>📈 커트라인</strong> — 공개된 학과별 복전 커트라인과 추이</li>
+        <li><strong>✨ AI</strong> — 내 성적과 계산 결과를 바탕으로 질문에 답하는 내장 분석 엔진(서버에 외부 AI가 연결돼 있으면 맞춤 답변)</li>
+      </ul>
+      <p>화면 위쪽의 <strong>🎓 복수전공 ↔ 🔄 전과</strong> 버튼으로 모드를 바꿀 수 있고, 모든 탭 위의 <strong>📚 학과별 필수 과목</strong> 버튼으로 96개 학과의 전필·전선·전기 과목을 검색할 수 있습니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s2">
+      <h2 id="s2"><span class="num">02</span>이렇게 씁니다 — 5단계</h2>
+
+      <div class="step">
+        <span class="step-no" aria-hidden="true">1</span>
+        <div class="step-body">
+          <h3>모드와 학과 고르기</h3>
+          <p>복수전공 또는 전과 중 준비하는 쪽을 고르고, <strong>내 학과</strong>와 <strong>희망 학과</strong>(최대 3개)를 선택합니다. 희망 학과별로 전공필수·전공선택 최소 이수학점 기준이 표시됩니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-no" aria-hidden="true">2</span>
+        <div class="step-body">
+          <h3>3초 입력 — 숫자 두 개</h3>
+          <p><strong>평균평점</strong>과 <strong>취득학점</strong>만 넣으면 대시보드·합격 진단·준비·전략이 바로 갱신됩니다. ‘재수강 예정 과목 있음(C+ 이하)’을 켜면 재수강 필요량과 효율(ROI) 카드가 나타납니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-no" aria-hidden="true">3</span>
+        <div class="step-body">
+          <h3>정확하게 — 과목별 입력 또는 성적표 인식</h3>
+          <p>‘과목별로 자세히 넣기 / 성적표 사진 올리기’를 펼쳐 <strong>✏️ 과목별 추가</strong>로 직접 넣거나, <strong>📸 성적표 사진·PDF</strong>를 올려 자동으로 인식시킵니다. 인식 결과는 확인 버튼 없이 바로 반영되고, 틀린 과목은 <strong>인식된 과목 수정 카드</strong>에서 고칩니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-no" aria-hidden="true">4</span>
+        <div class="step-body">
+          <h3>전략·졸업요건·커트라인 확인</h3>
+          <p><strong>🎯 준비·전략</strong>에서 남은 학점과 다음에 할 일을, <strong>📚 졸업요건</strong>에서 졸업사정 체크리스트와 목표 학점 시뮬레이터를, <strong>📈 커트라인</strong>에서 희망 학과의 공개 커트라인을 확인합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-no" aria-hidden="true">5</span>
+        <div class="step-body">
+          <h3>재수강·취득학점 포기 미리 계산</h3>
+          <p><strong>🏳️ 취득학점 포기·재수강 계산</strong>에서 들은 과목 전체를 보고 과목별 [포기]·[재수강]과 목표 성적을 직접 고르면 <strong>현재 / 포기만 / 재수강만 / 동시 적용</strong> 네 가지 평점·취득학점을 나란히 비교합니다. 실제 입력 성적은 바뀌지 않는 ‘예상’ 계산입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s3">
+      <h2 id="s3"><span class="num">03</span>학점 계산 규칙</h2>
+
+      <h3>평균평점과 백분위</h3>
+      <ul>
+        <li><strong>평균평점</strong> = (과목별 평점 × 학점)의 합 ÷ 총 수강신청 학점(P/NP 제외). <strong>소수 셋째 자리에서 버림</strong>합니다(예: 3.849 → 3.84). 4.5 만점.</li>
+        <li><strong>백분위 환산</strong> = 55 + 평균평점 × 10 (2023.9.19. 개정 환산식)</li>
+      </ul>
+
+      <h3>재수강</h3>
+      <ul>
+        <li>성적 <strong>C+ 이하</strong>(C+~F) 과목만, <strong>과목별 1회</strong>. 재학 중 총 재수강 횟수·학점 상한 규정은 없습니다.</li>
+        <li>재수강 성적은 <strong>최고 A(4.0)</strong>까지 인정되며, 기존·재수강 중 높은 성적만 졸업학점에 반영합니다(같으면 기존 성적). 낮은 성적은 성적증명서에 기재되지 않습니다.</li>
+        <li>계절학기 개설 과목도 재수강할 수 있고, 필수과목 연속 F는 사유서로 1회 추가 허용됩니다.</li>
+      </ul>
+
+      <h3>취득학점 포기제도 (2026년 2학기 첫 시행)</h3>
+      <ul>
+        <li>학사운영규정 제20조의2(2026.9.16. 신설): 정규학기 <strong>7회 이상</strong> 등록한 학부 재학생(편입생 3회, 약학대학 11회 이상)이 <strong>재학 중 1회 최대 6학점</strong>까지 신청할 수 있습니다.</li>
+        <li>공통교양(교필)·전공기초·전공필수·교직과목·A+·P·F·재수강 과목·이수 중 과목·CAU세미나 등은 포기할 수 없으며, 성적증명서에 <strong>W</strong>로 표기되고 재수강도 불가합니다.</li>
+        <li>시뮬레이터에서는 모든 수강 과목을 [포기] 계획(예상)으로 선택해 볼 수 있으되, 규정상 불가 과목은 <strong>⚠ 규정상 불가(사유)</strong>, 6학점 초과는 <strong>⚠ 규정상 최대 6학점 초과</strong>로 표시합니다. 실제 신청은 위 규정에 따릅니다.</li>
+      </ul>
+
+      <h3>교양·세미나·졸업학점</h3>
+      <ul>
+        <li><strong>교양 45학점 상한</strong> — 교필·핵심교양·선택교양을 합친 교양은 최대 45학점까지만 졸업학점으로 인정하며, 초과분은 졸업학점에서 감산합니다.</li>
+        <li><strong>CAU세미나(1)·(2)</strong> — 0학점 P/NP 필수과목. 졸업사정 체크리스트에서 이수 여부만 확인하고 평점·졸업학점에는 산입하지 않습니다.</li>
+        <li><strong>졸업학점</strong> — 전 학과 132 / 창의ICT공과대학·소프트웨어대학 140 / 건축학전공 160 / 의과대학 265 / 약학대학 230 / 외국인 전담 120</li>
+        <li><strong>졸업 평점 기준</strong> — 전 학년 평균평점 2.00 이상(컴퓨터공학부·소프트웨어학부 재학생 2.20 이상), 8학기 이상 등록</li>
+      </ul>
+
+      <h3>복수전공 신청 자격</h3>
+      <p>신입학은 2학기 이상, 편입은 1학기 이상 이수해야 합니다. 2026년 5월 신청부터 평균평점 2.00 제한은 폐지됐고(차세대반도체학과는 3.00 이상), 의과·약학·적십자간호·건축학전공 등은 복전 신청 대상에서 제외됩니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s4">
+      <h2 id="s4"><span class="num">04</span>성적표 사진·PDF 인식(OCR) 안내</h2>
+      <ul>
+        <li><strong>어떤 성적표든</strong> — 에브리타임 학점 계산기(라이트·다크), 포털 성적조회, 표 사진, 성적증명서 PDF, HEIC 사진을 지원합니다.</li>
+        <li><strong>자동 반영</strong> — 올리면 인식이 끝난 뒤 확인 버튼 없이 대시보드·합격 진단·준비·전략에 반영되고, <strong>인식된 과목 수정 카드</strong>가 나타납니다.</li>
+        <li><strong>오인식 대비</strong> — 사진 화질에 따라 과목명·학점·등급이 틀릴 수 있으니 수정 카드에서 고친 뒤 계산 결과를 확인하세요. 행 재구성·등급 오독 보정이 들어가 있지만 100% 정확하지는 않습니다.</li>
+        <li><strong>개인정보</strong> — 이미지는 <strong>브라우저 안에서만</strong> 인식되며 서버로 업로드·저장되지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s5">
+      <h2 id="s5"><span class="num">05</span>데이터와 기준</h2>
+      <ul>
+        <li><strong>과목 DB</strong> — 96개 학과 <strong>3,112과목</strong>(전공필수 653 · 전공선택 2,169 · 전공기초 290)</li>
+        <li><strong>최소 이수학점 기준표</strong> — 96개 학과 전부 수록(2026 다전공 이수 기준표, 2026학년도 제1학기 수강 및 학사안내)</li>
+        <li><strong>자료 출처</strong> — 중앙대학교 다전공과정 안내, 2026학년도 신입생 학사가이드·수강 및 학사안내, 학사운영규정, 각 학과 공식 홈페이지 교과과정표, 단과대학·학과 다전공 선발 공지, 2027학년도 전과(부) 모집 요강</li>
+        <li><strong>수록 범위</strong> — 학과마다 공식 자료에서 확인한 범위를 화면에 그대로 표시합니다. 공개 자료에서 확인되지 않은 값은 지어내지 않고 ‘—’로 둡니다.</li>
+      </ul>
+
+      <h3>커트라인은 이렇게 봅니다</h3>
+      <ul>
+        <li>중앙대는 전 학과의 <strong>50%·70%컷을 공식 공개하지 않습니다.</strong> 그래서 CAU Major Pro는 단과대학·학과 공지에 공개된 <strong>마지막 합격자 평균평점</strong> 또는 <strong>선발 기준</strong>만 그대로 수록하고, 공개 자료가 없는 학과는 숫자를 넣지 않고 ‘공식 컷 비공개’로 표시합니다.</li>
+        <li>공지에 공개된 값과 재학생이 전한 추정값은 배지로 구분합니다.</li>
+        <li><strong>전과</strong>는 학업성적 30% + 학과면접 70%로 선발하며 학과별 커트라인을 공개하지 않습니다(캠퍼스 간 전과 1단계 성적순 합격자 커트라인만 공개).</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s6">
+      <h2 id="s6"><span class="num">06</span>내 데이터 — 브라우저에만 저장</h2>
+      <p>입력한 학과·학점·과목·재수강·포기 계획은 <strong>내 브라우저(localStorage)에만</strong> 저장되며 서버로 전송되지 않습니다. 다른 사람이나 다른 기기에서는 보이지 않습니다.</p>
+      <p><strong>내보내기</strong>로 백업 코드를 복사해 두면 브라우저 데이터를 지우거나 기기를 바꿨을 때 다시 불러올 수 있습니다. 브라우저 설정에서 사이트 데이터를 지우면 저장된 내용도 함께 삭제됩니다.</p>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s7">
+      <h2 id="s7"><span class="num">07</span>꼭 읽어 주세요 — 비공식 참고용</h2>
+      <div class="note">
+        <p>CAU Major Pro는 <strong>중앙대학교 공식 서비스가 아닌 개인 제작 참고용 도구</strong>입니다.</p>
+        <p>이수 기준·커트라인·졸업 규정은 매년 바뀔 수 있습니다. 복전·전과 신청이나 졸업사정 전에는 반드시 <strong>중앙대 포털·학사지원팀·학과 사무실</strong>의 최신 공지로 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s8">
+      <h2 id="s8"><span class="num">08</span>자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>회원가입이나 로그인이 필요한가요?</summary>
+        <div class="faq-a"><p>아니요. 로그인 없이 바로 쓸 수 있고 무료입니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>내 학점이 다른 사람에게 보이나요?</summary>
+        <div class="faq-a"><p>아니요. 입력한 성적·과목 정보는 내 브라우저 저장소에만 보관되며 서버로 전송되지 않습니다. 사이트의 기본값은 비어 있어 다른 방문자의 학점이 보이지 않습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>평점이 3.849인데 왜 3.84로 나오나요?</summary>
+        <div class="faq-a"><p>중앙대 학사운영규정의 평균평점은 <strong>소수 셋째 자리에서 버림</strong> 규정을 따릅니다(3.849 → 3.84). 반올림하지 않습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>재수강은 아무 과목이나 할 수 있나요?</summary>
+        <div class="faq-a"><p>성적 C+ 이하 과목만, 과목별 1회 가능하며 재수강 성적은 최고 A(4.0)까지 인정됩니다. 계산기에서는 C+ 이하 과목을 [재수강]으로 고를 수 있습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>취득학점 포기는 아무나 할 수 있나요?</summary>
+        <div class="faq-a"><p>정규학기 7회 이상(편입 3회) 등록한 재학생이 재학 중 1회, 최대 6학점까지 신청할 수 있는 제도입니다(2026학년도 2학기 첫 시행). 교필·전공필수 등은 포기할 수 없고, 시뮬레이터에서는 이유와 함께 ⚠로 표시합니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>성적표 사진이 잘못 인식됐어요.</summary>
+        <div class="faq-a"><p>인식 후 나타나는 <strong>인식된 과목 수정 카드</strong>에서 틀린 과목명·학점·등급만 고치면 계산에 바로 반영됩니다. 화질이 좋은 사진이나 성적증명서 PDF를 쓰면 인식률이 높아집니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>커트라인에 50%·70%컷이 왜 없나요?</summary>
+        <div class="faq-a"><p>중앙대가 전 학과의 50%·70%컷을 공개하지 않기 때문입니다. 확인된 마지막 합격자 평균평점·선발 기준만 수록하고, 없는 숫자는 지어내지 않습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>기기를 바꾸면 입력한 내용이 사라지나요?</summary>
+        <div class="faq-a"><p>입력 내용은 이 브라우저에만 저장되므로 다른 기기에서는 보이지 않습니다. <strong>내보내기</strong>로 백업 코드를 복사해 두고 새 기기에서 불러오세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>정보가 틀렸거나 업데이트가 필요해요.</summary>
+        <div class="faq-a"><p>아래 <strong>관리자 문의</strong> 버튼으로 알려 주세요. 공식 자료를 확인한 뒤 반영하겠습니다.</p></div>
+      </details>
+    </section>
+
+    <section class="doc-sec" aria-labelledby="s9">
+      <h2 id="s9"><span class="num">09</span>문의</h2>
+      <div class="contact-box" aria-label="관리자 문의">
+        <p><strong>관리자 문의</strong><br />오류 제보, 정보 수정 제안, 이용 중 불편한 점을 보내 주세요.</p>
+        <div class="contact-btns">
+          <button type="button" class="btn ghost" id="copyEmail" aria-label="관리자 이메일 복사">이메일 복사</button>
+          <button type="button" class="btn" id="mailAdmin">메일 보내기</button>
+        </div>
+      </div>
+      <div class="note">
+        <p>개인정보를 어떻게 다루는지는 <a class="inline-link" href="privacy.html">CAU Major Pro 개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="doc-nav" aria-label="안내 문서">
+    <a href="/">홈</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/guide.html" aria-current="page">이용 안내</a>
+  </nav>
+  <p class="doc-foot">© <span id="year">2026</span> 최용호 · CAU Major Pro</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function () {
+  'use strict';
+  /* 관리자 이메일은 HTML에 평문으로 두지 않고 클릭 시에만 조합한다 */
+  function adminEmail() { return ['cyh050404', 'naver.com'].join('@'); }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  var copyBtn = document.getElementById('copyEmail');
+  var mailBtn = document.getElementById('mailAdmin');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var addr = adminEmail();
+      var done = function (ok) { showToast(ok ? '복사했어요' : '복사가 안 돼요 — 직접 확인해 주세요'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () { done(true); }, function () { done(legacyCopy(addr)); });
+      } else {
+        done(legacyCopy(addr));
+      }
+    });
+  }
+  if (mailBtn) {
+    mailBtn.addEventListener('click', function () {
+      location.href = 'mailto:' + adminEmail() + '?subject=' + encodeURIComponent('[CAU Major Pro] 문의');
+    });
+  }
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
