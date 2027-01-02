@@ -73,7 +73,7 @@ cau-gpa/
 ### 화면 구조 (`index.html`)
 - **디자인(2026-12-26)**: 레이아웃·구조는 `71df325` 그대로 유지하고 색만 순수 검정/흰색 모노크롬(무채색 그레이)으로 교체 — 라이트 `--paper #F7F7F7 · --card #FFFFFF · --card2 #F2F2F2 · --ink #000000 · --muted #595959 · --line #E5E5E5 · --blue #000000 · --on-blue #FFFFFF`, 다크 `--paper #000000 · --card #111111 · --card2 #1A1A1A · --ink #FFFFFF · --muted #A3A3A3 · --line #2A2A2A · --blue #FFFFFF · --on-blue #000000`. `--green/--amber/--red/--purple` 도 무채색 명암으로만 구분한다. 상단바는 `.topbar`(sticky, `.brand .mark` + 테마 버튼), 서브 탭 5개는 상단 sticky `.subtabs > .subtab`. 히어로·하단 탭 바 없음.
 - 상단 모드: **🎓 복수전공 ↔ 🔄 전과**. 서브 탭 5개: `📝 학점·성적(grades)` → `🎯 준비·전략(prep)` → `📚 졸업요건(grad)` → `📈 커트라인(cut)` → `✨ AI(ai)`. (`state.tab`, `data-act="set-tab"`)
-- `학점·성적`: 최상단 3초 입력(`#q2gpa`, `#q2cr`) · 대시보드(`#dashCard`) · 합격 진단(`#verdictCard`) · 설정(`#app`) · 상세 입력(OCR/PDF 캡처, 포탈 텍스트 붙여넣기, 학기별 간편입력, 과목별 추가).
+- `학점·성적`: 최상단 3초 입력(`#q2gpa`, `#q2cr`) · `🧪 성적 시뮬레이션(가상)`(`#simTopCard`, `renderWhatIf()` · `whatIfBase()`/`whatIfState()`/`whatIfResultHTML()`/`whatIfCardHTML()`) · 대시보드(`#dashCard`) · 합격 진단(`#verdictCard`) · 설정(`#app`) · 상세 입력(OCR/PDF 캡처, 포탈 텍스트 붙여넣기, 학기별 간편입력, 과목별 추가). 가상 과목은 `state.whatIfCourses`에만 저장하고 `whatIfForecast(whatIf, base)`로 현재 평점(s2·den) 위에 얹어 예상 평점·백분위(`back`)·평점반영 학점(`den`)·취득학점(`earned`, P 포함·F 제외)을 계산하며, 재수강·포기 선택이 있으면 `abandonPlan().applied` 위에 얹는다. 과목 행에는 `data-act="whatif-add"`·`whatif-preset`·`whatif-del`·`whatif-clear`.
 - `📚 학과별 필수 과목` 퀵 버튼(`#deptQuickBar .qdept`) → 모달 시트(`#deptModal`).
 - `준비·전략`: `#wishCompareCard`(희망학과 최대 3개 비교) · `#prepCard`(① 합격에 필요한 평점 ② 필수 준비사항 ③ 복전 학점 플랜·합격 후 이수 과목 + 📚 학과 실제 과목 DB) · `#strategyCard`(1️⃣ 지원 타이밍 2️⃣ 재수강 필요량·ROI 3️⃣ 학년별 로드맵 4️⃣ 군 복무·복학 팁 + **🏳️ 취득학점 포기제도 시뮬레이션**).
 - `졸업요건`: `#progCard`(달성률·10항목 체크리스트, 그중 `⑤-2 교필(공통교양) 7과목 이수`) · `#checkCard` · `#simCard`(목표 학점 시뮬레이터).
@@ -174,7 +174,7 @@ cau-gpa/
 ## 6. 수정·검증 체크리스트
 
 1. 문법: `node --check api/ai.js api/lib/llm.js api/reviews.js` + `index.html` 인라인 `<script>` 본문 `node --check`.
-2. 단위 테스트: `node --test tests/llm.test.js tests/ai-handler.test.js tests/reviews-handler.test.js tests/abandon-combined.test.js` (프로바이더 4종 성공·선택·타임아웃·HTTP 오류·무키 폴백·입력 길이 제한·키 비노출 + 리뷰 GET/POST/DELETE·검증·속도제한·알림 훅 + 포기+재수강 동시 시뮬레이션 4가지 시나리오/상호 배제/6학점 상한).
+2. 단위 테스트: `node --test tests/*.test.js` (또는 `tests/llm.test.js tests/ai-handler.test.js tests/reviews-handler.test.js tests/abandon-combined.test.js tests/liberal-whatif.test.js tests/ocr-everytime.test.js tests/caumajor-db-audit.test.js tests/gpa-simulator.test.js` — 후자는 🧪 성적 시뮬레이션 계산·정적 회귀) (프로바이더 4종 성공·선택·타임아웃·HTTP 오류·무키 폴백·입력 길이 제한·키 비노출 + 리뷰 GET/POST/DELETE·검증·속도제한·알림 훅 + 포기+재수강 동시 시뮬레이션 4가지 시나리오/상호 배제/6학점 상한).
 3. UI (390px 모바일 뷰, 콘솔 에러 0):
    - 5개 탭 전환·3초 입력 시 즉시 갱신, OCR/포탈 파서는 변경 시 회귀 확인.
    - 🎯 준비·전략: 재수강 ROI 카드 + 🏳️ 취득학점 포기제도 접이식. 2학년(등록 3회)이면 경고 문구, 4학년 1학기 재학(등록 7회)이면 신청 자격 충족. 과목 선택 6학점 초과 시 `⚠ 규정상 최대 6학점 초과` 경고(차단하지 않고 예상치만 반영), 평점 변화(셋째 자리 버림) 검산, 규정상 불가 과목(교필/전필·전기/A+·P·N/P·F/재수강/CAU세미나)도 [포기] 선택 가능 + `⚠ 규정상 불가(사유)` 경고 태그 표시.

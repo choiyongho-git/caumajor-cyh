@@ -654,22 +654,46 @@
   .backup-panel .bp-head{display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:2px}
   .backup-panel .bp-head b{font-size:13.5px; font-weight:800}
   .backup-panel .btnrow{margin-top:8px; flex-wrap:wrap}
-  /* 🔮 만약 수업이 추가된다면? (가상 시뮬레이션) */
-  .wi-quick{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px}
-  .wi-quick .btn-soft,.wi-quick .btn-ghost,.wi-quick .btn{padding:7px 10px; font-size:11.5px; border-radius:10px}
-  .wi-row{display:grid; grid-template-columns:minmax(0,1fr) 54px 78px 30px; grid-template-areas:"name name name del" "cat cr grade grade"; gap:6px; align-items:center; margin-top:7px; padding:8px; background:var(--card2); border-radius:12px}
-  .wi-row input.wi-name{grid-area:name; min-width:0; width:100%; min-height:34px; font-size:12px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:7px 9px; background:var(--card); color:var(--ink)}
-  .wi-row select{min-height:34px; width:100%; font-size:11.5px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:6px 22px 6px 8px; background-color:var(--card); background-position:right 6px center; color:var(--ink)}
-  .wi-row select[data-wf="cat"]{grid-area:cat}
-  .wi-row select[data-wf="grade"]{grid-area:grade}
-  .wi-row input.wi-cr{grid-area:cr; width:100%; min-height:34px; text-align:center; font-size:11.5px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:6px 4px; background:var(--card); color:var(--ink)}
-  .wi-row .wi-del{grid-area:del; width:28px; height:28px; border-radius:9px; background:var(--card); color:var(--red); font-weight:800}
-  .wi-sum{margin-top:9px; padding:9px 11px; background:var(--card2); border-radius:12px; font-size:12px; line-height:1.7; color:var(--ink)}
-  .wi-sum .wi-line{display:block}
-  .wi-sum .wi-lb{display:inline-block; min-width:64px; font-weight:800; color:var(--muted); font-size:11px}
-  .wi-sum b{font-weight:800}
-  .wi-sum .ok{color:var(--green)} .wi-sum .bad{color:var(--red)}
-  .wi-tag{display:inline-block; font-size:10px; font-weight:800; padding:1px 6px; border-radius:6px; background:var(--amber-soft); color:var(--amber); margin-left:4px; vertical-align:middle}
+  /* 🧪 성적 시뮬레이션 (가상) — 학점·성적 탭 상단 카드 */
+  .wi-quick{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 2px}
+  .wi-quick .btn-soft{padding:8px 11px; font-size:12px; border-radius:11px; min-height:40px}
+  .wi-list{margin-top:2px}
+  .wi-none{margin:8px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5; word-break:keep-all}
+  .wi-row{display:grid; grid-template-columns:minmax(0,1fr) 72px 62px 30px; gap:5px; align-items:center; margin-top:7px; padding:7px; background:var(--card2); border-radius:12px}
+  .wi-row input.wi-name{min-width:0; width:100%; min-height:38px; font-size:12.5px; font-weight:700; border:1px solid var(--line); border-radius:9px; padding:7px 9px; background:var(--card); color:var(--ink)}
+  .wi-row select{min-height:38px; width:100%; min-width:0; font-size:12px; font-weight:800; border:1px solid var(--line); border-radius:9px; padding:6px 19px 6px 6px; background-color:var(--card); background-position:right 5px center; color:var(--ink)}
+  .wi-row .wi-del{width:30px; height:30px; border-radius:9px; background:var(--card); color:var(--ink); font-weight:800; font-size:12.5px; border:1px solid var(--line)}
+  .wi-tools{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .wi-tools .btn{padding:9px 14px; font-size:12.5px; border-radius:11px; min-height:40px}
+  .wi-tools .btn-ghost{padding:9px 13px; font-size:12.5px; border-radius:11px; min-height:40px}
+  .wi-sum{margin-top:10px}
+  .wi-empty{padding:12px 13px; background:var(--card2); border-radius:14px; font-size:12px; color:var(--muted); line-height:1.55; word-break:keep-all}
+  .wi-empty b{color:var(--ink); font-weight:800}
+  .wi-empty .wi-plan-note{display:block; margin-top:3px; font-size:11px}
+  .wi-hero{background:var(--blue); color:var(--on-blue); border-radius:16px; padding:13px 15px 12px}
+  .wi-hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .wi-hero-lb{font-size:11.5px; font-weight:800; color:var(--on-blue-muted)}
+  .wi-hero-tag{font-size:10.5px; font-weight:700; color:var(--on-blue-muted); white-space:nowrap}
+  .wi-hero-score{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; margin-top:1px}
+  .wi-hero-cur{font-size:19px; font-weight:800; color:var(--on-blue-muted); letter-spacing:-.02em}
+  .wi-hero-arr{font-size:15px; color:var(--on-blue-muted)}
+  .wi-hero-after{font-size:36px; font-weight:800; letter-spacing:-.05em; line-height:1.05}
+  .wi-hero .wi-delta{font-size:13px; font-weight:800; padding:3px 8px; border-radius:999px; background:var(--on-blue); color:var(--blue); margin-left:2px; white-space:nowrap}
+  .wi-hero .wi-delta.zero{opacity:.72}
+  .wi-hero-sub{margin-top:5px; font-size:11px; color:var(--on-blue-muted); line-height:1.4; word-break:keep-all}
+  .wi-kpis{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:7px}
+  .wi-kpi{background:var(--card2); border-radius:13px; padding:9px 9px 8px; min-width:0}
+  .wi-kpi-lb{display:block; font-size:10.5px; font-weight:800; color:var(--muted); line-height:1.3; white-space:nowrap}
+  .wi-kpi-val{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 3px; margin-top:3px; font-size:11.5px; font-weight:700; color:var(--muted)}
+  .wi-kpi-val b{font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.15}
+  .wi-kpi-val i{font-style:normal; font-size:11px; color:var(--muted)}
+  .wi-kpi .wi-d{display:inline-block; margin-top:4px; font-style:normal; font-size:10.5px; font-weight:800; padding:1px 6px; border-radius:999px; background:var(--card3); color:var(--ink)}
+  .wi-kpi .wi-d.up{background:var(--ink); color:var(--paper)}
+  .wi-kpi .wi-d.zero{background:transparent; color:var(--muted); padding-left:0}
+  .wi-goal{margin-top:7px; padding:9px 12px; background:var(--card2); border-radius:12px; font-size:12px; line-height:1.5; word-break:keep-all}
+  .wi-goal b{font-weight:800}
+  .wi-goal small{color:var(--muted); font-weight:600}
+  .wi-note{margin:8px 0 0; font-size:11px; color:var(--muted); line-height:1.45}
   .backup-code{display:block; width:100%; margin:8px 0 0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.45; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 10px; resize:vertical; min-height:74px; word-break:break-all}
   .guide-ol{margin:6px 0 0; padding-left:18px; font-size:12px; line-height:1.65; color:var(--ink)}
   .guide-ol li{margin-bottom:3px; word-break:keep-all}
@@ -1015,7 +1039,8 @@
     .course .c-grade{min-height:40px}
     .pv-row input.pv-cr{padding-left:4px; padding-right:4px}
     .pv-row select.pv-sem{width:122px}
-    .wi-row input.wi-name, .wi-row select, .wi-row input.wi-cr{min-height:38px}
+    .wi-row input.wi-name, .wi-row select{min-height:40px}
+    .wi-row select{padding-left:5px; padding-right:18px; background-position:right 4px center}
     .wish-add select{min-height:40px}
     .qrow select, .qrow input{min-height:40px}
     .dp-tools input, .dp-tools input[type=search]{min-height:44px}
@@ -1128,6 +1153,9 @@
         <label class="check q2-retake"><input type="checkbox" id="hasRetake" data-retake-flag> 재수강 예정 과목 있음 (C+ 이하) — 켜면 준비·전략에 재수강 필요량·ROI 카드가 나타나요</label>
         <p class="tiny">숫자를 넣는 순간 대시보드·합격 진단·준비·전략이 바로 갱신돼요. 전필 과목 대조·재수강까지 넣고 싶으면 맨 아래 <b>과목별로 자세히 넣기</b>를 펼쳐 주세요.</p>
       </section>
+
+      <!-- 🧪 성적 시뮬레이션 (가상) — 실제 성적은 건드리지 않음 -->
+      <section class="card" id="simTopCard" aria-labelledby="simTopTitle"></section>
 
       <!-- 대시보드 -->
       <section class="card" id="dashCard"></section>
@@ -2041,7 +2069,7 @@
   }
 
   /* ============================================================
-     🔮 만약 수업이 추가된다면? (가상 시뮬레이션) — 순수 로직 (실제 과목 불변)
+     🧪 성적 시뮬레이션 (가상) — 순수 로직 (실제 과목 불변)
      ============================================================ */
   var WHATIF_GRADE_PTS = {'A+':4.5,'A':4.0,'B+':3.5,'B':3.0,'C+':2.5,'C':2.0,'D+':1.5,'D':1.0,'F':0.0};
   var WHATIF_GRADES = ['A+','A','B+','B','C+','C','D+','D','F','P'];
@@ -2056,25 +2084,30 @@
       return {id: x.id || ('w' + Math.random().toString(36).slice(2,9)), name: String(x.name||'').slice(0,60), cat: cfgCls(x.cat), credits: cr, grade: g};
     });
   }
-  /* base: {gpa:{gpa,raw,s2,den}, rawEarned, libTotal, libMax, gradCredit}
+  /* base: {gpa:{gpa,raw,back,s2,den}, rawEarned, libTotal, libMax, gradCredit}
      whatIf: [{cat, credits, grade}]
-     기존 과목은 건드리지 않고 가상 과목만 더했을 때의 예상 평점·취득학점(교양 45학점 상한 적용)·졸업 인정 학점을 계산 */
+     기존 과목은 건드리지 않고 가상 과목만 더했을 때의 예상 평점·백분위·취득학점(교양 45학점 상한 적용)·졸업 인정 학점을 계산.
+     P/NP는 취득학점에만 반영하고 평점 분모(den)에서 제외, F는 평점 분모에 포함하되 취득학점에서 제외한다. */
   function whatIfForecast(whatIf, base){
     var b = base || {};
     var g0 = b.gpa || {gpa:null, raw:null, s2:0, den:0};
     var s2 = Number(g0.s2) || 0, den = Number(g0.den) || 0;
-    var addEarned = 0, addLib = 0, n = 0;
+    var den0 = den;
+    var addEarned = 0, addCredits = 0, addLib = 0, n = 0;
     (Array.isArray(whatIf) ? whatIf : []).forEach(function(w){
       if(!w) return;
       var cr = Number(w.credits) || 0;
       if(cr < 0) cr = 0;
       n++;
-      addEarned += cr;
-      if(w.cat === 'liberal' || w.cat === 'liberal_el') addLib += cr;
+      addCredits += cr;
+      var eg = (w.grade === 'F' || w.grade === 'NP') ? 0 : cr; // F·NP는 취득학점 제외
+      addEarned += eg;
+      if(w.cat === 'liberal' || w.cat === 'liberal_el') addLib += eg;
       var pts = Object.prototype.hasOwnProperty.call(WHATIF_GRADE_PTS, w.grade) ? WHATIF_GRADE_PTS[w.grade] : null;
       if(pts != null && cr > 0){ s2 += Math.round(pts * 2) * cr; den += cr; }
     });
     var ng = gpaInfo(s2, den);
+    var back0 = (g0.back != null) ? g0.back : ((g0.gpa != null && den0 > 0) ? gpaInfo(Number(g0.s2) || 0, den0).back : null);
     var libMax = Number(b.libMax) || 45;
     var lib0 = Number(b.libTotal) || 0;
     var lib1 = lib0 + addLib;
@@ -2082,11 +2115,13 @@
     var ex0 = Math.max(0, lib0 - libMax), ex1 = Math.max(0, lib1 - libMax);
     var grad0 = Number(b.gradCredit); if(!isFinite(grad0)) grad0 = earned0 - ex0;
     var grad1 = earned1 - ex1;
+    var gDelta = (g0.gpa != null && ng.gpa != null) ? Math.round((ng.gpa - g0.gpa) * 100) / 100 : null;
+    var bDelta = (back0 != null && ng.back != null) ? Math.round((ng.back - back0) * 10) / 10 : null;
     return {
-      count:n, addCredits:addEarned, addLib:addLib,
-      before:{gpa:g0.gpa, raw:g0.raw, earned:earned0, lib:lib0, libExcess:ex0, gradCredit:grad0},
-      after:{gpa:ng.gpa, raw:ng.raw, earned:earned1, lib:lib1, libExcess:ex1, gradCredit:grad1},
-      gpaDelta:(g0.gpa != null && ng.gpa != null) ? (ng.gpa - g0.gpa) : null,
+      count:n, addCredits:addCredits, addEarned:addEarned, addLib:addLib,
+      before:{gpa:g0.gpa, raw:g0.raw, back:back0, s2:Number(g0.s2) || 0, den:den0, earned:earned0, lib:lib0, libExcess:ex0, gradCredit:grad0},
+      after:{gpa:ng.gpa, raw:ng.raw, back:ng.back, s2:ng.s2, den:ng.den, earned:earned1, lib:lib1, libExcess:ex1, gradCredit:grad1},
+      gpaDelta:gDelta, backDelta:bDelta,
       gradDelta: grad1 - grad0,
       afterInfo: ng
     };
@@ -5244,6 +5279,9 @@
       retakeTarget: retakeTargetInfo(),
       hasList: list.length > 0,
       before: { gpa: before.gpa, den: before.den || 0, s2: before.s2 || 0, earned: d.rawEarned || 0, gradCredit: d.gradCredit || 0, lib: rawLib, libMax: libMax },
+      applied: { s2: (Number(before.s2) || 0) - remS2 + rtGainS2, den: (Number(before.den) || 0) - remDen,
+        earned: Math.max(0, (Number(d.rawEarned) || 0) - remEarned + rtGainEarned),
+        lib: Math.max(0, rawLib - remLib + rtGainLib) },
       after: after, sim: sim,
       quickUsed: !list.length && !!(before.den > 0)
     };
@@ -5918,7 +5956,32 @@
     var ic = st === 'ok' ? '✓' : (st === 'bad' ? '!' : (st === 'warn' ? '…' : 'i'));
     return '<div class="prep-item ' + st + '"><span class="pi-ic">' + ic + '</span><div class="pi-body"><b>' + title + '</b><span>' + sub + '</span></div></div>';
   }
-  /* ---------- 🔮 가상 시뮬레이션 UI (준비·전략) ---------- */
+  /* ---------- 🧪 성적 시뮬레이션 (가상) UI — 학점·성적 탭 상단 카드 ----------
+     실제 성적(courses·quickSems)은 절대 건드리지 않고, 가상 과목(state.whatIfCourses, localStorage)만
+     현재 기준 점수(3초 입력·과목·학기 간편입력 + 재수강·포기 반영 상태) 위에 얹어 예상 평점·백분위·학점을 계산한다. */
+  function whatIfBase(){
+    var d = derived, c = d.crit;
+    var g = d.gpaTotal;
+    var rawEarned = d.rawEarned, libTotal = d.libTotal, gradCredit = d.gradCredit;
+    var planApplied = false;
+    var hasAb = Array.isArray(state.abandonSel) && state.abandonSel.length > 0;
+    var hasRt = Array.isArray(state.abandonRetakeSel) && state.abandonRetakeSel.length > 0;
+    if(hasAb || hasRt){
+      var pl = abandonPlan();
+      if(pl && pl.applied){
+        var ap = pl.applied;
+        var ng = gpaInfo(ap.s2, ap.den);
+        ng.earned = ap.earned;
+        g = ng;
+        rawEarned = ap.earned;
+        libTotal = ap.lib;
+        var lm = Number(c.libMax); if(!isFinite(lm) || lm <= 0) lm = 45;
+        gradCredit = Math.max(0, rawEarned - Math.max(0, libTotal - lm));
+        planApplied = true;
+      }
+    }
+    return {gpa:g, rawEarned:rawEarned, libTotal:libTotal, libMax:c.libMax, gradCredit:gradCredit, planApplied:planApplied};
+  }
   function whatIfState(){
     var d = derived, c = d.crit;
     var list = Array.isArray(state.whatIfCourses) ? state.whatIfCourses : [];
@@ -5927,95 +5990,112 @@
     var bc = (!isT && m) ? bestCutFor(m) : null;
     var targetGpa = isT ? 2.0 : (bc ? bc.gpa : null);
     var targetLabel = isT ? '전과 평점 기준 2.00' : (bc ? (shortMajor(m) + ' · ' + (bc.kind === 'est' ? '수기 추정 ' : '') + bc.gpa.toFixed(2) + (bc.term ? ' (' + bc.term + ')' : '')) : '');
-    var f = whatIfForecast(list, {gpa:d.gpaTotal, rawEarned:d.rawEarned, libTotal:d.libTotal, libMax:c.libMax, gradCredit:d.gradCredit});
-    return {list:list, count:f.count, forecast:f, targetGpa:targetGpa, targetLabel:targetLabel, isT:isT, libMax:c.libMax, libMin:c.libMin};
+    var base = whatIfBase();
+    var f = whatIfForecast(list, base);
+    return {list:list, count:f.count, forecast:f, targetGpa:targetGpa, targetLabel:targetLabel, isT:isT, libMax:c.libMax, libMin:c.libMin, base:base, planApplied:base.planApplied};
   }
-  function whatIfSummaryHTML(){
+  function simDeltaText(d, digits){
+    var dg = (digits == null) ? 2 : digits;
+    if(d == null) return '—';
+    var n = Number(d);
+    if(!isFinite(n) || Math.abs(n) < 0.5 * Math.pow(10, -dg)) return (0).toFixed(dg);
+    return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(dg);
+  }
+  function simDeltaCls(d){
+    if(d == null || Math.abs(Number(d)) < 1e-9) return 'zero';
+    return Number(d) > 0 ? 'up' : 'down';
+  }
+  function whatIfResultHTML(){
     var w = whatIfState(), f = w.forecast;
     if(!w.count){
-      return '<span class="tiny">아직 가상 과목이 없어요. 위 <b>＋ 3학점 A+</b> 같은 버튼으로 바로 넣어 보세요.</span>';
+      return '<div class="wi-empty">위 버튼으로 <b>가상 과목</b>을 넣으면 <b>현재 → 예상</b> 평점·백분위·학점이 여기에 바로 표시돼요.' +
+        (w.planApplied ? '<span class="wi-plan-note">지금 선택한 재수강·포기 계획(예상)을 반영한 점수 위에 계산해요.</span>' : '') + '</div>';
     }
+    var b = f.before, a = f.after;
     var dG = f.gpaDelta;
-    var gpaLine = (f.before.gpa == null)
-      ? ('현재 성적 없음 → 가상만 반영 <b>' + fmtGpa(f.after.gpa) + '</b>')
-      : (fmtGpa(f.before.gpa) + ' → <b>' + fmtGpa(f.after.gpa) + '</b> <span class="tiny">(가상 포함 예상)</span> ' +
-         (dG == null ? '' : '<span class="' + (dG >= 0 ? 'ok' : 'bad') + '">' + (dG >= 0 ? '+' : '') + dG.toFixed(2) + (dG >= 0 ? ' ▲' : ' ▼') + '</span>'));
-    var crLine = fmtCr(f.before.earned) + ' → <b>' + fmtCr(f.after.earned) + '학점</b> <span class="ok">(+' + fmtCr(f.addCredits) + ')</span>';
-    if(f.addLib > 0){
-      crLine += '<br><span class="tiny" style="padding-left:0">교양(교필+선택) ' + fmtCr(f.before.lib) + ' → ' + fmtCr(f.after.lib) + ' / ' + fmtCr(w.libMax) + '학점 상한</span>';
+    var gpaCur = b.gpa == null ? '—' : fmtGpa(b.gpa);
+    var gpaAfter = a.gpa == null ? '—' : fmtGpa(a.gpa);
+    var dGTxt = (b.gpa == null || a.gpa == null) ? '—' : simDeltaText(dG, 2);
+    var dGCls = (b.gpa == null || a.gpa == null) ? 'zero' : simDeltaCls(dG);
+    var backCur = b.back == null ? '—' : Number(b.back).toFixed(1);
+    var backAfter = a.back == null ? '—' : Number(a.back).toFixed(1);
+    var dBack = (b.back == null || a.back == null) ? null : Math.round((Number(a.back) - Number(b.back)) * 10) / 10;
+    var dBackTxt = (b.back == null || a.back == null) ? '—' : simDeltaText(dBack, 1);
+    var dBackCls = (b.back == null || a.back == null) ? 'zero' : simDeltaCls(dBack);
+    var denB = Number(b.den) || 0, denA = Number(a.den) || 0;
+    var earnB = Number(b.earned) || 0, earnA = Number(a.earned) || 0;
+    var dDen = Math.round((denA - denB) * 10) / 10;
+    var dEarn = Math.round((earnA - earnB) * 10) / 10;
+    var tag = '가상 ' + w.count + '과목 · ' + fmtCr(f.addCredits) + '학점';
+    var sub = (w.planApplied ? '재수강·포기 계획(예상) 반영 기준 · ' : '') + '소수 셋째 자리 버림 · 실제 성적은 그대로';
+    var html = '<div class="wi-hero">' +
+      '<div class="wi-hero-top"><span class="wi-hero-lb">예상 평점 (4.5 만점)</span><span class="wi-hero-tag">' + esc(tag) + '</span></div>' +
+      '<div class="wi-hero-score"><span class="wi-hero-cur">' + gpaCur + '</span><span class="wi-hero-arr" aria-hidden="true">→</span><b class="wi-hero-after">' + gpaAfter + '</b><span class="wi-delta ' + dGCls + '">' + dGTxt + '</span></div>' +
+      '<div class="wi-hero-sub">' + esc(sub) + '</div>' +
+    '</div>';
+    html += '<div class="wi-kpis">' +
+      '<div class="wi-kpi"><span class="wi-kpi-lb">예상 백분위</span><div class="wi-kpi-val"><span>' + backCur + '</span><i aria-hidden="true">→</i><b>' + backAfter + '</b></div><em class="wi-d ' + dBackCls + '">' + dBackTxt + '</em></div>' +
+      '<div class="wi-kpi"><span class="wi-kpi-lb">평점반영 학점</span><div class="wi-kpi-val"><span>' + fmtCr(denB) + '학점</span><i aria-hidden="true">→</i><b>' + fmtCr(denA) + '학점</b></div><em class="wi-d ' + simDeltaCls(dDen) + '">' + (dDen === 0 ? '0' : simDeltaText(dDen, dDen % 1 ? 1 : 0)) + '</em></div>' +
+      '<div class="wi-kpi"><span class="wi-kpi-lb">취득학점</span><div class="wi-kpi-val"><span>' + fmtCr(earnB) + '학점</span><i aria-hidden="true">→</i><b>' + fmtCr(earnA) + '학점</b></div><em class="wi-d ' + simDeltaCls(dEarn) + '">' + (dEarn === 0 ? '0' : simDeltaText(dEarn, dEarn % 1 ? 1 : 0)) + '</em></div>' +
+    '</div>';
+    var tgtLine = '';
+    if(w.targetGpa != null && a.gpa != null){
+      var gap = Math.round((a.gpa - w.targetGpa) * 100) / 100;
+      tgtLine = (gap >= -1e-9)
+        ? '<div class="wi-goal">목표 대비 <b>충족</b> · <b>+' + gap.toFixed(2) + ' 여유</b> <small>(' + esc(w.targetLabel) + ')</small></div>'
+        : '<div class="wi-goal">목표 대비 <b>' + Math.abs(gap).toFixed(2) + '점 부족</b> <small>(' + esc(w.targetLabel) + ')</small></div>';
     }
-    var capLine = '';
-    if(f.addLib > 0){
-      if(f.after.libExcess > f.before.libExcess){
-        var extraEx = f.after.libExcess - f.before.libExcess;
-        capLine = '<span class="wi-line"><span class="wi-lb">교양 상한</span><span class="bad">⚠️ 상한 초과 ' + fmtCr(f.after.libExcess) + '학점 감산</span> → 졸업 인정 <b>' + fmtCr(f.after.gradCredit) + '학점</b> <span class="tiny">(초과 +' + fmtCr(extraEx) + '학점은 졸업학점 미포함)</span></span>';
-      } else {
-        capLine = '<span class="wi-line"><span class="wi-lb">교양 상한</span><span class="ok">✓ ' + fmtCr(w.libMax) + '학점 상한 이내</span> → 졸업 인정 <b>' + fmtCr(f.after.gradCredit) + '학점</b>' + (f.gradDelta !== 0 ? ' <span class="tiny">(' + (f.gradDelta >= 0 ? '+' : '') + fmtCr(f.gradDelta) + ')</span>' : '') + '</span>';
-      }
-    } else if(f.gradDelta !== 0){
-      capLine = '<span class="wi-line"><span class="wi-lb">졸업 인정</span>' + fmtCr(f.before.gradCredit) + ' → <b>' + fmtCr(f.after.gradCredit) + '학점</b> <span class="ok">(+' + fmtCr(f.gradDelta) + ')</span></span>';
-    }
-    var tgtLine = '<span class="tiny">목표 학과 컷이 비공개예요 — 학과를 고르면 비교해 드려요</span>';
-    if(w.targetGpa != null){
-      if(f.after.gpa == null){ tgtLine = '—'; }
-      else {
-        var gap = f.after.gpa - w.targetGpa;
-        tgtLine = (gap >= -1e-9)
-          ? ('<b class="ok">충족</b> <span class="tiny">(+' + gap.toFixed(2) + ' 여유 · ' + esc(w.targetLabel) + ')</span>')
-          : ('<b class="bad">' + Math.abs(gap).toFixed(2) + '점 남음</b> <span class="tiny">(' + esc(w.targetLabel) + ')</span>');
-      }
-    }
-    return '<span class="wi-line"><span class="wi-lb">전체 평점</span>' + gpaLine + '</span>' +
-      '<span class="wi-line"><span class="wi-lb">취득학점</span>' + crLine + '</span>' +
-      capLine +
-      '<span class="wi-line"><span class="wi-lb">목표 대비</span>' + tgtLine + '</span>' +
-      '<span class="tiny" style="display:block;margin-top:4px">※ 가상(예상) 계산이에요 — 실제 성적·졸업요건·평점에는 반영되지 않아요.</span>';
+    html += tgtLine;
+    return html;
   }
   function whatIfCardHTML(){
     var list = Array.isArray(state.whatIfCourses) ? state.whatIfCourses : [];
-    var rows = list.map(function(w){
-      var co = CAT_KEYS.map(function(k){ return '<option value="'+k+'"'+(k===cfgCls(w.cat)?' selected':'')+'>'+CATS[k].short+'</option>'; }).join('');
-      var go = WHATIF_GRADES.map(function(g){ return '<option value="'+g+'"'+(g===w.grade?' selected':'')+'>'+g+'</option>'; }).join('');
-      return '<div class="wi-row" data-wid="'+esc(w.id)+'">' +
-        '<input class="wi-name" type="text" data-wf="name" value="'+esc(w.name)+'" placeholder="다음 학기 과목" aria-label="가상 과목명">' +
-        '<select data-wf="cat" aria-label="가상 과목 이수구분" title="이수구분">'+co+'</select>' +
-        '<input class="wi-cr" type="number" data-wf="credits" inputmode="decimal" step="0.5" min="0" max="12" value="'+fmtCr(w.credits)+'" aria-label="가상 과목 학점">' +
-        '<select data-wf="grade" aria-label="가상 과목 예상 등급" title="예상 등급">'+go+'</select>' +
-        '<button type="button" class="wi-del" data-act="whatif-del" aria-label="가상 과목 삭제">✕</button>' +
+    var CR_CHOICES = [1, 2, 3, 4, 5, 6];
+    var rows = list.map(function(w, idx){
+      var autoNm = '가상 과목 ' + (idx + 1);
+      var wcr = Math.round((Number(w.credits) || 0) * 10) / 10;
+      var crs = CR_CHOICES.slice();
+      if(crs.indexOf(wcr) < 0) crs.push(wcr);
+      crs.sort(function(x, y){ return x - y; });
+      var co = crs.map(function(c){ return '<option value="' + c + '"' + (Math.abs(c - wcr) < 1e-9 ? ' selected' : '') + '>' + fmtCr(c) + '학점</option>'; }).join('');
+      var go = WHATIF_GRADES.map(function(g){ return '<option value="' + g + '"' + (g === w.grade ? ' selected' : '') + '>' + g + '</option>'; }).join('');
+      return '<div class="wi-row" data-wid="' + esc(w.id) + '">' +
+        '<input class="wi-name" type="text" data-wf="name" value="' + esc(w.name) + '" placeholder="' + autoNm + ' (과목명 선택)" aria-label="' + autoNm + ' 과목명 (선택)" maxlength="40" autocomplete="off">' +
+        '<select class="wi-cr" data-wf="credits" aria-label="' + autoNm + ' 학점">' + co + '</select>' +
+        '<select class="wi-grade" data-wf="grade" aria-label="' + autoNm + ' 성적">' + go + '</select>' +
+        '<button type="button" class="wi-del" data-act="whatif-del" aria-label="' + autoNm + ' 삭제">✕</button>' +
       '</div>';
     }).join('');
-    if(!list.length) rows = '<p class="tiny" style="margin:6px 0 0">아직 가상 과목이 없어요. 위 버튼으로 3학점 A+ 등을 바로 넣어 보세요.</p>';
-    return '<div class="prep-block" id="whatIfBlock">' +
-      '<details class="strat-fold whatif-fold"'+(ui.whatIfOpen ? ' open' : '')+'><summary>🔮 만약 수업이 추가된다면? (가상 시뮬레이션)</summary><div class="fold-body">' +
-        '<p class="tiny" style="margin:0 0 6px">다음 학기에 들을 과목·예상 점수를 넣어 <b>가상(예상)</b> 평점·취득학점·목표 충족 여부를 미리 확인해 보세요. <b>실제 성적에는 반영되지 않아요.</b></p>' +
-        '<div class="wi-quick">' +
-          '<button type="button" class="btn-soft" data-act="whatif-preset" data-grade="A+">＋ 3학점 A+</button>' +
-          '<button type="button" class="btn-soft" data-act="whatif-preset" data-grade="A">＋ 3학점 A</button>' +
-          '<button type="button" class="btn" data-act="whatif-add">＋ 가상 과목 추가</button>' +
-          '<button type="button" class="btn-ghost" data-act="whatif-clear">초기화</button>' +
-        '</div>' +
-        '<div id="whatIfList">' + rows + '</div>' +
-        '<div id="whatIfSummary" class="wi-sum">' + whatIfSummaryHTML() + '</div>' +
-      '</div></details></div>';
+    if(!list.length) rows = '<p class="wi-none">아직 가상 과목이 없어요 — 위 <b>＋ 3학점 A+</b> 같은 프리셋이나 <b>＋ 과목 추가</b>로 넣어 보세요.</p>';
+    return '<div class="card-head"><h2 id="simTopTitle">🧪 성적 시뮬레이션 (가상)</h2><span class="badge">가상 계산</span></div>' +
+      '<p class="hint">만약 몇 학점을 무슨 성적으로 받으면 평점·백분위가 어떻게 될지 바로 계산해요. <b>실제 성적은 그대로예요.</b></p>' +
+      '<div class="wi-quick">' +
+        '<button type="button" class="btn-soft" data-act="whatif-preset" data-grade="A+">＋ 3학점 A+</button>' +
+        '<button type="button" class="btn-soft" data-act="whatif-preset" data-grade="A">＋ 3학점 A</button>' +
+        '<button type="button" class="btn-soft" data-act="whatif-preset" data-grade="B+">＋ 3학점 B+</button>' +
+      '</div>' +
+      '<div id="whatIfList" class="wi-list">' + rows + '</div>' +
+      '<div class="wi-tools">' +
+        '<button type="button" class="btn" data-act="whatif-add">＋ 과목 추가</button>' +
+        '<button type="button" class="btn-ghost" data-act="whatif-clear" aria-label="가상 과목 초기화">초기화</button>' +
+      '</div>' +
+      '<div id="whatIfSummary" class="wi-sum">' + whatIfResultHTML() + '</div>' +
+      '<p class="wi-note">실제 성적에 반영되지 않는 가상 계산입니다.</p>';
+  }
+  function renderWhatIf(){
+    var box = document.getElementById('simTopCard');
+    if(!box) return;
+    box.innerHTML = whatIfCardHTML();
   }
   function whatIfAdd(preset){
     if(!Array.isArray(state.whatIfCourses)) state.whatIfCourses = [];
     var p = preset || {};
     var g = normGrade(p.grade) || 'A';
     if(g !== 'P' && g !== 'NP' && !Object.prototype.hasOwnProperty.call(WHATIF_GRADE_PTS, g)) g = 'A';
-    var cr = (p.credits != null && isFinite(Number(p.credits))) ? Math.max(0, Math.min(12, Number(p.credits))) : 3;
-    state.whatIfCourses.push({id: uid(), name: p.name ? String(p.name) : '', cat: cfgCls(p.cat || 'main_elec'), credits: cr, grade: g});
-    ui.whatIfOpen = true;
+    var cr = (p.credits != null && isFinite(Number(p.credits))) ? Math.max(0, Math.min(12, Math.round(Number(p.credits) * 10) / 10)) : 3;
+    state.whatIfCourses.push({id: uid(), name: p.name ? String(p.name).slice(0, 40) : '', cat: cfgCls(p.cat || 'free'), credits: cr, grade: g});
     refreshCalc();
   }
-  function updateWhatIfSummary(){
-    var el = document.getElementById('whatIfSummary');
-    if(el) el.innerHTML = whatIfSummaryHTML();
-  }
-  document.addEventListener('toggle', function(e){
-    var t = e.target;
-    if(t && t.classList && t.classList.contains('whatif-fold')) ui.whatIfOpen = !!t.open;
-  }, true);
 
   function renderPrep(){
     var box = document.getElementById('prepCard');
@@ -6152,7 +6232,6 @@
       '</div></details>' +
       deptExtra +
       '</div>';
-    html += whatIfCardHTML();
     box.innerHTML = html;
     if(ui.deptOpen) renderDeptCourseList();
   }
@@ -6443,6 +6522,7 @@
     compute();
     if(ui.ready) ui.justEdited = true;
     renderSettings();
+    renderWhatIf();
     renderDash();
     renderVerdict();
     renderWishCompare();
@@ -6467,6 +6547,7 @@
   function refreshCalc(){
     compute();
     if(ui.ready) ui.justEdited = true;
+    renderWhatIf();
     renderDash();
     renderVerdict();
     renderWishCompare();
