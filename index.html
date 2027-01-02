@@ -6060,7 +6060,7 @@
       var co = crs.map(function(c){ return '<option value="' + c + '"' + (Math.abs(c - wcr) < 1e-9 ? ' selected' : '') + '>' + fmtCr(c) + '학점</option>'; }).join('');
       var go = WHATIF_GRADES.map(function(g){ return '<option value="' + g + '"' + (g === w.grade ? ' selected' : '') + '>' + g + '</option>'; }).join('');
       return '<div class="wi-row" data-wid="' + esc(w.id) + '">' +
-        '<input class="wi-name" type="text" data-wf="name" value="' + esc(w.name) + '" placeholder="' + autoNm + ' (과목명 선택)" aria-label="' + autoNm + ' 과목명 (선택)" maxlength="40" autocomplete="off">' +
+        '<input class="wi-name" type="text" data-wf="name" value="' + esc(w.name) + '" placeholder="' + autoNm + '" aria-label="' + autoNm + ' 과목명 (선택)" maxlength="40" autocomplete="off">' +
         '<select class="wi-cr" data-wf="credits" aria-label="' + autoNm + ' 학점">' + co + '</select>' +
         '<select class="wi-grade" data-wf="grade" aria-label="' + autoNm + ' 성적">' + go + '</select>' +
         '<button type="button" class="wi-del" data-act="whatif-del" aria-label="' + autoNm + ' 삭제">✕</button>' +
@@ -6068,7 +6068,7 @@
     }).join('');
     if(!list.length) rows = '<p class="wi-none">아직 가상 과목이 없어요 — 위 <b>＋ 3학점 A+</b> 같은 프리셋이나 <b>＋ 과목 추가</b>로 넣어 보세요.</p>';
     return '<div class="card-head"><h2 id="simTopTitle">🧪 성적 시뮬레이션 (가상)</h2><span class="badge">가상 계산</span></div>' +
-      '<p class="hint">만약 몇 학점을 무슨 성적으로 받으면 평점·백분위가 어떻게 될지 바로 계산해요. <b>실제 성적은 그대로예요.</b></p>' +
+      '<p class="hint">과목명(선택)·학점·성적을 넣으면 <b>현재 → 예상</b> 평점·백분위가 바로 계산돼요. 과목명을 비우면 가상 과목 1, 2…로 붙어요. <b>실제 성적은 그대로예요.</b></p>' +
       '<div class="wi-quick">' +
         '<button type="button" class="btn-soft" data-act="whatif-preset" data-grade="A+">＋ 3학점 A+</button>' +
         '<button type="button" class="btn-soft" data-act="whatif-preset" data-grade="A">＋ 3학점 A</button>' +
